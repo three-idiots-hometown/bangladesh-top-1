@@ -1,1 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
 
+  <title>Admin Dashboard | BANGLADESH TOP 1</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-page">
+
+  <div class="admin-layout">
+
+    <aside class="admin-sidebar">
+
+      <a href="index.html" class="admin-brand">
+        <img src="assets/images/logos/logo.png" alt="BANGLADESH TOP 1">
+        <span>BANGLADESH <strong>TOP 1</strong></span>
+      </a>
+
+      <div class="admin-sidebar-heading">
+        MANAGEMENT
+      </div>
+
+      <nav class="admin-nav">
+
+        <a href="#dashboard" class="admin-nav-link active">
+          <i data-lucide="layout-dashboard"></i>
+          Dashboard
+        </a>
+
+        <a href="#players" class="admin-nav-link">
+          <i data-lucide="users"></i>
+          Players
+        </a>
+
+        <a href="#tournaments" class="admin-nav-link">
+          <i data-lucide="trophy"></i>
+          Tournaments
+        </a>
+
+        <a href="#schedule" class="admin-nav-link">
+          <i data-lucide="calendar-days"></i>
+          Match Schedule
+        </a>
+
+        <a href="#achievements" class="admin-nav-link">
+          <i data-lucide="medal"></i>
+          Achievements
+        </a>
+
+        <a href="#media" class="admin-nav-link">
+          <i data-lucide="images"></i>
+          Media Gallery
+        </a>
+
+      </nav>
+
+      <div class="admin-sidebar-bottom">
+        <a href="index.html">
+          <i data-lucide="external-link"></i>
+          Visit Website
+        </a>
+      </div>
+
+    </aside>
+
+
+    <main class="admin-main">
+
+      <header class="admin-topbar">
+
+        <div>
+          <p class="admin-topbar-label">CONTROL CENTER</p>
+          <h1>ADMIN DASHBOARD</h1>
+        </div>
+
+        <div class="admin-user">
+          <div class="admin-user-icon">
+            <i data-lucide="shield-check"></i>
+          </div>
+
+          <div>
+            <strong>TEAM ADMIN</strong>
+            <span>BANGLADESH TOP 1</span>
+          </div>
+        </div>
+
+      </header>
+
+
+      <section class="admin-content" id="dashboard">
+
+        <div class="admin-welcome">
+          <div>
+            <p class="admin-section-label">WELCOME BACK</p>
+            <h2>TEAM MANAGEMENT</h2>
+            <p>Manage your team's website information from one place.</p>
+          </div>
+
+          <div class="admin-status">
+            <span></span>
+            ADMIN PANEL
+          </div>
+        </div>
+
+
+        <div class="admin-stats-grid">
+
+          <div class="admin-stat-card">
+            <i data-lucide="users"></i>
+            <span>REGISTERED PLAYERS</span>
+            <h3>08</h3>
+          </div>
+
+          <div class="admin-stat-card">
+            <i data-lucide="trophy"></i>
+            <span>TOURNAMENT RECORDS</span>
+            <h3>07</h3>
+          </div>
+
+          <div class="admin-stat-card">
+            <i data-lucide="calendar-check"></i>
+            <span>UPCOMING MATCHES</span>
+            <h3>00</h3>
+          </div>
+
+          <div class="admin-stat-card">
+            <i data-lucide="award"></i>
+            <span>ACHIEVEMENTS</span>
+            <h3>06</h3>
+          </div>
+
+        </div>
+
+
+        <section class="admin-panel-section" id="players">
+
+          <div class="admin-section-header">
+            <div>
+              <p class="admin-section-label">SQUAD MANAGEMENT</p>
+              <h2>PLAYER MANAGEMENT</h2>
+            </div>
+
+            <button class="admin-action-btn" type="button">
+              <i data-lucide="plus"></i>
+              ADD PLAYER
+            </button>
+          </div>
+
+          <div class="admin-placeholder">
+            <i data-lucide="users"></i>
+            <h3>PLAYER MANAGEMENT SYSTEM</h3>
+            <p>Player editing and management tools will be connected here.</p>
+          </div>
+
+        </section>
+
+
+        <section class="admin-panel-section" id="tournaments">
+
+          <div class="admin-section-header">
+            <div>
+              <p class="admin-section-label">COMPETITIVE RECORDS</p>
+              <h2>TOURNAMENT MANAGEMENT</h2>
+            </div>
+
+            <button class="admin-action-btn" type="button">
+              <i data-lucide="plus"></i>
+              ADD TOURNAMENT
+            </button>
+          </div>
+
+          <div class="admin-placeholder">
+            <i data-lucide="trophy"></i>
+            <h3>TOURNAMENT CONTROL</h3>
+            <p>Add and update tournament records from the management system.</p>
+          </div>
+
+        </section>
+
+
+        <section class="admin-panel-section" id="schedule">
+
+          <div class="admin-section-header">
+            <div>
+              <p class="admin-section-label">DAILY UPDATES</p>
+              <h2>MATCH SCHEDULE</h2>
+            </div>
+
+            <button class="admin-action-btn" type="button">
+              <i data-lucide="plus"></i>
+              ADD MATCH
+            </button>
+          </div>
+
+          <div class="admin-placeholder">
+            <i data-lucide="calendar-days"></i>
+            <h3>MATCH SCHEDULE CONTROL</h3>
+            <p>Manage upcoming matches and publish match results.</p>
+          </div>
+
+        </section>
+
+
+        <section class="admin-panel-section" id="achievements">
+
+          <div class="admin-section-header">
+            <div>
+              <p class="admin-section-label">TEAM MILESTONES</p>
+              <h2>ACHIEVEMENT MANAGEMENT</h2>
+            </div>
+
+            <button class="admin-action-btn" type="button">
+              <i data-lucide="plus"></i>
+              ADD ACHIEVEMENT
+            </button>
+          </div>
+
+          <div class="admin-placeholder">
+            <i data-lucide="medal"></i>
+            <h3>ACHIEVEMENT CONTROL</h3>
+            <p>Manage trophies, awards and team milestones.</p>
+          </div>
+
+        </section>
+
+
+        <section class="admin-panel-section" id="media">
+
+          <div class="admin-section-header">
+            <div>
+              <p class="admin-section-label">VISUAL CONTENT</p>
+              <h2>MEDIA MANAGEMENT</h2>
+            </div>
+
+            <button class="admin-action-btn" type="button">
+              <i data-lucide="plus"></i>
+              ADD MEDIA
+            </button>
+          </div>
+
+          <div class="admin-placeholder">
+            <i data-lucide="images"></i>
+            <h3>MEDIA GALLERY CONTROL</h3>
+            <p>Manage team photos, player pictures and videos.</p>
+          </div>
+
+        </section>
+
+
+        <footer class="admin-footer">
+          <p>© 2026 BANGLADESH TOP 1 | ADMIN CONTROL CENTER</p>
+        </footer>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/admin.js"></script>
+
+</body>
+</html>
