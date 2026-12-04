@@ -1,0 +1,371 @@
+
+/* ==========================================
+   BANGLADESH TOP 1
+   WEBSITE ANIMATIONS
+   ========================================== */
+
+/* 1. GLOBAL ANIMATION SETTINGS */
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* 2. PRELOADER ANIMATION */
+
+#preloader {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#preloader.loaded {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+/* 3. FADE IN ANIMATIONS */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* 4. ZOOM ANIMATIONS */
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slowZoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
+}
+
+
+/* 5. FLOATING ANIMATION */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes floatingSmall {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+
+/* 6. GLOW ANIMATION */
+
+@keyframes redGlow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(215, 25, 32, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(215, 25, 32, 0.55);
+    }
+}
+
+
+/* 7. PULSE ANIMATION */
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.06);
+        opacity: 0.75;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* 8. ROTATION ANIMATION */
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* 9. SHIMMER EFFECT */
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+
+/* 10. TEXT REVEAL */
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+
+/* 11. ANIMATION UTILITY CLASSES */
+
+.animate-fade {
+    animation: fadeIn 0.8s ease both;
+}
+
+.animate-up {
+    animation: fadeInUp 0.8s ease both;
+}
+
+.animate-down {
+    animation: fadeInDown 0.8s ease both;
+}
+
+.animate-left {
+    animation: fadeInLeft 0.8s ease both;
+}
+
+.animate-right {
+    animation: fadeInRight 0.8s ease both;
+}
+
+.animate-zoom {
+    animation: zoomIn 0.8s ease both;
+}
+
+.animate-float {
+    animation: floating 4s ease-in-out infinite;
+}
+
+.animate-float-small {
+    animation: floatingSmall 3s ease-in-out infinite;
+}
+
+.animate-glow {
+    animation: redGlow 3s ease-in-out infinite;
+}
+
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-rotate {
+    animation: rotate 10s linear infinite;
+}
+
+
+/* 12. HOVER EFFECTS */
+
+.hover-lift {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-8px);
+}
+
+.hover-zoom {
+    overflow: hidden;
+}
+
+.hover-zoom img {
+    transition: transform 0.6s ease;
+}
+
+.hover-zoom:hover img {
+    transform: scale(1.08);
+}
+
+.hover-glow {
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 22px rgba(215, 25, 32, 0.25);
+}
+
+
+/* 13. BUTTON EFFECT */
+
+.btn,
+button {
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.btn:active,
+button:active {
+    transform: scale(0.97);
+}
+
+
+/* 14. CARD EFFECT */
+
+.player-card,
+.tournament-card,
+.achievement-card {
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.player-card:hover,
+.tournament-card:hover,
+.achievement-card:hover {
+    transform: translateY(-6px);
+}
+
+
+/* 15. IMAGE EFFECT */
+
+img {
+    transition: opacity 0.3s ease;
+}
+
+
+/* 16. STAGGER ANIMATION */
+
+.delay-1 {
+    animation-delay: 0.1s;
+}
+
+.delay-2 {
+    animation-delay: 0.2s;
+}
+
+.delay-3 {
+    animation-delay: 0.3s;
+}
+
+.delay-4 {
+    animation-delay: 0.4s;
+}
+
+.delay-5 {
+    animation-delay: 0.5s;
+}
+
+
+/* 17. REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
