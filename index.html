@@ -1,421 +1,333 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080808">
-    <meta name="description" content="BANGLADESH TOP 1 - Official Free Fire Esports Team Website. Explore our players, history, achievements and tournaments.">
-
-    <title>BANGLADESH TOP 1 | Official Esports Team</title>
-
-    <link rel="icon" href="assets/images/logos/logo.png">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script src="https://unpkg.com/lucide@latest"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangladesh Top 1 — Official Free Fire Esports Team</title>
+<meta name="description" content="Bangladesh Top 1 (BD TOP1) — Bangladeshi Free Fire esports team. Roster, achievements, tournament results and player profiles: Mehedi, Shovo7, Sharin, Sajidx, Mahfuz.">
+<meta property="og:title" content="Bangladesh Top 1 — Born to Win">
+<meta property="og:description" content="Official home of Bangladesh Top 1 Free Fire esports team — roster, results, achievements.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04120b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04120b;--bg2:#071c11;--card:#0a2416;--line:#14532d;--green:#00c853;--green2:#00e676;--red:#f42a41;--gold:#ffc107;--text:#eafff1;--muted:#9fd8b4;--radius:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Hind Siliguri',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(4,18,11,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.brand{display:flex;align-items:center;gap:12px;font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:1px}
+.brand img{width:46px;height:46px;border-radius:12px;object-fit:cover;border:2px solid var(--green)}
+.brand small{display:block;font-size:10px;color:var(--gold);letter-spacing:3px}
+.links{margin-left:auto;display:flex;gap:6px}
+.links a{padding:9px 13px;border-radius:999px;font-weight:600;color:var(--muted);transition:.25s}
+.links a:hover,.links a.active{background:var(--green);color:#02130a}
+.burger{display:none;margin-left:auto;background:var(--card);border:1px solid var(--line);color:var(--text);font-size:22px;border-radius:10px;padding:6px 12px;cursor:pointer}
+@media(max-width:820px){.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#04120bf5;padding:14px}.links.open{display:flex}.burger{display:block}}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:120px 18px 70px;background:radial-gradient(900px 500px at 80% -10%,#00c85333,transparent),radial-gradient(700px 500px at 0% 110%,#f42a4126,transparent),linear-gradient(160deg,#04120b,#071c11 55%,#0a2416)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,#ffffff06 46px 47px);pointer-events:none}
+.hero-in{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr;text-align:center}}
+.kicker{display:inline-block;background:#f42a41;color:#fff;font-weight:700;padding:6px 16px;border-radius:999px;letter-spacing:2px;font-size:13px;transform:rotate(-2deg)}
+h1{font-family:Orbitron,sans-serif;font-size:clamp(42px,8vw,84px);line-height:1.02;margin:18px 0 6px;font-weight:900}
+h1 .g{color:var(--green2);text-shadow:0 0 34px #00e67666}
+h1 .r{color:var(--red)}
+.slogan{font-size:clamp(18px,3vw,24px);color:var(--gold);font-weight:700;letter-spacing:1px}
+.hero p{color:var(--muted);font-size:18px;margin:16px 0 26px;max-width:560px}
+@media(max-width:900px){.hero p{margin-inline:auto}}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;transition:.25s;border:2px solid var(--green)}
+.btn.primary{background:var(--green);color:#02130a;box-shadow:0 10px 34px #00c85355}
+.btn.primary:hover{transform:translateY(-3px);background:var(--green2)}
+.btn.ghost{color:var(--green2);margin-left:10px}
+.btn.ghost:hover{background:#00c85322;transform:translateY(-3px)}
+.hero-logo{justify-self:center;position:relative;animation:float 5s ease-in-out infinite}
+.hero-logo img{width:min(380px,78vw);border-radius:28px;border:3px solid var(--green);box-shadow:0 30px 80px #000c,0 0 60px #00c85344}
+.hero-logo::after{content:"🇧🇩 BANGLADESH";position:absolute;left:50%;bottom:-18px;transform:translateX(-50%) rotate(-2deg);background:var(--gold);color:#221a00;font-weight:800;padding:8px 20px;border-radius:999px;white-space:nowrap}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+/* ticker */
+.ticker{background:var(--red);color:#fff;overflow:hidden;padding:10px 0;font-weight:700}
+.ticker div{display:flex;gap:48px;white-space:nowrap;animation:tick 26s linear infinite;width:max-content}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:84px 18px}
+.wrap{max-width:1200px;margin:auto}
+.sec-kicker{color:var(--gold);font-weight:800;letter-spacing:3px;font-size:13px}
+h2{font-family:Orbitron,sans-serif;font-size:clamp(30px,5vw,48px);margin:8px 0 14px}
+.lead{color:var(--muted);font-size:18px;max-width:760px;margin-bottom:36px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:linear-gradient(160deg,var(--card),#06180e);border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:center;transition:.3s}
+.stat:hover{transform:translateY(-6px);border-color:var(--green)}
+.stat b{font-family:Orbitron,sans-serif;font-size:44px;color:var(--green2);display:block}
+.stat span{color:var(--muted);font-weight:600}
+/* roster */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{background:var(--card);color:var(--muted);border:1px solid var(--line);padding:10px 22px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;transition:.25s}
+.filters button.on,.filters button:hover{background:var(--green);color:#02130a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.player{background:linear-gradient(170deg,var(--card),#05150c);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;transition:.35s;position:relative}
+.player:hover{transform:translateY(-8px) scale(1.015);border-color:var(--green2);box-shadow:0 24px 50px #000a,0 0 34px #00c85333}
+.player img{aspect-ratio:1;object-fit:cover;width:100%}
+.player .info{padding:18px}
+.role{display:inline-block;background:#00c85322;color:var(--green2);border:1px solid var(--green);padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.role.former{background:#ffc10722;color:var(--gold);border-color:var(--gold)}
+.player h3{font-family:Orbitron,sans-serif;font-size:21px;margin:10px 0 2px}
+.player p{color:var(--muted)}
+.player .view{color:var(--gold);font-weight:700;margin-top:10px;display:block}
+/* timeline / achievements */
+.tl{display:grid;gap:16px}
+.tl-item{display:grid;grid-template-columns:150px 1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--green);border-radius:16px;padding:22px;transition:.3s}
+.tl-item:hover{transform:translateX(6px);border-left-color:var(--red)}
+.tl-item time{font-family:Orbitron,sans-serif;color:var(--gold);font-weight:800}
+.tl-item p{color:var(--muted)}
+@media(max-width:640px){.tl-item{grid-template-columns:1fr;gap:6px}}
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px}
+table{width:100%;border-collapse:collapse;min-width:640px;background:var(--card)}
+th,td{padding:15px 18px;text-align:left;border-bottom:1px solid #14532d66}
+th{background:#0d2f1b;font-family:Orbitron,sans-serif;font-size:14px;letter-spacing:1px}
+tr:hover td{background:#00c85314}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:800;font-size:13px;background:#00c853;color:#02130a}
+.badge.final{background:var(--gold);color:#221a00}
+.badge.live{background:var(--red);color:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.55}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.gal figure{border-radius:18px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative}
+.gal img{aspect-ratio:1;object-fit:cover;width:100%;transition:.4s}
+.gal figure:hover img{transform:scale(1.08)}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:26px 14px 12px;background:linear-gradient(transparent,#000d);font-weight:700}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.social a{background:#00c8531c;border:1px solid var(--green);color:var(--green2);padding:10px 18px;border-radius:999px;font-weight:700;transition:.25s}
+.social a:hover{background:var(--green);color:#02130a;transform:translateY(-2px)}
+label{font-weight:700;display:block;margin:14px 0 6px}
+input,textarea{width:100%;background:#05150c;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 15px;font:inherit}
+input:focus,textarea:focus{border-color:var(--green2);outline:none}
+footer{border-top:1px solid var(--line);padding:44px 18px;text-align:center;color:var(--muted);background:#03100a}
+footer img{width:74px;height:74px;border-radius:16px;margin:0 auto 14px;object-fit:cover;border:2px solid var(--green)}
+/* modal + lightbox */
+.modal{position:fixed;inset:0;background:#000c;backdrop-filter:blur(8px);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal-box{background:linear-gradient(170deg,#0d2f1b,#05150c);border:2px solid var(--green);border-radius:26px;max-width:860px;width:100%;max-height:92svh;overflow:auto;display:grid;grid-template-columns:340px 1fr;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.modal-box>img{height:100%;object-fit:cover;min-height:340px}
+.modal-body{padding:30px}
+.modal-body p{color:var(--muted);margin:12px 0}
+.close{position:absolute;top:16px;right:16px;background:var(--red);color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer;z-index:2}
+@media(max-width:700px){.modal-box{grid-template-columns:1fr}.modal-box>img{max-height:320px;width:100%}}
+#lightbox img{max-width:min(92vw,760px);max-height:88svh;border-radius:20px;border:3px solid var(--green)}
+#top{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--green);color:#02130a;border:0;width:50px;height:50px;border-radius:50%;font-size:22px;font-weight:900;cursor:pointer;display:none;box-shadow:0 12px 30px #000a}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--green);color:#02130a;font-weight:800;padding:14px 26px;border-radius:999px;z-index:90;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
 </head>
-
 <body>
-
-    <!-- PRELOADER -->
-    <div id="preloader">
-        <div class="loader-content">
-            <div class="loader-logo">BT1</div>
-            <div class="loader-line"></div>
-            <p>ENTERING THE BATTLEFIELD</p>
-        </div>
-    </div>
-
-    <!-- NAVIGATION -->
-    <header class="site-header" id="siteHeader">
-        <div class="container nav-container">
-
-            <a href="index.html" class="brand">
-                <img src="assets/images/logos/logo.png"
-                     alt="Bangladesh Top 1 Logo"
-                     class="brand-logo">
-                <span class="brand-text">
-                    <strong>BANGLADESH</strong>
-                    <small>TOP 1 ESPORTS</small>
-                </span>
-            </a>
-
-            <nav class="main-nav" id="mainNav">
-                <a href="index.html" class="active">HOME</a>
-                <a href="players.html">PLAYERS</a>
-                <a href="tournaments.html">TOURNAMENTS</a>
-                <a href="achievements.html">ACHIEVEMENTS</a>
-                <a href="history.html">HISTORY</a>
-                <a href="media.html">MEDIA</a>
-            </nav>
-
-            <a href="contact.html" class="nav-cta">
-                CONTACT US <i data-lucide="arrow-up-right"></i>
-            </a>
-
-            <button class="menu-toggle" id="menuToggle"
-                    aria-label="Open navigation menu">
-                <i data-lucide="menu"></i>
-            </button>
-
-        </div>
-    </header>
-
-    <main>
-
-        <!-- HERO SECTION -->
-        <section class="hero-section">
-
-            <div class="hero-background"></div>
-            <div class="hero-overlay"></div>
-            <div class="hero-grid"></div>
-
-            <div class="container hero-container">
-
-                <div class="hero-content">
-
-                    <div class="hero-label">
-                        <span class="status-dot"></span>
-                        BANGLADESHI FREE FIRE ESPORTS
-                    </div>
-
-                    <h1>
-                        BANGLADESH
-                        <span>TOP 1</span>
-                    </h1>
-
-                    <p class="hero-description">
-                        BUILT THROUGH PASSION.
-                        UNITED BY COMPETITION.
-                        DRIVEN TO THE TOP.
-                    </p>
-
-                    <div class="hero-buttons">
-                        <a href="players.html" class="btn btn-primary">
-                            EXPLORE OUR TEAM
-                            <i data-lucide="arrow-up-right"></i>
-                        </a>
-
-                        <a href="history.html" class="btn btn-outline">
-                            OUR JOURNEY
-                            <i data-lucide="play"></i>
-                        </a>
-                    </div>
-
-                </div>
-
-                <div class="hero-bottom">
-                    <span>EST. 2023</span>
-                    <span>FREE FIRE ESPORTS</span>
-                    <span>BANGLADESH</span>
-                </div>
-
-                <div class="hero-scroll">
-                    <span>SCROLL TO EXPLORE</span>
-                    <i data-lucide="arrow-down"></i>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- INTRODUCTION -->
-        <section class="intro-section section-padding">
-            <div class="container intro-grid">
-
-                <div class="section-heading">
-                    <span class="eyebrow">WHO WE ARE</span>
-                    <h2>
-                        MORE THAN
-                        <span>A TEAM.</span>
-                    </h2>
-                    <div class="heading-line"></div>
-                </div>
-
-                <div class="intro-content">
-                    <p>
-                        Bangladesh Top 1 is a Bangladeshi Free Fire
-                        esports team built around competition,
-                        teamwork and ambition.
-                    </p>
-
-                    <p>
-                        From our early influencer tournament days
-                        to the competitive esports stage, our journey
-                        represents the dedication of our players
-                        and supporters.
-                    </p>
-
-                    <a href="history.html" class="text-link">
-                        DISCOVER OUR STORY
-                        <i data-lucide="arrow-up-right"></i>
-                    </a>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- TEAM OVERVIEW -->
-        <section class="overview-section section-padding">
-            <div class="container">
-
-                <div class="section-top">
-                    <div class="section-heading">
-                        <span class="eyebrow">THE ORGANIZATION</span>
-                        <h2>TEAM <span>OVERVIEW</span></h2>
-                    </div>
-
-                    <span class="section-index">01 / 06</span>
-                </div>
-
-                <div class="overview-grid">
-
-                    <article class="overview-card">
-                        <span class="card-number">01</span>
-                        <i data-lucide="users"></i>
-                        <h3>OUR PLAYERS</h3>
-                        <p>Meet the players who represent Bangladesh Top 1.</p>
-                        <a href="players.html">EXPLORE PLAYERS <i data-lucide="arrow-up-right"></i></a>
-                    </article>
-
-                    <article class="overview-card">
-                        <span class="card-number">02</span>
-                        <i data-lucide="trophy"></i>
-                        <h3>ACHIEVEMENTS</h3>
-                        <p>Explore our tournament performances and milestones.</p>
-                        <a href="achievements.html">VIEW ACHIEVEMENTS <i data-lucide="arrow-up-right"></i></a>
-                    </article>
-
-                    <article class="overview-card">
-                        <span class="card-number">03</span>
-                        <i data-lucide="calendar-days"></i>
-                        <h3>TOURNAMENTS</h3>
-                        <p>Discover upcoming matches, schedules and results.</p>
-                        <a href="tournaments.html">VIEW TOURNAMENTS <i data-lucide="arrow-up-right"></i></a>
-                    </article>
-
-                    <article class="overview-card">
-                        <span class="card-number">04</span>
-                        <i data-lucide="book-open"></i>
-                        <h3>OUR HISTORY</h3>
-                        <p>Discover the journey behind Bangladesh Top 1.</p>
-                        <a href="history.html">READ OUR HISTORY <i data-lucide="arrow-up-right"></i></a>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- CURRENT SQUAD -->
-        <section class="squad-section section-padding">
-            <div class="container">
-
-                <div class="section-top">
-                    <div class="section-heading">
-                        <span class="eyebrow">REPRESENTING BT1</span>
-                        <h2>CURRENT <span>SQUAD</span></h2>
-                    </div>
-
-                    <a href="players.html" class="text-link">
-                        VIEW ALL PLAYERS
-                        <i data-lucide="arrow-up-right"></i>
-                    </a>
-                </div>
-
-                <div class="squad-grid">
-
-                    <article class="player-card">
-                        <div class="player-image">
-                            <img src="assets/images/players/shovo.png" alt="SHOVO">
-                            <span class="player-role">FIRST RUSHER</span>
-                        </div>
-                        <div class="player-info">
-                            <span>PLAYER 01</span>
-                            <h3>SHOVO</h3>
-                        </div>
-                    </article>
-
-                    <article class="player-card">
-                        <div class="player-image">
-                            <img src="assets/images/players/sajidx.png" alt="SAJIDX">
-                            <span class="player-role">BOMBER</span>
-                        </div>
-                        <div class="player-info">
-                            <span>PLAYER 02</span>
-                            <h3>SAJIDX</h3>
-                        </div>
-                    </article>
-
-                    <article class="player-card">
-                        <div class="player-image">
-                            <img src="assets/images/players/shahrin-x.png" alt="SHAHRIN X">
-                            <span class="player-role">SUPPORTER</span>
-                        </div>
-                        <div class="player-info">
-                            <span>PLAYER 03</span>
-                            <h3>SHAHRIN X</h3>
-                        </div>
-                    </article>
-
-                    <article class="player-card">
-                        <div class="player-image">
-                            <img src="assets/images/players/mehedi-prime.png" alt="MEHEDI PRIME">
-                            <span class="player-role">SNIPER</span>
-                        </div>
-                        <div class="player-info">
-                            <span>PLAYER 04</span>
-                            <h3>MEHEDI PRIME</h3>
-                        </div>
-                    </article>
-
-                </div>
-
-                <div class="squad-note">
-                    <i data-lucide="info"></i>
-                    RAAD is the team owner and an additional fifth player.
-                </div>
-
-            </div>
-        </section>
-
-        <!-- TOURNAMENT SECTION -->
-        <section class="tournament-section section-padding">
-            <div class="container">
-
-                <div class="section-top">
-                    <div class="section-heading">
-                        <span class="eyebrow">COMPETITIVE ARENA</span>
-                        <h2>TOURNAMENT <span>CENTER</span></h2>
-                    </div>
-
-                    <a href="tournaments.html" class="text-link">
-                        ALL TOURNAMENTS
-                        <i data-lucide="arrow-up-right"></i>
-                    </a>
-                </div>
-
-                <div class="tournament-placeholder">
-                    <div class="placeholder-icon">
-                        <i data-lucide="calendar-clock"></i>
-                    </div>
-                    <h3>THE NEXT BATTLE AWAITS</h3>
-                    <p>
-                        Tournament schedules, upcoming matches
-                        and official results will appear here.
-                    </p>
-                    <a href="tournaments.html" class="btn btn-outline">
-                        EXPLORE TOURNAMENTS
-                    </a>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- HISTORY BANNER -->
-        <section class="history-banner">
-            <div class="history-banner-overlay"></div>
-
-            <div class="container history-banner-content">
-                <span class="eyebrow">OUR LEGACY</span>
-                <h2>EVERY TEAM HAS A STORY.<br><span>THIS IS OURS.</span></h2>
-                <p>
-                    Discover the people, challenges and moments
-                    that shaped Bangladesh Top 1.
-                </p>
-                <a href="history.html" class="btn btn-primary">
-                    EXPLORE OUR HISTORY
-                    <i data-lucide="arrow-up-right"></i>
-                </a>
-            </div>
-        </section>
-
-        <!-- MEDIA -->
-        <section class="media-section section-padding">
-            <div class="container">
-
-                <div class="section-top">
-                    <div class="section-heading">
-                        <span class="eyebrow">INSIDE BT1</span>
-                        <h2>MEDIA <span>GALLERY</span></h2>
-                    </div>
-
-                    <a href="media.html" class="text-link">
-                        VIEW GALLERY
-                        <i data-lucide="arrow-up-right"></i>
-                    </a>
-                </div>
-
-                <div class="media-placeholder">
-                    <i data-lucide="images"></i>
-                    <h3>OUR MOMENTS. OUR MEMORIES.</h3>
-                    <p>Team photos, match moments and videos will appear here.</p>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section class="contact-banner">
-            <div class="container contact-content">
-                <div>
-                    <span class="eyebrow">STAY CONNECTED</span>
-                    <h2>FOLLOW THE <span>JOURNEY.</span></h2>
-                </div>
-
-                <a href="contact.html" class="btn btn-primary">
-                    CONTACT THE TEAM
-                    <i data-lucide="arrow-up-right"></i>
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <div class="container">
-
-            <div class="footer-main">
-
-                <div class="footer-brand">
-                    <img src="assets/images/logos/logo.png" alt="BT1 Logo">
-                    <h3>BANGLADESH <span>TOP 1</span></h3>
-                    <p>BUILT THROUGH PASSION. DRIVEN TO THE TOP.</p>
-                </div>
-
-                <div class="footer-links">
-                    <h4>EXPLORE</h4>
-                    <a href="players.html">Players</a>
-                    <a href="tournaments.html">Tournaments</a>
-                    <a href="achievements.html">Achievements</a>
-                    <a href="history.html">History</a>
-                </div>
-
-                <div class="footer-links">
-                    <h4>INFORMATION</h4>
-                    <a href="media.html">Media Gallery</a>
-                    <a href="contact.html">Contact</a>
-                    <a href="admin.html">Admin</a>
-                </div>
-
-            </div>
-
-            <div class="footer-bottom">
-                <p>© <span id="currentYear">2026</span> BANGLADESH TOP 1. ALL RIGHTS RESERVED.</p>
-                <span>OFFICIAL ESPORTS WEBSITE</span>
-            </div>
-
-        </div>
-    </footer>
-
-    <script src="js/main.js"></script>
-
-   <script src="js/database.js"></script>
-
+<header><nav class="nav" aria-label="Main">
+<a class="brand" href="#home"><img data-asset="logo" alt="Bangladesh Top 1 logo"><span>BD TOP 1<small>FREE FIRE ESPORTS</small></span></a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<div class="links" id="links">
+<a href="#home">Home</a><a href="#about">About</a><a href="#roster">Roster</a><a href="#achievements">Achievements</a><a href="#tournaments">Tournaments</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+</div></nav></header>
+
+<main>
+<section class="hero" id="home"><div class="hero-in">
+<div>
+<span class="kicker">🏆 FREE FIRE • BANGLADESH</span>
+<h1>BANGLADESH<br><span class="g">TOP</span> <span class="r">1</span></h1>
+<div class="slogan">“Born to Win, Builds Top 1”</div>
+<p>Bangladesh-এর গর্ব, Free Fire esports-এর অন্যতম জনপ্রিয় team। FFWS Bangladesh Grand Finalist, FFBPL Season 5-এ টানা table topper — এটাই BD TOP1-এর অফিসিয়াল হোম।</p>
+<a class="btn primary" href="#roster">Meet The Squad →</a><a class="btn ghost" href="#tournaments">Latest Results</a>
+</div>
+<div class="hero-logo"><img data-asset="logo" alt="Bangladesh Top 1 team logo — green shield, red disc, TOP1"></div>
+</div></section>
+
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+<section id="about"><div class="wrap reveal">
+<div class="sec-kicker">OUR STORY</div><h2>About The Team</h2>
+<p class="lead">Bangladesh Top 1 (BD TOP1) বাংলাদেশের একটি professional Free Fire esports team। দলটি FFWS Bangladesh 2025-এর Grand Final-এ 5th place অর্জন করে Global Finals-এর খুব কাছ থেকে ফিরে আসে, আর 2026-এ FFBPL Season 5 ও Vanguard Championship-এ ধারাবাহিকভাবে শীর্ষে লড়াই করছে।</p>
+<div class="stats">
+<div class="stat"><b data-count="86">0</b><span>Points — FFBPL S5 Round 2 (1st)</span></div>
+<div class="stat"><b data-count="62">0</b><span>Eliminations — Round 2</span></div>
+<div class="stat"><b data-count="2">0</b><span>Booyahs — Round 2</span></div>
+<div class="stat"><b data-count="5">0</b><span>FFWS BD 2025 Grand Final Place</span></div>
+</div>
+</div></section>
+
+<section id="roster" style="background:var(--bg2)"><div class="wrap reveal">
+<div class="sec-kicker">THE SQUAD</div><h2>Team Roster</h2>
+<p class="lead">Current lineup আর former legends — কার্ডে ক্লিক করলেই full profile।</p>
+<div class="filters" role="group" aria-label="Roster filter">
+<button class="on" data-filter="all">All Players</button>
+<button data-filter="current">Current Squad</button>
+<button data-filter="former">Former / Legends</button>
+</div>
+<div class="grid" id="rosterGrid"></div>
+</div></section>
+
+<section id="achievements"><div class="wrap reveal">
+<div class="sec-kicker">TROPHY ROAD</div><h2>Achievements & Journey</h2>
+<p class="lead">Verified tournament journey — কোনো বানানো title নয়, শুধু প্রমাণিত result।</p>
+<div class="tl" id="timeline"></div>
+</div></section>
+
+<section id="tournaments" style="background:var(--bg2)"><div class="wrap reveal">
+<div class="sec-kicker">MATCH CENTER</div><h2>Tournaments & Results</h2>
+<p class="lead">Recent ও ongoing tournament-এর verified result এক নজরে।</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Tournament</th><th>Stage</th><th>Result</th><th>Points / Note</th><th>Status</th></tr></thead>
+<tbody id="resultsBody"></tbody>
+</table></div>
+</div></section>
+
+<section id="gallery"><div class="wrap reveal">
+<div class="sec-kicker">MEDIA</div><h2>Gallery</h2>
+<p class="lead">Squad-এর আসল ছবি — ক্লিক করলে বড় করে দেখা যাবে।</p>
+<div class="gal" id="galleryGrid"></div>
+</div></section>
+
+<section id="contact" style="background:var(--bg2)"><div class="wrap reveal">
+<div class="sec-kicker">FAN ZONE</div><h2>Contact & Follow</h2>
+<p class="lead">Player-দের official channel-এ follow করো, আর fan message পাঠাও।</p>
+<div class="contact-grid">
+<div class="card"><h3 style="font-family:Orbitron">Official Channels</h3>
+<p style="color:var(--muted);margin-top:8px">Verified player channels ও team wiki:</p>
+<div class="social">
+<a href="https://liquipedia.net/freefire/Bangladesh_Top_1" target="_blank" rel="noopener">Liquipedia Wiki</a>
+<a href="https://www.youtube.com/@MEHEDIPRIME7" target="_blank" rel="noopener">Mehedi YT</a>
+<a href="https://www.youtube.com/@Sajidx.077" target="_blank" rel="noopener">Sajidx YT</a>
+<a href="https://www.youtube.com/@MAHFUZBHAI13" target="_blank" rel="noopener">Mahfuz YT</a>
+<a href="https://www.youtube.com/@prantodada07" target="_blank" rel="noopener">Pranto Dada YT</a>
+<a href="https://www.youtube.com/@alifgaming007" target="_blank" rel="noopener">Alif Gaming YT</a>
+<a href="https://www.tiktok.com/@shovogaming69" target="_blank" rel="noopener">Shovo TikTok</a>
+</div></div>
+<div class="card"><h3 style="font-family:Orbitron">Send Fan Message</h3>
+<form id="fanForm" novalidate>
+<label for="fanName">তোমার নাম</label><input id="fanName" required maxlength="60" placeholder="Your name">
+<label for="fanMsg">Message</label><textarea id="fanMsg" required rows="4" maxlength="500" placeholder="BD TOP1-এর জন্য শুভকামনা লেখো…"></textarea>
+<button class="btn primary" style="margin-top:18px;border:0;cursor:pointer" type="submit">Save Message 💌</button>
+<p id="fanCount" style="color:var(--muted);margin-top:12px"></p>
+</form></div>
+</div></div></section>
+</main>
+
+<footer>
+<img data-asset="logo" alt="Bangladesh Top 1 logo">
+<div style="font-family:Orbitron;font-weight:900;font-size:20px">BANGLADESH TOP 1</div>
+<p>Born to Win, Builds Top 1 • Free Fire Esports • Bangladesh 🇧🇩</p>
+<p style="margin-top:8px">© <span id="year"></span> Bangladesh Top 1. Fan-made official home — results verified from Liquipedia & tournament records.</p>
+</footer>
+
+<div class="modal" id="playerModal" role="dialog" aria-modal="true" aria-label="Player profile">
+<button class="close" data-close aria-label="Close">✕</button>
+<div class="modal-box"><img id="mImg" alt=""><div class="modal-body">
+<span class="role" id="mRole"></span><h2 id="mName" style="margin:12px 0 0"></h2>
+<p id="mReal" style="color:var(--gold);font-weight:700"></p><p id="mBio"></p>
+<div class="social" id="mSocial"></div>
+</div></div></div>
+
+<div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+<button class="close" data-close aria-label="Close">✕</button><img id="lbImg" alt="Player photo large view">
+</div>
+
+<button id="top" aria-label="Back to top">↑</button>
+<div class="toast" id="toast"></div>
+
+<script src="assets.js"></script>
+<script>
+const A=window.BT1_ASSETS||{};
+document.querySelectorAll("[data-asset]").forEach(el=>{el.src=A[el.dataset.asset]||""});
+const players=[
+{id:"mehedi",name:"TOP1-MEHEDI",real:"Mahidul Hasan Mehedi",role:"Sniper • Leader",type:"current",bio:"Team-এর sniper ও in-game leader। 2025-এ Red Cliff-এ খেলে আবার BD TOP1-এ ফিরেছেন। FFWS BD 2026 Fall-এ দলের হয়ে খেলেছেন।",social:[["YouTube","https://www.youtube.com/@MEHEDIPRIME7"]]},
+{id:"shovo",name:"TOP1-SHOVO7",real:"Shuvo Ahmed",role:"Rusher",type:"current",bio:"Aggressive rusher। Eid Mega Cup-এ Top Eliminator/MVP (44 eliminations) হয়েছেন, একাধিক match MVP-ও আছেন।",social:[["TikTok","https://www.tiktok.com/@shovogaming69"]]},
+{id:"sharin",name:"TOP1.SHARIN",real:"Sharin",role:"Support",type:"current",bio:"Support player। আগে The Goat-এ খেলতেন, June 2026-এ ছেড়ে December 2026-এ BD TOP1-এ যোগ দিয়েছেন।",social:[]},
+{id:"sajidx",name:"TOP1.SAJIDX",real:"Sajid (Sajidx)",role:"Bomber",type:"current",bio:"Bomber। The Goat, Electro, Rage (loan), Kingdom Hearts হয়ে 19 Nov 2026-এ BD TOP1-এ যোগ দিয়েছেন। FFBPL Season 4 ও Clash Masters Spring 2026 champion (আগের দলের হয়ে), Clash Masters MVP।",social:[["YouTube","https://www.youtube.com/@Sajidx.077"]]},
+{id:"mahfuz",name:"TOP1.MAHFUZ",real:"Shams Mahfuz",role:"Support",type:"current",bio:"Support player ও জনপ্রিয় creator। EXE-এর বিপক্ষে 1v4 clutch-এর জন্য পরিচিত।",social:[["YouTube","https://www.youtube.com/@MAHFUZBHAI13"],["TikTok","https://www.tiktok.com/@mahfuzbhai13"]]},
+{id:"pranto",name:"PRANTO DADA",real:"Arpon Das Pranto",role:"Bomber • Former",type:"former",bio:"Team-এর ex-player / former bomber, এখনো TOP1-PRANT0 নামে stream করেন। জনপ্রিয় creator (YouTube-এ 118K+ subscriber)।",social:[["YouTube","https://www.youtube.com/@prantodada07"]]},
+{id:"alif",name:"ALIF GAMING",real:"Alif Gaming",role:"Sniper • Former",type:"former",bio:"Former regular face ও sniper, শেষ BD TOP1 event FFMAI 2025। দলের সবচেয়ে বড় creator (YouTube-এ 332K+ subscriber)।",social:[["YouTube","https://www.youtube.com/@alifgaming007"],["Facebook","https://www.facebook.com/alifgaming0007"],["TikTok","https://www.tiktok.com/@alifgaming0007"]]}
+];
+const grid=document.getElementById("rosterGrid");
+function renderRoster(f="all"){grid.innerHTML=players.filter(p=>f==="all"||p.type===f).map(p=>`
+<article class="player" tabindex="0" data-id="${p.id}" aria-label="${p.name} profile">
+<img src="${A[p.id]}" alt="${p.name} photo" loading="lazy">
+<div class="info"><span class="role ${p.type==="former"?"former":""}">${p.role}</span>
+<h3>${p.name}</h3><p>${p.real}</p><span class="view">View Profile →</span></div></article>`).join("");
+grid.querySelectorAll(".player").forEach(c=>{c.onclick=()=>openPlayer(c.dataset.id);c.onkeydown=e=>{if(e.key==="Enter")openPlayer(c.dataset.id)}})}
+renderRoster();
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("on"));b.classList.add("on");renderRoster(b.dataset.filter)});
+const modal=document.getElementById("playerModal");
+function openPlayer(id){const p=players.find(x=>x.id===id);if(!p)return;
+document.getElementById("mImg").src=A[p.id];document.getElementById("mImg").alt=p.name+" photo";
+document.getElementById("mRole").textContent=p.role;document.getElementById("mName").textContent=p.name;
+document.getElementById("mReal").textContent=p.real;document.getElementById("mBio").textContent=p.bio;
+document.getElementById("mSocial").innerHTML=p.social.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join("")||"<span style='color:var(--muted)'>Official social link শীঘ্রই আসছে</span>";
+modal.classList.add("open")}
+const timeline=[
+["Oct 2025","FFWS Bangladesh 2025 — Grand Finalist (5th)","Dhaka-তে Grand Final-এ 95 points নিয়ে 5th place। Global Finals থেকে মাত্র প্রায় 4 points দূরে ছিল দলটি।"],
+["2025","FFMAI 2025","Free Fire MAX Asia Invitational-এ অংশগ্রহণ (Play-Ins-এ 78 points)।"],
+["2026","FFWS BD 2026 Spring & Fall","দুই season-এই 11th place; Fall-এ 64 points ও BDT 60,000 prize।"],
+["2026","FFBD Pro League Season 4","16th place, BDT 15,000 prize।"],
+["Dec 2026","FFBPL Season 5 — Table Topper","Round 1: 1st (89 pts, 2 Booyahs, 65 elims)। Round 2: 1st (86 pts, 2 Booyahs, 62 elims)। Round 3: 3rd (58 pts) — qualified।"],
+["14 Dec 2026","Vanguard Championship S02 — Grand Finalist","Fluxion Force-এর Grand Final-এ finalist, Game 1-এ Booyah। এছাড়া World Fire Championship ও Endgame Series S-02-তেও finalist।"]
+];
+document.getElementById("timeline").innerHTML=timeline.map(t=>`<div class="tl-item"><time>${t[0]}</time><div><h3>${t[1]}</h3><p>${t[2]}</p></div></div>`).join("");
+const results=[
+["FFBPL Season 5","Round 1","1st","89 pts • 2 Booyahs • 65 elims","live"],
+["FFBPL Season 5","Round 2","1st","86 pts • 2 Booyahs • 62 elims","live"],
+["FFBPL Season 5","Round 3","3rd — Qualified","58 pts","live"],
+["Vanguard Championship S02","Grand Final","Finalist","Game 1 Booyah • 14 Dec 2026","final"],
+["FFWS BD 2026 Fall","Grand Final","11th","64 pts • BDT 60,000","done"],
+["FFWS BD 2026 Spring","Grand Final","11th","—","done"],
+["FFWS BD 2025","Grand Final","5th","95 pts • Dhaka","final"],
+["FFBD Pro League S4","League","16th","BDT 15,000","done"]
+];
+document.getElementById("resultsBody").innerHTML=results.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="badge ${r[4]==="final"?"final":""}">${r[2]}</span></td><td>${r[3]}</td><td>${r[4]==="live"?'<span class="badge live">ONGOING</span>':r[4]==="final"?'<span class="badge final">FINALIST</span>':"Completed"}</td></tr>`).join("");
+document.getElementById("galleryGrid").innerHTML=players.map(p=>`<figure data-id="${p.id}"><img src="${A[p.id]}" alt="${p.name}" loading="lazy"><figcaption>${p.name}</figcaption></figure>`).join("");
+const lb=document.getElementById("lightbox");
+document.querySelectorAll(".gal figure").forEach(f=>f.onclick=()=>{document.getElementById("lbImg").src=A[f.dataset.id];lb.classList.add("open")});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove("open"));
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"))});
+const tickItems=["🏆 FFBPL S5 Round 2 — 1st Place, 86 Points","🔥 2 Booyahs • 62 Eliminations","🎯 Vanguard Championship S02 Grand Finalist","🇧🇩 FFWS BD 2025 Grand Final — 5th Place","💚 Born to Win, Builds Top 1"];
+document.getElementById("ticker").innerHTML=[...tickItems,...tickItems].map(t=>`<span>${t}</span>`).join("");
+/* nav */
+const burger=document.getElementById("burger"),links=document.getElementById("links");
+burger.onclick=()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
+links.querySelectorAll("a").forEach(a=>a.onclick=()=>links.classList.remove("open"));
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");
+e.target.querySelectorAll("[data-count]").forEach(el=>{const end=+el.dataset.count;let cur=0;const step=Math.max(1,Math.round(end/40));
+const iv=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(iv)}el.textContent=cur},28)})}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+/* fan form */
+const toast=document.getElementById("toast");
+function showToast(msg){toast.textContent=msg;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),3200)}
+function fanCount(){const n=JSON.parse(localStorage.getItem("bt1_fan")||"[]").length;document.getElementById("fanCount").textContent=n?`তোমার device-এ ${n}টি fan message save আছে 💚`:""}
+fanCount();
+document.getElementById("fanForm").onsubmit=e=>{e.preventDefault();
+const name=document.getElementById("fanName").value.trim(),msg=document.getElementById("fanMsg").value.trim();
+if(!name||!msg){showToast("নাম আর message দুটোই লেখো ⚠️");return}
+const arr=JSON.parse(localStorage.getItem("bt1_fan")||"[]");arr.push({name,msg,at:Date.now()});
+localStorage.setItem("bt1_fan",JSON.stringify(arr));e.target.reset();fanCount();showToast("Message save হয়েছে! BD TOP1 💚")};
+const topBtn=document.getElementById("top");
+addEventListener("scroll",()=>topBtn.style.display=scrollY>600?"block":"none");
+topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
-
