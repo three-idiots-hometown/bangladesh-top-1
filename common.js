@@ -49,7 +49,8 @@ return "🔥 <b>Latest Tournament Updates:</b>\n"+top+"\n👉 <a href='matches.h
 if(has("ffbpl","pro league","official","অফিসিয়াল"))return "🏆 <b>FFBPL Season 5 (Official):</b>\n• Round 1: #1 — 89 pts, 2 Booyahs, 65 elims\n• Round 2: #1 — 86 pts, 2 Booyahs, 62 elims\n• Round 3: #3 — 58 pts, Qualified ✅\nTable topper form-এ আছে BD TOP1!";
 if(has("ffws","world series","achievement","trophy","অর্জন","champion","জিত"))return "🏆 <b>বড় Achievement:</b>\n• FFWS BD 2025 Grand Final — 5th (95 pts)\n• Road To Glory 2026 — Runner-up\n• Endgame Series S-02 — CHAMPION (3 Dec 2026)\n• FFBPL S5 — টানা table topper\n• Vanguard S02 Grand Final — #4 (105 pts)\n👉 <a href='achievements.html'>Full Journey দেখো</a>";
 if(has("logo","লোগো","slogan"))return "🇧🇩 Team logo: সবুজ shield, লাল disc (Bangladesh flag colours), নিচে TOP1।\nSlogan: <b>“Born to Win, Builds Top 1”</b> 💚";
-if(has("youtube","channel","subscribe","চ্যানেল","follow"))return "📺 <b>Official Channels:</b>\n• Raad Vai YT — 2.08M+ subs\n• Mehedi Prime, Shovo 69x, Sajidx, Mahfuz Bhai, Pranto Dada, Alif Gaming\nসব link player profile-এ পাবা 👉 <a href='players.html'>Roster</a>";
+if(has("facebook group","fb group","group link","গ্রুপ","facebook","ফেসবুক"))return "👥 <b>Official Facebook Group:</b>\nBD TOP1-এর official fan group-এ join করো, match update আর আড্ডা ওখানেই!\n👉 <a href='https://www.facebook.com/groups/1139101504644099/' target='_blank' rel='noopener'>Official Facebook Group-এ Join করো</a>";
+if(has("youtube","channel","subscribe","চ্যানেল","follow"))return "📺 <b>Official Channels:</b>\n• Raad Vai YT — 2.08M+ subs\n• Mehedi Prime, Shovo 69x, Sajidx, Mahfuz Bhai, Pranto Dada, Alif Gaming\n• Official Facebook Group — fan community\nসব link player profile-এ পাবা 👉 <a href='players.html'>Roster</a>";
 if(has("hi","hello","হাই","হ্যালো","assalamu","আসসালামু","salam"))return "ওয়ালাইকুম আসসালাম! 💚 BD TOP1 fan-কে স্বাগতম। Team, player বা tournament নিয়ে কি জানতে চাও?";
 if(has("thank","ধন্যবাদ","valo","ভালো","best","সেরা"))return "ধন্যবাদ! 💚 BD TOP1 মানেই Born to Win। আর কিছু জানতে চাইলে প্রশ্ন করো!";
 if(has("founded","history","ইতিহাস","কবে","since"))return "📜 Bangladesh Top 1-এর যাত্রা শুরু <b>12 February 2023</b> (official team site অনুযায়ী)। 2025-এ FFWS Grand Finalist, 2026-এ Raad Vai YT-র ownership-এ নতুন era — Sajidx, Sharin signing আর FFBPL S5 table-topper form!";
@@ -111,5 +112,5 @@ c.onmouseleave=()=>c.style.transform=""})}
 window.BT1={iconFor,socialBtns,playerCard,matchCard,scheduledCard,bindTilt,memberImg,ICONS,esc};
 /* footer socials */
 const fs=document.getElementById("footerSocial");
-if(fs&&D.owner)fs.innerHTML=socialBtns(D.owner.social);
+if(fs&&D.owner)fs.innerHTML=socialBtns(D.owner.social.concat([["Facebook Group","https://www.facebook.com/groups/1139101504644099/"]]));
 })();
