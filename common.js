@@ -92,7 +92,7 @@ return `<article class="match ${m.type==="Official"?"official":"unofficial"}" da
 <h3>${esc(m.title)}</h3><p>${esc(m.note)}</p>${badges?`<div class="result-badges">${badges}</div>`:""}
 ${m.points?`<div class="pts-bar" role="img" aria-label="${m.points} points"><i style="width:${pts}%"></i></div>`:""}</div>
 <div class="match-side"><div class="res">${esc(m.result)}</div>
-${m.link?`<a class="watch" href="${esc(m.link)}" target="_blank" rel="noopener">${ICONS.youtube}<span>Watch Result</span></a>`:`<span class="no-link">Standings verified</span>`}
+${(m.stream||m.link)?`<a class="watch watch-stream" href="${esc(m.stream||m.link)}" target="_blank" rel="noopener" aria-label="Watch stream: ${esc(m.title)}">${ICONS.youtube}<span>🔴 Watch Stream</span></a>`:""}${m.resultLink?`<a class="watch watch-result" href="${esc(m.resultLink)}" target="_blank" rel="noopener" aria-label="Watch result: ${esc(m.title)}">${ICONS.facebook||""}<span>🏆 Watch Result</span></a>`:""}${!(m.stream||m.link)&&!m.resultLink?`<span class="no-link">Standings verified</span>`:""}
 <button type="button" class="share-btn" data-share="${esc(m.title+" — "+m.result+" | Bangladesh Top 1")}">Share ↗</button></div>
 </article>`}
 function scheduledCard(m){return `<article class="sched-card">

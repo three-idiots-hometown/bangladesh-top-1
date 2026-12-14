@@ -314,3 +314,7 @@ footer .social a{background:#0a2416}
 .about-toggle{margin-top:4px;cursor:pointer;font:inherit}
 @media(max-width:480px){.about-story p{font-size:15.5px}.about-story p:first-child{font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){.about-more{transition:none}}
+.match-side .watch{display:flex;justify-content:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);text-decoration:none}
+.match-side .watch-stream{color:#ff5252;border-color:rgba(244,42,65,.45)}
+.match-side .watch-result{color:var(--gold);border-color:rgba(255,193,7,.45)}
+.match-side .watch:hover{transform:translateY(-2px)}
