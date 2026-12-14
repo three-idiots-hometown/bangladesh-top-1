@@ -49,12 +49,15 @@
 
 <section style="background:var(--bg2)"><div class="wrap reveal">
 <div class="sec-kicker">OUR STORY</div><h2>About The Team</h2>
-<p class="lead">Bangladesh Top 1 (BD TOP1) — 12 February 2023 থেকে যাত্রা। FFWS Bangladesh 2025 Grand Final-এ 5th, 2026-এ Raad Vai YT-র ownership-এ Sajidx ও Sharin signing, FFBPL Season 5-এ টানা table topper, আর প্রতিদিন unofficial tournament-এ champion হওয়ার লড়াই।</p>
-<div class="stats">
-<div class="stat"><b data-count="89">0</b><span>Points — FFBPL S5 Round 1 (1st)</span></div>
-<div class="stat"><b data-count="86">0</b><span>Points — FFBPL S5 Round 2 (1st)</span></div>
-<div class="stat"><b data-count="105">0</b><span>Points — Vanguard S02 Grand Final</span></div>
-<div class="stat"><b data-count="2080000">0</b><span>Raad Vai YT Subscribers</span></div>
+<div class="about-story">
+<p>Bangladesh Top 1, সবার কাছে BD TOP1 — বাংলাদেশের Free Fire esports-এর একটা নাম, যার গল্পটা শুধু trophy দিয়ে মাপা যায় না। সবুজ মাঠ আর লাল সূর্যের রঙ বুকে নিয়ে এই দলটা প্রতিটা match-এ নামে একটাই বিশ্বাস নিয়ে: “Born to Win, Builds Top 1।” দেশের সবচেয়ে বড় মঞ্চ FFWS Bangladesh 2025-এর Grand Final-এ 5th place পাওয়ার পর থেকে BD TOP1 প্রমাণ করেছে, তারা শুধু অংশ নিতে আসে না — তারা শীর্ষের জন্যই লড়ে।</p>
+<div class="about-more" id="aboutMore" hidden>
+<p>সেই Grand Final-এর মঞ্চে দলটার হয়ে লড়েছিলেন Raad, Mehedi, Alif, Mahfuz আর Pranto — 95 points নিয়ে Global Finals-এর স্বপ্নটা হাতের নাগালের একটু বাইরে থেকে গেলেও, ওই লড়াইটাই BD TOP1-কে বাংলাদেশের Free Fire ভক্তদের হৃদয়ে জায়গা করে দেয়। এরপর দলটা খেলেছে Free Fire MAX Asia Invitational (FFMAI) 2025-এর মতো আন্তর্জাতিক মঞ্চে, আর FFWS Bangladesh 2026-এর Spring ও Fall — দুই season-এই দেশের সেরা দলগুলোর সাথে টক্কর দিয়েছে। হার-জিত যাই হোক, BD TOP1 কখনো মাঠ ছেড়ে যায়নি; প্রতিটা season-এ তারা ফিরে এসেছে আরও শক্ত হয়ে।</p>
+<p>2026 সালের November-এ দলটার গল্পে আসে নতুন অধ্যায়। বাংলাদেশের অন্যতম biggest YouTuber Raad Vai YT — যিনি একসময় নিজেই TOP.1RAAD নামে এই দলের হয়ে খেলেছেন — এখন দলটার owner। তাঁর face reveal হয়নি, কিন্তু তাঁর iconic bundle character-ই কোটি ভক্তের কাছে তাঁর পরিচয়। তাঁর নেতৃত্বে দলে যোগ দিয়েছেন Sajidx আর Sharin, আর Mehedi-র নেতৃত্বে Shovo7 ও Mahfuz-কে নিয়ে গড়ে উঠেছে আজকের starting five।</p>
+<p>নতুন এই squad-এর শক্তির প্রমাণ মিলেছে FFBPL Season 5-এ — Round 1-এ 89 points আর Round 2-তে 86 points নিয়ে টানা দুই round-এই table-এর শীর্ষে, তারপর Round 3 থেকেও qualify করে সামনে এগিয়ে গেছে দলটা। শুধু official tournament-ই নয়, প্রায় প্রতিদিনই BD TOP1 খেলে unofficial tournament — Fluxion Force, NitroKnight-সহ নানা org-এর channel-এ, সন্ধ্যা থেকে গভীর রাত পর্যন্ত। Vanguard Championship Season 02-এর Grand Final-এ 105 points আর Endgame Series-এ champion হওয়ার মুহূর্তগুলোই বলে দেয়, এই দলটা প্রতিদিন নিজেদের প্রমাণ করতে নামে।</p>
+<p>BD TOP1-এর গল্প আসলে একটা বিশ্বাসের গল্প — বাংলাদেশের ছেলেরা পারবে, শীর্ষে উঠবেই। প্রতিটা Booyah, প্রতিটা clutch, প্রতিটা হারের পর আবার ঘুরে দাঁড়ানো — সব মিলিয়েই এই দল। আর এই গল্পের পরের পৃষ্ঠাটা লেখা হচ্ছে প্রতিদিন, প্রতিটা match-এ।</p>
+</div>
+<button class="btn ghost about-toggle" id="aboutToggle" type="button" aria-expanded="false" aria-controls="aboutMore">Read more ↓</button>
 </div>
 </div></section>
 
@@ -101,6 +104,7 @@
 const A=window.BT1_ASSETS,D=window.BT1_DATA;
 document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
 
+(function(){const b=document.getElementById("aboutToggle"),m=document.getElementById("aboutMore");if(!b||!m)return;b.addEventListener("click",()=>{const open=!m.classList.contains("open");if(open){m.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add("open")))}else{m.classList.remove("open");setTimeout(()=>{if(!m.classList.contains("open"))m.hidden=true},620)}b.setAttribute("aria-expanded",open?"true":"false");b.textContent=open?"Read less ↑":"Read more ↓"})})();
 document.getElementById("latestMatches").innerHTML=D.daily.slice(0,3).map(BT1.matchCard).join("");
 document.getElementById("rosterPreview").innerHTML=D.players.filter(p=>p.type==="current").map(BT1.playerCard).join("");
 BT1.bindTilt();
