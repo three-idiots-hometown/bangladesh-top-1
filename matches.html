@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matches, Results & Schedule — Bangladesh Top 1</title>
+<title>Matches & Results — Bangladesh Top 1</title>
 <meta name="description" content="Bangladesh Top 1 daily unofficial tournament updates and official results — Fluxion Force, NitroKnight, KSA, FFBPL Season 5.">
 <meta property="og:title" content="Daily Matches & Tournaments — Bangladesh Top 1">
 <meta property="og:description" content="Bangladesh Top 1 daily unofficial tournament updates and official results — Fluxion Force, NitroKnight, KSA, FFBPL Season 5.">
@@ -21,23 +21,14 @@
 <div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html" class="active" aria-current="page">Matches</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></div></nav></header>
 <main>
 <section class="page-hero"><div class="wrap reveal in">
-<div class="sec-kicker">🔴 DAILY TOURNAMENT UPDATE • <span id="lastUpdated"></span></div>
-<h1>Matches, Results &amp; Schedule</h1>
-<p class="lead">BD TOP1 প্রায় <b>প্রতিদিনই</b> unofficial tournament খেলে — Fluxion Force, NitroKnight, KSA, ZA NILOY-সহ নানা org channel-এ। Official season-এ official tour। এখানে <b>Unofficial result</b>, <b>Official result</b> আর <b>Upcoming schedule</b> — তিনটা আলাদা tab-এ, channel, placement, points, Booyah আর watch link সহ।</p>
-<div class="update-strip" role="note"><span class="live-dot" aria-hidden="true"></span><p id="updateNote"></p></div>
-<div class="slot-grid">
-<div class="slot-card"><span>⏰ Next usual evening slot</span><b id="slotCountdown">—</b><small>সন্ধ্যা ৭টা / রাত ১০টা pattern • fixture সন্ধ্যায় confirm হয়, guaranteed match না</small></div>
-<div class="slot-card"><span>⚔️ Unofficial results</span><b id="statUnofficial">—</b><small>December daily cups • verified entries</small></div>
-<div class="slot-card"><span>🏆 Official results</span><b id="statOfficial">—</b><small>FFBPL Season 5 • Garena official</small></div>
-<div class="slot-card"><span>📅 Upcoming / Scheduled</span><b id="statScheduled">—</b><small>Channel pattern + qualified finals (TBA)</small></div>
-</div></div></section>
+<h1>Matches &amp; Results</h1>
+</div></section>
 
 <section class="matches-sec"><div class="wrap reveal">
 <div class="tabs" role="tablist" aria-label="Tournament type">
 <button role="tab" aria-selected="true" class="tab on" data-tab="all">All <span class="count" id="cAll"></span></button>
 <button role="tab" aria-selected="false" class="tab" data-tab="Unofficial">⚔️ Unofficial Results <span class="count" id="cUnofficial"></span></button>
 <button role="tab" aria-selected="false" class="tab" data-tab="Official">🏆 Official Results <span class="count" id="cOfficial"></span></button>
-<button role="tab" aria-selected="false" class="tab" data-tab="scheduled" id="scheduled">📅 Upcoming / Scheduled <span class="count" id="cScheduled"></span></button>
 </div>
 <div class="match-tools">
 <label class="search-box"><span aria-hidden="true">🔎</span><input id="matchSearch" type="search" placeholder="Tournament, channel বা result খুঁজো…" aria-label="Search matches"></label>
@@ -47,7 +38,7 @@
 <div id="resultSummary" class="result-summary" aria-live="polite"></div>
 <div id="dailyList"></div>
 <div id="emptyState" class="empty-state" hidden><b>কিছু পাওয়া যায়নি</b><p>Search বা channel filter বদলে আবার try করো।</p><button class="btn primary small" id="resetFilters" type="button">Reset filters</button></div>
-<p class="fine-note">📌 সততা note: যেখানে placement/points verified না, সেখানে “Played / Finalist” লেখা আছে — অনুমান করে result বানানো হয় না। Upcoming tab-এ channel-দের pre-scheduled usual slot আর qualified finals আছে; confirm date announce হলেই সেটা আলাদা করে বসানো হবে। আজকের match জানতে <b>TOP 1 AGENT</b>-কে জিজ্ঞেস করো।</p>
+<p class="fine-note">📌 সততা note: যেখানে placement/points verified না, সেখানে “Played / Finalist” লেখা আছে — অনুমান করে result বানানো হয় না। আজকের match জানতে <b>TOP 1 AGENT</b>-কে জিজ্ঞেস করো।</p>
 </div></section>
 </main>
 <footer>
@@ -67,17 +58,12 @@
 const A=window.BT1_ASSETS,D=window.BT1_DATA;
 document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
 const $=id=>document.getElementById(id);
-$("lastUpdated").textContent="Last updated: "+(D.lastUpdated||"");
-$("updateNote").textContent="✅ "+(D.updateNote||"");
 const unofficial=D.daily.filter(m=>m.type==="Unofficial"),official=D.daily.filter(m=>m.type==="Official");
-$("statUnofficial").textContent=unofficial.length+" matches";
-$("statOfficial").textContent=official.length+" rounds";
-$("statScheduled").textContent=(D.scheduled||[]).length+" entries";
 $("cAll").textContent=D.daily.length;$("cUnofficial").textContent=unofficial.length;
-$("cOfficial").textContent=official.length;$("cScheduled").textContent=(D.scheduled||[]).length;
+$("cOfficial").textContent=official.length;
 [...new Set(D.daily.map(m=>m.channel))].sort().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("channelFilter").appendChild(o)});
-let tab=new URLSearchParams(location.search).get("tab")||(location.hash==="#scheduled"?"scheduled":"all");
-if(!["all","Unofficial","Official","scheduled"].includes(tab))tab="all";
+let tab=new URLSearchParams(location.search).get("tab")||"all";
+if(!["all","Unofficial","Official"].includes(tab))tab="all";
 function dhakaToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
 function groupLabel(iso){if(!iso)return"Earlier";const t=dhakaToday();
 const y=new Date(t+"T12:00:00");y.setDate(y.getDate()-1);const ys=y.toISOString().slice(0,10);
@@ -86,12 +72,6 @@ return new Date(iso+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month
 function render(){
  document.querySelectorAll(".tab").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
  const q=$("matchSearch").value.trim().toLowerCase(),ch=$("channelFilter").value;
- if(tab==="scheduled"){
-   const list=(D.scheduled||[]).filter(m=>(!ch||m.channel.includes(ch))&&(!q||JSON.stringify(m).toLowerCase().includes(q)));
-   $("resultSummary").innerHTML="<b>📅 Upcoming / Scheduled</b> — channel-দের usual pre-scheduled slot (expected pattern, guaranteed fixture না) + BD TOP1 qualified finals যেগুলোর date এখনো TBA।";
-   $("dailyList").innerHTML=list.map(BT1.scheduledCard).join("");
-   $("emptyState").hidden=list.length>0;return;
- }
  let list=D.daily.filter(m=>(tab==="all"||m.type===tab)&&(!ch||m.channel===ch)&&(!q||JSON.stringify(m).toLowerCase().includes(q)));
  const champs=list.filter(m=>/champion|#1/i.test(m.result)).length;
  const pts=list.reduce((a,m)=>a+(m.points||0),0),boo=list.reduce((a,m)=>a+(m.booyahs||0),0);
@@ -100,18 +80,12 @@ function render(){
  list.forEach(m=>{const g=groupLabel(m.iso);if(g!==last){html+=`<h2 class="date-group">${g}</h2>`;last=g}html+=BT1.matchCard(m)});
  $("dailyList").innerHTML=html;$("emptyState").hidden=list.length>0;
 }
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;history.replaceState(null,"",tab==="scheduled"?"#scheduled":"#");render()});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
 $("matchSearch").addEventListener("input",render);$("channelFilter").addEventListener("change",render);
 $("resetFilters").onclick=()=>{$("matchSearch").value="";$("channelFilter").value="";tab="all";render()};
-$("sharePage").onclick=async()=>{const d={title:document.title,text:"Bangladesh Top 1 — daily unofficial & official tournament results, schedule",url:location.href};
+$("sharePage").onclick=async()=>{const d={title:document.title,text:"Bangladesh Top 1 — daily unofficial & official tournament results",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.text+" "+d.url);bt1Toast("✅ Page link copy হয়ে গেছে!")}}catch(_){}};
-function countdown(){const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Dhaka"}));
-const slots=[19,22].map(h=>{const d=new Date(now);d.setHours(h,0,0,0);if(d<=now)d.setDate(d.getDate()+1);return d});
-const next=slots.sort((a,b)=>a-b)[0],diff=next-now;
-const hh=Math.floor(diff/3.6e6),mm=Math.floor(diff%3.6e6/6e4),ss=Math.floor(diff%6e4/1e3);
-$("slotCountdown").textContent=`${next.getHours()===19?"7:00 PM":"10:00 PM"} • ${hh}h ${String(mm).padStart(2,"0")}m ${String(ss).padStart(2,"0")}s`;}
-countdown();setInterval(countdown,1000);render();
-addEventListener("hashchange",()=>{if(location.hash==="#scheduled"){tab="scheduled";render()}});
+render();
 </script>
 </body>
 </html>

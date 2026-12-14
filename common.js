@@ -19,7 +19,7 @@ const btn=document.createElement("button");btn.id="daBtn";btn.innerHTML='<span c
 const panel=document.createElement("div");panel.id="daPanel";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","TOP 1 AGENT chat");
 panel.innerHTML=`<div class="da-head"><span class="agent-ava big" aria-hidden="true">1</span><div><b>TOP 1 AGENT</b><small>● BD TOP1 Official Assistant • Born to Win</small></div><button id="daClose" aria-label="Close chat">✕</button></div>
 <div id="daMsgs"></div>
-<div class="da-chips">${["আজকের match update","Upcoming schedule","Owner কে?","Player list","Latest result","FFBPL S5 result","Raad Vai YT"].map(c=>`<button type="button">${c}</button>`).join("")}</div>
+<div class="da-chips">${["আজকের match update","Owner কে?","Player list","Latest result","FFBPL S5 result","Raad Vai YT"].map(c=>`<button type="button">${c}</button>`).join("")}</div>
 <form class="da-form" id="daForm"><input id="daInput" placeholder="BD TOP1 নিয়ে প্রশ্ন করো…" maxlength="300" autocomplete="off"><button type="submit">➤</button></form>`;
 document.body.append(btn,panel);
 const msgs=panel.querySelector("#daMsgs");
@@ -43,10 +43,9 @@ if(has("mahfuz","মাহফুজ"))return playerAnswer(P("mahfuz"));
 if(has("pranto","প্রান্ত"))return playerAnswer(P("pranto"));
 if(has("alif","আলিফ"))return playerAnswer(P("alif"));
 if(has("player","roster","squad","lineup","প্লেয়ার","দল"))return "🏆 <b>Current Squad:</b>\n• TOP1-MEHEDI — Sniper/Leader\n• TOP1-SHOVO7 — Rusher\n• TOP1.SHARIN — Support\n• TOP1.SAJIDX — Bomber\n• TOP1.MAHFUZ — Support\nSubstitute: Pranto Dada • Former: Alif Gaming\n👉 <a href='players.html'>Roster দেখো</a>";
-if(has("upcoming","schedule","scheduled","কখন খেলা","next match"))return "📅 <b>Upcoming / Scheduled:</b>\n• Fluxion Force Champion Rush final — usual slot রাত ১০টা (final night)\n• NitroKnight evening cup — সন্ধ্যা ৭টা–রাত ৯টা pattern\n• Qualified finals (KSA, Endgame S-03, NKO, Spider Hunt, Requiem) — date TBA\nFixture সাধারণত সন্ধ্যায় confirm হয়, অনুমান করে date দেওয়া হয় না।\n👉 <a href='matches.html#scheduled'>Scheduled tab দেখো</a>";
 if(has("today","আজ","daily","update","match","ম্যাচ","unofficial","tournament","টুর্নামেন্ট","fluxion","vanguard","champion rush")){
 const top=D.daily.slice(0,3).map(d=>`• <b>${d.date}</b> — ${d.title}\n  ${d.result} (${d.channel})`).join("\n");
-return "🔥 <b>Latest Tournament Updates:</b>\n"+top+"\n👉 <a href='matches.html'>সব Daily Update দেখো</a>\nUnofficial tour প্রায় প্রতিদিনই হয়, সাধারণত সন্ধ্যা ৭টা–রাত ১০টায়। Matches page-এ Upcoming / Scheduled tab-এ channel অনুযায়ী usual schedule দেখো — fixture সাধারণত সন্ধ্যায় confirm হয়।";}
+return "🔥 <b>Latest Tournament Updates:</b>\n"+top+"\n👉 <a href='matches.html'>সব Daily Update দেখো</a>\nUnofficial tour প্রায় প্রতিদিনই হয়, সাধারণত সন্ধ্যা ৭টা–রাত ১০টায়।";}
 if(has("ffbpl","pro league","official","অফিসিয়াল"))return "🏆 <b>FFBPL Season 5 (Official):</b>\n• Round 1: #1 — 89 pts, 2 Booyahs, 65 elims\n• Round 2: #1 — 86 pts, 2 Booyahs, 62 elims\n• Round 3: #3 — 58 pts, Qualified ✅\nTable topper form-এ আছে BD TOP1!";
 if(has("ffws","world series","achievement","trophy","অর্জন","champion","জিত"))return "🏆 <b>বড় Achievement:</b>\n• FFWS BD 2025 Grand Final — 5th (95 pts)\n• Road To Glory 2026 — Runner-up\n• Endgame Series S-02 — CHAMPION (3 Dec 2026)\n• FFBPL S5 — টানা table topper\n• Vanguard S02 Grand Final — #4 (105 pts)\n👉 <a href='achievements.html'>Full Journey দেখো</a>";
 if(has("logo","লোগো","slogan"))return "🇧🇩 Team logo: সবুজ shield, লাল disc (Bangladesh flag colours), নিচে TOP1।\nSlogan: <b>“Born to Win, Builds Top 1”</b> 💚";
