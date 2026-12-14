@@ -67,6 +67,8 @@ scheduled:[
 {title:"Pending Finals — BD TOP1 Qualified",channel:"Multiple orgs",type:"Unofficial",time:"TBA",cadence:"Date announce বাকি",status:"Qualified • TBA",next:"KSA S-4 Grand Final • Endgame S-03 Grand Final • NKO Elite S-3 next stage • Spider Hunt S-2 next stage • Requiem Arena final",note:"BD TOP1 এই stage গুলোতে qualify/advance করেছে, কিন্তু final-এর verified date এখনো announce হয়নি। Date পেলেই Upcoming-এ confirm করে বসানো হবে — অনুমান করে date দেওয়া হয় না।",link:""},
 {title:"FFBPL Season 5 — Next Official Round",channel:"Official (Garena)",type:"Official",time:"TBA",cadence:"Official season",status:"Qualified • TBA",next:"Round 3-এ #3 (58 pts) হয়ে qualified — next round-এর official date announce হলে এখানে আসবে।",note:"Official tournament unofficial daily cup থেকে আলাদা — result Official tab-এও পাবা।",link:""}
 ],
+/* LIVE banner: set live:{title:"...",channel:"...",link:"https://...",startedAt:"10:00 PM"} while a match is live; set live:null when finished. A daily[] entry with live:true or result:"LIVE" also triggers the banner. */
+live:null,
 timeline:[
 ["12 Feb 2023","Team Created","Bangladesh Top 1-এর যাত্রা শুরু (official team site অনুযায়ী)।"],
 ["Oct 2025","FFWS Bangladesh 2025 — Grand Finalist (5th)","Dhaka-তে Grand Final-এ 95 points নিয়ে 5th। Global Finals থেকে মাত্র প্রায় 4 points দূরে।"],

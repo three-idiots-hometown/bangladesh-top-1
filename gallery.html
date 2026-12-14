@@ -21,7 +21,7 @@
 <div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="achievements.html">Achievements</a><a href="gallery.html" class="active" aria-current="page">Gallery</a><a href="fanzone.html">Fan Zone</a></div></nav></header>
 <main>
 <section class="page-hero"><div class="wrap reveal in">
-<div class="sec-kicker">MEDIA</div><h1>Gallery</h1><p class="lead">Owner ও squad-এর আসল ছবি — ক্লিক করলে বড় করে দেখা যাবে।</p>
+<div class="sec-kicker">MEDIA</div><h1>Gallery</h1><p class="lead">Owner ও squad-এর আসল ছবি — ক্লিক করলে বড় করে দেখা যাবে। প্রতিটা ছবি থেকে 1080×1920 phone wallpaper-ও download করা যাবে 📱</p>
 </div></section>
 <section><div class="wrap reveal">
 <div class="gal" id="galleryGrid"></div>
@@ -49,7 +49,8 @@ const A=window.BT1_ASSETS,D=window.BT1_DATA;
 document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
 
 const galItems=[["logo","Bangladesh Top 1 Team Logo",false],["raad","RAAD VAI YT — Owner",false],["raadLogo","Raad Vai Esports Logo",false],...D.players.map(p=>[p.id,p.name,false])];
-document.getElementById("galleryGrid").innerHTML=galItems.map(g=>`<figure class="${g[2]?"white":""}" data-id="${g[0]}" tabindex="0" role="button" aria-label="${g[1]} বড় করে দেখো"><img src="${A[g[0]]}" alt="${g[1]}"><figcaption>${g[1]}</figcaption></figure>`).join("");
+document.getElementById("galleryGrid").innerHTML=galItems.map(g=>`<figure class="${g[2]?"white":""}" data-id="${g[0]}" tabindex="0" role="button" aria-label="${g[1]} বড় করে দেখো"><img src="${A[g[0]]}" alt="${g[1]}"><button type="button" class="wp-btn" data-wp="${g[0]}" data-label="${g[1]}" aria-label="${g[1]} wallpaper download">📱 Wallpaper</button><figcaption>${g[1]}</figcaption></figure>`).join("");
+document.querySelectorAll("[data-wp]").forEach(b=>b.onclick=e=>{e.stopPropagation();BT1.downloadWallpaper(b.dataset.wp,b.dataset.label)});
 const lb=document.getElementById("lightbox");
 function openLb(id){document.getElementById("lbImg").src=A[id];lb.classList.add("open")}
 document.querySelectorAll(".gal figure").forEach(f=>{f.onclick=()=>openLb(f.dataset.id);

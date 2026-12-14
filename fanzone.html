@@ -38,7 +38,19 @@
 <button class="btn primary" style="margin-top:18px" type="submit">Save Message 💌</button>
 <p id="fanCount" style="color:var(--muted);margin-top:12px"></p>
 </form></div>
-</div></div></section>
+</div>
+<div class="reminder-card reveal">
+<div class="sec-kicker">⏰ MATCH REMINDER</div><h3 style="font-family:Orbitron;font-size:24px;margin-top:8px">Match Reminder চালু করো</h3>
+<p id="remText">BD TOP1 প্রায় প্রতিদিন সন্ধ্যা ৭টা ও রাত ১০টার slot-এ unofficial tournament খেলে। Reminder চালু করলে ওই সময়ে আর website-এ LIVE match এলে browser notification পাবা। <b>সততা note:</b> এটা static website, তাই server push নেই — notification কাজ করবে যখন browser খোলা/allow করা থাকবে; browser বন্ধ থাকলে reminder নাও আসতে পারে।</p>
+<div class="slot-row">
+<label><input type="checkbox" id="slot19" checked> 🌆 সন্ধ্যা ৭টা (7 PM)</label>
+<label><input type="checkbox" id="slot22" checked> 🌙 রাত ১০টা (10 PM)</label>
+</div>
+<div class="hero-btns"><button class="btn primary" id="remBtn" type="button">⏰ Reminder চালু করো</button>
+<a class="btn ghost" href="quiz.html">🧠 Fan Quiz খেলো</a><a class="btn ghost" href="compare.html">⚔️ Player Compare</a></div>
+<p id="remStatus" style="margin-top:14px;font-weight:700" aria-live="polite"></p>
+</div>
+</div></section>
 
 </main>
 <footer>
@@ -72,6 +84,23 @@ document.getElementById("fanChannels").innerHTML=channels.map(c=>`<a class="chan
 document.getElementById("openDA").onclick=()=>document.getElementById("daBtn").click();
 function fanCount(){const n=JSON.parse(localStorage.getItem("bt1_fan")||"[]").length;document.getElementById("fanCount").textContent=n?`তোমার device-এ ${n}টি fan message save আছে 💚`:""}
 fanCount();
+(function(){const en=BT1.lang==="en";const btn=document.getElementById("remBtn"),st=document.getElementById("remStatus");
+if(en)document.getElementById("remText").innerHTML="BD TOP1 plays unofficial tournaments almost every day in the 7 PM and 10 PM slots. Turn on the reminder to get a browser notification at those times and when a LIVE match appears on the website. <b>Honest note:</b> this is a static website with no server push — notifications work while your browser is open/allowed; if the browser is fully closed the reminder may not arrive.";
+function show(){const s=BT1.reminderState();
+ document.getElementById("slot19").checked=(s.slots||[19,22]).includes(19);
+ document.getElementById("slot22").checked=(s.slots||[19,22]).includes(22);
+ btn.textContent=s.enabled?(en?"🔕 Turn Reminder Off":"🔕 Reminder বন্ধ করো"):(en?"⏰ Turn Reminder On":"⏰ Reminder চালু করো");
+ st.textContent=s.enabled?(en?"✅ Reminder is ON — 7 PM / 10 PM slots + LIVE match alerts.":"✅ Reminder চালু আছে — সন্ধ্যা ৭টা / রাত ১০টা slot + LIVE match alert পাবা।"):"";}
+btn.onclick=async()=>{const s=BT1.reminderState();
+ if(s.enabled){s.enabled=false;BT1.saveReminder(s);show();return}
+ if(!("Notification" in window)){st.textContent=en?"⚠️ This browser does not support notifications.":"⚠️ এই browser-এ notification support নেই।";return}
+ const perm=await Notification.requestPermission();
+ if(perm!=="granted"){st.textContent=en?"⚠️ Notification permission was not granted — allow notifications in browser settings to use reminders.":"⚠️ Notification permission দেওয়া হয়নি — browser settings থেকে allow করলে reminder কাজ করবে।";return}
+ const slots=[];if(document.getElementById("slot19").checked)slots.push(19);if(document.getElementById("slot22").checked)slots.push(22);
+ BT1.saveReminder({enabled:true,slots:slots.length?slots:[19,22]});
+ BT1.notify("⏰ BD TOP1 Reminder ON",en?"You will be notified at match slots and when BD TOP1 goes LIVE.":"Match slot-এ আর BD TOP1 LIVE হলে notification পাবা।");
+ show();};
+show();})();
 document.getElementById("fanForm").onsubmit=e=>{e.preventDefault();
 const name=document.getElementById("fanName").value.trim(),msg=document.getElementById("fanMsg").value.trim();
 if(!name||!msg){bt1Toast("নাম আর message দুটোই লেখো ⚠️");return}

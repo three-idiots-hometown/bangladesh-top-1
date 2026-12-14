@@ -165,3 +165,218 @@ window.BT1={iconFor,socialBtns,playerCard,matchCard,scheduledCard,bindTilt,membe
 const fs=document.getElementById("footerSocial");
 if(fs&&D.owner)fs.innerHTML=socialBtns(D.owner.social.concat([["Facebook Group","https://www.facebook.com/groups/1139101504644099/"]]));
 })();
+
+/* ===== v5 features: live banner, theme, language, reminder, wallpaper ===== */
+(function(){
+const A=window.BT1_ASSETS||{},D=window.BT1_DATA||{};
+const lang=localStorage.getItem("bt1_lang")==="en"?"en":"bn";
+const theme=localStorage.getItem("bt1_theme")==="light"?"light":"dark";
+document.documentElement.dataset.theme=theme;
+document.documentElement.lang=lang==="en"?"en":"bn";
+const T={
+bn:{live:"LIVE চলছে",watch:"Watch Stream",compare:"Compare",quiz:"Quiz",themeLight:"☀️ Light",themeDark:"🌙 Dark",langBtn:"EN",reminder:"Match Reminder",wallpaper:"📱 Wallpaper"},
+en:{live:"LIVE NOW",watch:"Watch Stream",compare:"Compare",quiz:"Quiz",themeLight:"☀️ Light",themeDark:"🌙 Dark",langBtn:"বাংলা",reminder:"Match Reminder",wallpaper:"📱 Wallpaper"}}[lang];
+/* English bios (verified facts, translated) */
+const BIO_EN={
+raad:"One of Bangladesh's biggest YouTubers, Raad Vai YT is the owner of Bangladesh Top 1. His face has never been revealed, so he presents himself everywhere through his iconic in-game bundle character. He played the FFWS Bangladesh Grand Final in 2025 as TOP.1RAAD and now leads the squad as team owner. Road to Glory Content Legend in both 2025 and 2026.",
+mehedi:"The team's sniper and in-game leader. He joined BD TOP1 on 20 July 2025 and led the team at the FFWS Bangladesh 2025 Grand Final (5th). Famous for long-range AWM sniping highlights, with 80K+ subscribers on MEHEDI PRIME. His motto: “WORK HARD DREAM BIG KEEP SUPPORTING.”",
+shovo:"The squad's headshot-machine rusher and the longest-serving player on the current roster — with BD TOP1 since 24 October 2024. FFWS Bangladesh 2025 finalist and Road To Glory 2026 runner-up. In November 2026 he went viral with 23 kills in a 39-kill team BOOYAH. 121K subscribers on SHOVO 69x!",
+sharin:"BD TOP1's newest signing. He joined from The Goat on 3 December 2026 as support (support + second rusher), reuniting with former teammate Sajidx — their chemistry is the fans' biggest hope. He immediately earned a place in the FFBPL Season 5 starting five.",
+sajidx:"The squad's most decorated player. Clash Masters Bangladesh 2026 Spring champion and tournament MVP with The Goat, then FFBPL Season 4 champion and 4th at FFMAI 2026 Fall. He joined BD TOP1 on 19 November 2026 to a hero's welcome: “A Champion Has Arrived!” Famous for grenade/bomber plays and a viral 1v4 clutch against RRQ. Tagline: “SAJIDx FOR A REASON.”",
+mahfuz:"“Mahfuz Bhai” — the support backbone of BD TOP1, with the team since 20 July 2025. He played the FFWS Bangladesh 2025 Grand Final run (5th) and the 2026 Fall final. Fans still share his 1v4 clutch against EXE in FFWS Spring 2026. 75K subscribers on MAHFUZ BHAI, with grinding livestreams almost every day.",
+pranto:"The elder brother of the Top 1 family — “Pranto Dada”. FFWS Bangladesh 2025 finalist, Road To Glory 2026 runner-up, and Captain of the Year nominee at Glory Awards 2026. After Sajidx arrived he moved from the starting five to substitute, but never left the team — he still streams daily as TOP1-PRANT0 and gave a 40-kill BR masterclass in Dec 2026. Fans are campaigning for his comeback.",
+alif:"Former BD TOP1 sniper and the biggest creator to wear the TOP1 jersey — 332K YouTube subscribers. He changed his IGN to TOP1-ALIF in Aug 2025 and played the FFWS Bangladesh 2025 Grand Final and FFMAI 2025. Valued at ৳35,000 by Crossroads Crushers in the Jan 2026 CPL, he transferred to WorthyWay in Feb 2026. To fans he will forever be “Top1 Alif”."};
+/* EN dictionary: exact/partial text replacements (BN -> EN) */
+const DICT=[
+["Owner ","Owner "],["-র team — Bangladesh-এর গর্ব। FFWS Grand Finalist, FFBPL Season 5 table topper, আর প্রতিদিন unofficial tournament-এ লড়াই। এটাই BD TOP1-এর অফিসিয়াল হোম।","'s team — the pride of Bangladesh. FFWS Grand Finalist, FFBPL Season 5 table topper, fighting in unofficial tournaments every day. This is the official home of BD TOP1."],
+["🔥 Daily Match Update","🔥 Daily Match Update"],["Meet The Squad →","Meet The Squad →"],
+["👑 TEAM OWNER","👑 TEAM OWNER"],["Meet The Owner","Meet The Owner"],
+["👑 Team Owner • Former TOP.1RAAD","👑 Team Owner • Former TOP.1RAAD"],
+["Bangladesh-এর অন্যতম biggest YouTuber — face reveal হয়নি, iconic bundle character-ই তার পরিচয়।","One of Bangladesh's biggest YouTubers — face never revealed, his iconic bundle character is his identity."],
+["YouTube Subscribers","YouTube Subscribers"],["View Profile →","View Profile →"],
+["OUR STORY","OUR STORY"],["About The Team","About The Team"],["Read more ↓","Read more ↓"],["Read less ↑","Read less ↑"],
+["Bangladesh Top 1, সবার কাছে BD TOP1 — বাংলাদেশের Free Fire esports-এর একটা নাম, যার গল্পটা শুধু trophy দিয়ে মাপা যায় না। সবুজ মাঠ আর লাল সূর্যের রঙ বুকে নিয়ে এই দলটা প্রতিটা match-এ নামে একটাই বিশ্বাস নিয়ে: “Born to Win, Builds Top 1।” দেশের সবচেয়ে বড় মঞ্চ FFWS Bangladesh 2025-এর Grand Final-এ 5th place পাওয়ার পর থেকে BD TOP1 প্রমাণ করেছে, তারা শুধু অংশ নিতে আসে না — তারা শীর্ষের জন্যই লড়ে।","Bangladesh Top 1, known to everyone as BD TOP1, is a name in Bangladesh Free Fire esports whose story cannot be measured by trophies alone. Carrying the green field and red sun in their hearts, this team enters every match with one belief: “Born to Win, Builds Top 1.” Since finishing 5th at the FFWS Bangladesh 2025 Grand Final, the country's biggest stage, BD TOP1 has proven they do not come just to participate — they fight for the top."],
+["সেই Grand Final-এর মঞ্চে দলটার হয়ে লড়েছিলেন Raad, Mehedi, Alif, Mahfuz আর Pranto — 95 points নিয়ে Global Finals-এর স্বপ্নটা হাতের নাগালের একটু বাইরে থেকে গেলেও, ওই লড়াইটাই BD TOP1-কে বাংলাদেশের Free Fire ভক্তদের হৃদয়ে জায়গা করে দেয়। এরপর দলটা খেলেছে Free Fire MAX Asia Invitational (FFMAI) 2025-এর মতো আন্তর্জাতিক মঞ্চে, আর FFWS Bangladesh 2026-এর Spring ও Fall — দুই season-এই দেশের সেরা দলগুলোর সাথে টক্কর দিয়েছে। হার-জিত যাই হোক, BD TOP1 কখনো মাঠ ছেড়ে যায়নি; প্রতিটা season-এ তারা ফিরে এসেছে আরও শক্ত হয়ে।","Raad, Mehedi, Alif, Mahfuz and Pranto fought for the team on that Grand Final stage. With 95 points the Global Finals dream stayed just out of reach, but that fight won BD TOP1 a place in the hearts of Bangladesh Free Fire fans. The team went on to play international stages like the Free Fire MAX Asia Invitational (FFMAI) 2025, and battled the country's best in both FFWS Bangladesh 2026 Spring and Fall. Win or lose, BD TOP1 never left the field; every season they returned stronger."],
+["2026 সালের November-এ দলটার গল্পে আসে নতুন অধ্যায়। বাংলাদেশের অন্যতম biggest YouTuber Raad Vai YT — যিনি একসময় নিজেই TOP.1RAAD নামে এই দলের হয়ে খেলেছেন — এখন দলটার owner। তাঁর face reveal হয়নি, কিন্তু তাঁর iconic bundle character-ই কোটি ভক্তের কাছে তাঁর পরিচয়। তাঁর নেতৃত্বে দলে যোগ দিয়েছেন Sajidx আর Sharin, আর Mehedi-র নেতৃত্বে Shovo7 ও Mahfuz-কে নিয়ে গড়ে উঠেছে আজকের starting five।","In November 2026 a new chapter began. Raad Vai YT, one of Bangladesh's biggest YouTubers — who once played for this very team as TOP.1RAAD — is now the team owner. His face has never been revealed, but his iconic bundle character is his identity to millions of fans. Under his leadership Sajidx and Sharin joined the team, and with Mehedi leading Shovo7 and Mahfuz, today's starting five was formed."],
+["নতুন এই squad-এর শক্তির প্রমাণ মিলেছে FFBPL Season 5-এ — Round 1-এ 89 points আর Round 2-তে 86 points নিয়ে টানা দুই round-এই table-এর শীর্ষে, তারপর Round 3 থেকেও qualify করে সামনে এগিয়ে গেছে দলটা। শুধু official tournament-ই নয়, প্রায় প্রতিদিনই BD TOP1 খেলে unofficial tournament — Fluxion Force, NitroKnight-সহ নানা org-এর channel-এ, সন্ধ্যা থেকে গভীর রাত পর্যন্ত। Vanguard Championship Season 02-এর Grand Final-এ 105 points আর Endgame Series-এ champion হওয়ার মুহূর্তগুলোই বলে দেয়, এই দলটা প্রতিদিন নিজেদের প্রমাণ করতে নামে।","The new squad proved its strength in FFBPL Season 5 — topping the table in back-to-back rounds with 89 points in Round 1 and 86 in Round 2, then qualifying from Round 3 as well. Beyond official tournaments, BD TOP1 plays unofficial tournaments almost every day on channels like Fluxion Force and NitroKnight, from evening to late night. Moments like 105 points in the Vanguard Championship Season 02 Grand Final and becoming Endgame Series champions show this team proves itself every single day."],
+["BD TOP1-এর গল্প আসলে একটা বিশ্বাসের গল্প — বাংলাদেশের ছেলেরা পারবে, শীর্ষে উঠবেই। প্রতিটা Booyah, প্রতিটা clutch, প্রতিটা হারের পর আবার ঘুরে দাঁড়ানো — সব মিলিয়েই এই দল। আর এই গল্পের পরের পৃষ্ঠাটা লেখা হচ্ছে প্রতিদিন, প্রতিটা match-এ।","The story of BD TOP1 is really a story of belief — the boys of Bangladesh can do it, they will rise to the top. Every Booyah, every clutch, every comeback after a loss — together they make this team. And the next page of this story is being written every day, in every match."],
+["🔴 LATEST RESULTS","🔴 LATEST RESULTS"],["Latest Matches","Latest Matches"],["⚔️ Unofficial Results","⚔️ Unofficial Results"],["🏆 Official","🏆 Official"],
+["THE SQUAD","THE SQUAD"],["Roster Preview","Roster Preview"],["Current starting five — পুরো roster, substitute আর former legends Players page-এ।","The current starting five — full roster, substitute and former legends on the Players page."],["Full Roster →","Full Roster →"],
+["EXPLORE BD TOP1","EXPLORE BD TOP1"],["More To Explore","More To Explore"],["সবকিছু এখন আলাদা page-এ সাজানো — যেটা দেখতে চাও, সেখানে যাও।","Everything is arranged on separate pages — go wherever you want."],
+["Owner Raad Vai YT আর পুরো squad-এর profile, facts ও socials।","Owner Raad Vai YT and the full squad — profiles, facts and socials."],["View Players →","View Players →"],
+["Daily Matches","Daily Matches"],["প্রতিদিনের unofficial tournament আর official match-এর সব result।","All daily unofficial tournament and official match results."],["View Matches →","View Matches →"],
+["Achievements","Achievements"],["FFWS Grand Final থেকে FFBPL table topper — verified trophy road।","From FFWS Grand Final to FFBPL table topper — the verified trophy road."],["View Journey →","View Journey →"],
+["Gallery","Gallery"],["Owner ও squad-এর আসল ছবি, বড় করে দেখার lightbox সহ।","Real photos of the owner and squad, with a lightbox to view large."],["View Gallery →","View Gallery →"],
+["Official Facebook Group","Official Facebook Group"],["BD TOP1-এর official fan group — match update, result আর আড্ডা।","BD TOP1's official fan group — match updates, results and adda."],["Join Group →","Join Group →"],
+["Fan Zone","Fan Zone"],["TOP 1 AGENT-এর সাথে chat, official channels আর fan message।","Chat with TOP 1 AGENT, official channels and fan messages."],["Join Fan Zone →","Join Fan Zone →"],
+["Players & Roster","Players & Roster"],["Owner Raad Vai YT, current starting five, substitute আর former legends — কার্ডে ক্লিক করলেই আলাদা page-এ full profile, সব তথ্যসহ।","Owner Raad Vai YT, the current starting five, substitute and former legends — click a card for the full profile on its own page."],
+["Owner","Owner"],["All Players","All Players"],["Current Squad","Current Squad"],["Substitute / Former","Substitute / Former"],
+["Matches & Results","Matches & Results"],["All ","All "],["⚔️ Unofficial Results ","⚔️ Unofficial Results "],["🏆 Official Results ","🏆 Official Results "],
+["Tournament, channel বা result খুঁজো…","Search tournament, channel or result…"],["Channel","Channel"],["সব channel","All channels"],["Share page ↗","Share page ↗"],
+["কিছু পাওয়া যায়নি","Nothing found"],["Search বা channel filter বদলে আবার try করো।","Change the search or channel filter and try again."],["Reset filters","Reset filters"],
+["📌 সততা note: যেখানে placement/points verified না, সেখানে “Played / Finalist” লেখা আছে — অনুমান করে result বানানো হয় না। আজকের match জানতে ","📌 Honesty note: where placement/points are not verified, it says “Played / Finalist” — results are never made up. To know today's match, ask "],
+["-কে জিজ্ঞেস করো।","."],
+["টি match"," matches"],["টি "," "],[" দেখানো হচ্ছে"," shown"],["টি champion / #1 finish"," champion / #1 finishes"],["মোট verified ","total verified "],["🔴 Today — আজকের update","🔴 Today — today's update"],["Yesterday — গতকাল","Yesterday"],["Earlier","Earlier"],
+["Standings verified","Standings verified"],["Share ↗","Share ↗"],["🔴 Watch Stream","🔴 Watch Stream"],["🏆 Watch Result","🏆 Watch Result"],["⚔️ Unofficial","⚔️ Unofficial"],["🏆 Official","🏆 Official"],
+["Achievements & Journey","Achievements & Journey"],["Verified tournament journey — কোনো বানানো title নয়, শুধু প্রমাণিত result।","The verified tournament journey — no made-up titles, only proven results."],
+["TEAM TIMELINE","TEAM TIMELINE"],["Journey Timeline","Journey Timeline"],["TOURNAMENT RECORD","TOURNAMENT RECORD"],["Tournaments Table","Tournaments Table"],
+["সাম্প্রতিক verified tournament entry — date, channel, type আর result এক নজরে।","Recent verified tournament entries — date, channel, type and result at a glance."],
+["Date","Date"],["Tournament","Tournament"],["Type","Type"],["Result","Result"],["🔥 Daily Match Details দেখো","🔥 See Daily Match Details"],
+["MEDIA","MEDIA"],["Owner ও squad-এর আসল ছবি — ক্লিক করলে বড় করে দেখা যাবে।","Real photos of the owner and squad — click to view large."],
+["💚 FAN ZONE","💚 FAN ZONE"],["Fan Zone & TOP 1 AGENT","Fan Zone & TOP 1 AGENT"],
+["Team নিয়ে যেকোনো প্রশ্ন TOP 1 AGENT-কে করো, official channel-এ follow করো, আর fan message পাঠাও।","Ask TOP 1 AGENT anything about the team, follow the official channels, and send a fan message."],
+["BD TOP1-এর official AI assistant। Daily match update, player info, owner Raad Vai YT, tournament result — বাংলায় প্রশ্ন করলেই উত্তর!","BD TOP1's official AI assistant. Daily match updates, player info, owner Raad Vai YT, tournament results — ask in Bangla or English!"],
+["👑 Chat শুরু করো","👑 Start Chat"],["Official Channels","Official Channels"],["Send Fan Message","Send Fan Message"],
+["তোমার নাম","Your name"],["Your name","Your name"],["Message","Message"],["BD TOP1-এর জন্য শুভকামনা লেখো…","Write your wishes for BD TOP1…"],["Save Message 💌","Save Message 💌"],
+["Facebook Group • BD TOP1 fans","Facebook Group • BD TOP1 fans"],["subscribers","subscribers"],["followers","followers"],
+["← Back to Players","← Back to Players"],["PROFILE INFO","PROFILE INFO"],["Profile Info","Profile Info"],["ABOUT","ABOUT"],["TROPHY ROAD","TROPHY ROAD"],["FOLLOW","FOLLOW"],["Socials","Socials"],["THE FAMILY","THE FAMILY"],["Other Members","Other Members"],["🔥 Daily Match Update দেখো","🔥 See Daily Match Update"],
+["👑 Owner","👑 Owner"],["Substitute","Substitute"],["Former Player","Former Player"],["Official social link শীঘ্রই আসছে","Official social links coming soon"],
+["Face reveal হয়নি — bundle character-ই তার পরিচয়","Face never revealed — the bundle character is his identity"],
+["না — bundle character-ই তার পরিচয়","No — the bundle character is his identity"],
+["Home","Home"],["Players","Players"],["Matches","Matches"],
+["Born to Win, Builds Top 1 • Owner: Raad Vai YT • Free Fire Esports • Bangladesh 🇧🇩","Born to Win, Builds Top 1 • Owner: Raad Vai YT • Free Fire Esports • Bangladesh 🇧🇩"],
+["Results verified from Liquipedia, official team site & tournament records.","Results verified from Liquipedia, official team site & tournament records."],
+["আজকের match update","Today's match update"],["Owner কে?","Who is the owner?"],["Player list","Player list"],["Latest result","Latest result"],["FFBPL S5 result","FFBPL S5 result"],
+["যেকোনো প্রশ্ন করো — BD TOP1 বা অন্য কিছু…","Ask anything — BD TOP1 or beyond…"],
+["আসসালামু আলাইকুম! 👑 আমি ","Assalamu Alaikum! 👑 I am "],
+[", Bangladesh Top 1-এর official assistant।\nTeam, player, owner Raad Vai YT, daily tournament update সহ যেকোনো প্রশ্নের উত্তর দিতে পারি — আমি এখন Gemini-powered smart agent! 🧠",", the official assistant of Bangladesh Top 1.\nI can answer anything — team, players, owner Raad Vai YT, daily tournament updates — I am now a Gemini-powered smart agent! 🧠"],
+["👑 Owner: Raad Vai YT — 2.08M+ Subscribers","👑 Owner: Raad Vai YT — 2.08M+ Subscribers"],
+["📺 প্রতিদিন Unofficial Tournament — সন্ধ্যা ৭টা–রাত ১০টা","📺 Unofficial Tournaments Daily — 7 PM to 10 PM"],
+["🇧🇩 FFWS BD 2025 Grand Final — 5th Place","🇧🇩 FFWS BD 2025 Grand Final — 5th Place"],
+["💚 Born to Win, Builds Top 1","💚 Born to Win, Builds Top 1"],
+["Team Created","Team Created"],
+["Game 1 (Bermuda) BOOYAH 🔥 12 finalist-এর মধ্যে 4th।","Game 1 (Bermuda) BOOYAH 🔥 4th among 12 finalists."],
+["দুই player পাশাপাশি — role, facts, achievements compare করো।","Two players side by side — compare role, facts and achievements."],
+["১০টা verified প্রশ্ন — দেখি তুমি কত বড় BD TOP1 fan!","10 verified questions — let's see how big a BD TOP1 fan you are!"],
+["RAAD VAI YT নামে entry, 6 maps।","Entered as RAAD VAI YT, 6 maps."],
+["8 maps, Titan/X2/A1-দের সাথে final।","8 maps, final with Titan/X2/A1."],
+["Top 12-তে থেকে Grand Final নিশ্চিত।","Stayed in the Top 12 to confirm the Grand Final."],
+["A1 Esports-এর ঠিক পেছনে, মাত্র 1 point difference!","Right behind A1 Esports, only 1 point difference!"],
+["Team Infinity-র ঠিক পেছনে।","Right behind Team Infinity."],
+["40,000 BDT pool — Champion Rush-এ BD TOP1 champion!","40,000 BDT pool — BD TOP1 champion in Champion Rush!"],
+["12 finalist-এর একজন BD TOP1।","BD TOP1 is one of the 12 finalists."],
+["Bangladesh Top 1-এর যাত্রা শুরু (official team site অনুযায়ী)।","The journey of Bangladesh Top 1 begins (according to the official team site)."],
+["Dhaka-তে Grand Final-এ 95 points নিয়ে 5th। Global Finals থেকে মাত্র প্রায় 4 points দূরে।","5th with 95 points at the Grand Final in Dhaka. Only about 4 points away from the Global Finals."],
+["Free Fire MAX Asia Invitational-এ participation.","Participation in the Free Fire MAX Asia Invitational."],
+["Fall-এ 11th, 64 points, BDT 60,000 prize।","11th in Fall, 64 points, BDT 60,000 prize."],
+["প্রতিটা ছবি থেকে 1080×1920 phone wallpaper-ও download করা যাবে 📱","You can also download a 1080×1920 phone wallpaper from every photo 📱"],
+["Match Reminder চালু করো","Turn On Match Reminder"],
+["🌆 সন্ধ্যা ৭টা (7 PM)","🌆 7 PM slot"],["🌙 রাত ১০টা (10 PM)","🌙 10 PM slot"],
+["🧠 Fan Quiz খেলো","🧠 Play Fan Quiz"],["⏰ Reminder চালু করো","⏰ Turn Reminder On"],
+["TOP.1RAAD হিসেবে খেলেছেন, team 5th place।","Played as TOP.1RAAD, team finished 5th."],
+["টানা দুইবার Content Legend।","Content Legend two times in a row."],
+["Liquipedia অনুযায়ী owner হিসেবে দায়িত্ব নেন।","Took over as owner according to Liquipedia."],
+["Average views/stream অনুযায়ী শীর্ষে।","Top by average views per stream."],
+["(দ্রুত বাড়ছে)","(growing fast)"],["The Goat-এর হয়ে।","With The Goat."],
+["Asia level-এ 4th place।","4th place at Asia level."],
+["BD TOP1-এর হয়ে R1–R2 1st।","1st in R1–R2 with BD TOP1."],
+["হিসেবে","as"],["অনুযায়ী","according to"],["খেলেছেন","played"],["জন্য","for"],["সাথে","with"],["থেকে","from"],["হয়ে","with"],["করে","doing"],["আছে","is"],["নিয়ে","with"],["মধ্যে","among"],["ঠিক","right"],["পেছনে","behind"],["শুধু","only"],["আর","and"],["ও","and"],["এ","in"],["এর","of"],["টা",""],["টি",""],["গুলো",""],["দের",""],["কে",""],["তে",""],["য়",""],["।","."]
+,["বাংলাদেশের","Bangladesh's"],["অংশগ্রহণ।","participation."],["অংশগ্রহণ","participation"]
+];
+function translateNode(root){
+ if(lang!=="en"||!root)return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+   const p=n.parentElement;if(!p||["SCRIPT","STYLE","TEXTAREA"].includes(p.tagName))return NodeFilter.FILTER_REJECT;
+   return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{let v=n.nodeValue;DICT.forEach(([a,b])=>{if(a!==b&&v.includes(a))v=v.split(a).join(b)});if(v!==n.nodeValue)n.nodeValue=v});
+ root.querySelectorAll&&root.querySelectorAll("[placeholder]").forEach(el=>{let v=el.placeholder;DICT.forEach(([a,b])=>{if(v.includes(a))v=v.split(a).join(b)});el.placeholder=v});
+}
+/* nav controls + extra links */
+function injectNav(){
+ const links=document.getElementById("links");if(!links||links.dataset.v5)return;links.dataset.v5=1;
+ const path=location.pathname.split("/").pop()||"index.html";
+ [["compare.html",T.compare],["quiz.html",T.quiz]].forEach(([href,label])=>{
+   const a=document.createElement("a");a.href=href;a.textContent=label;
+   if(path===href){a.className="active";a.setAttribute("aria-current","page")}links.appendChild(a)});
+ const ctr=document.createElement("span");ctr.className="nav-ctr";
+ const tb=document.createElement("button");tb.type="button";tb.className="nav-btn";tb.textContent=theme==="light"?T.themeDark:T.themeLight;
+ tb.setAttribute("aria-label","Toggle dark/light theme");
+ tb.onclick=()=>{localStorage.setItem("bt1_theme",theme==="light"?"dark":"light");location.reload()};
+ const lb=document.createElement("button");lb.type="button";lb.className="nav-btn";lb.textContent=T.langBtn;
+ lb.setAttribute("aria-label","Switch language English/Bangla");
+ lb.onclick=()=>{localStorage.setItem("bt1_lang",lang==="en"?"bn":"en");location.reload()};
+ ctr.append(tb,lb);links.appendChild(ctr);
+ const fl=document.querySelector(".footer-links");
+ if(fl&&!fl.dataset.v5){fl.dataset.v5=1;[["compare.html",T.compare],["quiz.html",T.quiz]].forEach(([h,l])=>{const a=document.createElement("a");a.href=h;a.textContent=l;fl.appendChild(a)})}
+}
+/* LIVE banner (homepage) */
+function liveEntry(){
+ if(D.live&&(D.live.title||D.live.link))return D.live;
+ const m=(D.daily||[]).find(x=>x.live===true||String(x.status||x.result||"").toUpperCase()==="LIVE");
+ return m?{title:m.title,channel:m.channel,link:m.stream||m.link,startedAt:m.time||""}:null;
+}
+function injectLive(){
+ const path=location.pathname.split("/").pop()||"index.html";
+ if(path!=="index.html"&&path!=="")return;
+ const live=liveEntry();if(!live)return;
+ const main=document.querySelector("main");if(!main||document.getElementById("liveBanner"))return;
+ const b=document.createElement("div");b.id="liveBanner";b.className="live-banner";b.setAttribute("role","alert");
+ b.innerHTML=`<span class="live-dot" aria-hidden="true"></span><b>🔴 ${T.live}:</b><span class="live-title">${live.title||"BD TOP1 Match"}${live.channel?" • "+live.channel:""}${live.startedAt?" • "+live.startedAt:""}</span>${live.link?`<a class="btn live-btn" href="${live.link}" target="_blank" rel="noopener">🔴 ${T.watch} →</a>`:""}`;
+ main.prepend(b);
+}
+/* reminder engine */
+function reminderState(){try{return JSON.parse(localStorage.getItem("bt1_reminder")||"{}")}catch(_){return{}}}
+function saveReminder(s){localStorage.setItem("bt1_reminder",JSON.stringify(s))}
+function notify(title,body,url){
+ if(!("Notification" in window)||Notification.permission!=="granted")return false;
+ try{const n=new Notification(title,{body,icon:A.logo||undefined});n.onclick=()=>{window.focus();if(url)location.href=url};return true}catch(_){return false}
+}
+function reminderTick(){
+ const s=reminderState();if(!s.enabled)return;
+ const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Dhaka"}));
+ const today=now.toISOString().slice(0,10),mins=now.getHours()*60+now.getMinutes();
+ (s.slots||[19,22]).forEach(h=>{
+   const key=today+"-"+h;
+   if(mins>=h*60&&mins<h*60+15&&s.lastSlot!==key){
+     s.lastSlot=key;saveReminder(s);
+     notify("🔴 BD TOP1 Match Time!",lang==="en"?`Usual ${h===19?"7 PM":"10 PM"} tournament slot — check today's match update.`:`সাধারণত ${h===19?"সন্ধ্যা ৭টা":"রাত ১০টা"}র tournament slot — আজকের match update দেখো।`,"matches.html");
+   }});
+ const live=liveEntry();
+ if(live&&s.lastLive!==live.title){s.lastLive=live.title;saveReminder(s);
+   notify("🔴 BD TOP1 LIVE!",(live.title||"")+(live.channel?" • "+live.channel:""),live.link||"matches.html");}
+}
+setInterval(reminderTick,30000);
+/* wallpaper generator 1080x1920 */
+async function downloadWallpaper(id,label){
+ const src=A[id];if(!src)return;
+ const img=new Image();img.src=src;await img.decode().catch(()=>new Promise(r=>{img.onload=r;img.onerror=r}));
+ const logo=new Image();logo.src=A.logo||"";await logo.decode().catch(()=>{});
+ const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,"#04120b");g.addColorStop(.55,"#071c11");g.addColorStop(1,"#0a2416");
+ x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ const rg=x.createRadialGradient(540,760,80,540,760,760);rg.addColorStop(0,"rgba(0,230,118,.35)");rg.addColorStop(1,"rgba(0,0,0,0)");
+ x.fillStyle=rg;x.fillRect(0,0,1080,1920);
+ x.strokeStyle="rgba(255,193,7,.5)";x.lineWidth=6;x.strokeRect(36,36,1008,1848);
+ /* cover-fit image in central frame */
+ const fx=90,fy=300,fw=900,fh=1050;
+ x.save();x.beginPath();x.roundRect(fx,fy,fw,fh,48);x.clip();
+ const scale=Math.max(fw/img.width,fh/img.height),dw=img.width*scale,dh=img.height*scale;
+ x.drawImage(img,fx+(fw-dw)/2,fy+(fh-dh)/2,dw,dh);x.restore();
+ x.strokeStyle="#00e676";x.lineWidth=8;x.beginPath();x.roundRect(fx,fy,fw,fh,48);x.stroke();
+ if(logo.width){x.save();x.beginPath();x.arc(540,190,86,0,7);x.clip();x.drawImage(logo,454,104,172,172);x.restore();
+ x.strokeStyle="#ffc107";x.lineWidth=6;x.beginPath();x.arc(540,190,86,0,7);x.stroke()}
+ x.textAlign="center";x.fillStyle="#ffc107";x.font="800 44px Orbitron, Arial";
+ x.fillText("BANGLADESH TOP 1",540,1455);
+ x.fillStyle="#ffffff";x.font="900 72px Orbitron, Arial";
+ const name=(label||id).toUpperCase();let fs=72;x.font=`900 ${fs}px Orbitron, Arial`;
+ while(x.measureText(name).width>940&&fs>30){fs-=4;x.font=`900 ${fs}px Orbitron, Arial`}
+ x.fillText(name,540,1560);
+ x.fillStyle="#00e676";x.font="700 42px 'Hind Siliguri', Arial";
+ x.fillText("Born to Win, Builds Top 1 🇧🇩",540,1660);
+ x.fillStyle="rgba(255,255,255,.75)";x.font="600 34px Arial";
+ x.fillText("FREE FIRE ESPORTS • BANGLADESH",540,1760);
+ const a=document.createElement("a");a.download="bdtop1-"+id+"-wallpaper-1080x1920.jpg";
+ a.href=c.toDataURL("image/jpeg",.92);a.click();
+ window.bt1Toast&&bt1Toast(lang==="en"?"📱 Wallpaper downloaded (1080×1920)":"📱 Wallpaper download হয়েছে (1080×1920)");
+}
+window.BT1=window.BT1||{};
+Object.assign(window.BT1,{lang,theme,T,bio:p=>(lang==="en"&&BIO_EN[p.id])?BIO_EN[p.id]:p.bio,
+ liveEntry,downloadWallpaper,reminderState,saveReminder,notify,translateNode});
+function init(){injectNav();injectLive();translateNode(document.body);
+ let t;const obs=new MutationObserver(ms=>{clearTimeout(t);t=setTimeout(()=>{translateNode(document.body)},120)});
+ obs.observe(document.body,{childList:true,subtree:true});
+ setTimeout(()=>obs.disconnect(),8000);
+ reminderTick();}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();

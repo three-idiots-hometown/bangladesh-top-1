@@ -94,7 +94,7 @@ document.getElementById("pSocial").innerHTML=socialHtml;
 document.getElementById("pSocial2").innerHTML=socialHtml;
 document.getElementById("pFacts").innerHTML=p.facts.map(f=>`<div class="fact"><small>${f[0]}</small><b>${f[1]}</b></div>`).join("");
 document.getElementById("aboutTitle").textContent="About "+p.name;
-document.getElementById("pBio").textContent=p.bio;
+document.getElementById("pBio").textContent=BT1.bio?BT1.bio(p):p.bio;
 document.getElementById("pAch").innerHTML=p.achievements.map(t=>`<article class="ach-card"><time>${t[0]}</time><h3>${t[1]}</h3><p>${t[2]}</p></article>`).join("");
 const others=[D.owner,...D.players].filter(x=>x.id!==p.id);
 document.getElementById("others").innerHTML=others.map(o=>`<a class="other" href="player.html?id=${o.id}">${BT1.memberImg(o)}<div class="info"><b>${o.name}</b><p>${o.role}</p></div></a>`).join("");
