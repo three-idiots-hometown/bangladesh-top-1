@@ -4,23 +4,10 @@ document.querySelectorAll("[data-asset]").forEach(el=>{el.src=A[el.dataset.asset
 const burger=document.getElementById("burger"),links=document.getElementById("links");
 if(burger){burger.onclick=()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
 links.querySelectorAll("a").forEach(a=>a.onclick=()=>links.classList.remove("open"))}
-/* No scroll-triggered hiding: content visible on load. Counters run on load. */
-const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.querySelectorAll("[data-count]").forEach(el=>{const end=+el.dataset.count;
-if(reduceMotion){el.textContent=end.toLocaleString();return}
-let cur=0;const step=Math.max(1,Math.round(end/40));
-const iv=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(iv)}el.textContent=cur.toLocaleString()},28)});
-/* Kinetic word stagger for headlines, on load only */
-if(!reduceMotion){document.querySelectorAll("h1,h2").forEach(h=>{
-let i=0;[...h.childNodes].forEach(node=>{
-if(node.nodeType!==3||!node.textContent.trim())return;
-const frag=document.createDocumentFragment();
-node.textContent.split(/(\s+)/).forEach(part=>{
-if(!part)return;
-if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(" "));return}
-const s=document.createElement("span");s.className="kw";s.textContent=part;
-s.style.animationDelay=(i++*70)+"ms";frag.appendChild(s)});
-h.replaceChild(frag,node)})})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");
+e.target.querySelectorAll("[data-count]").forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count;let cur=0;const step=Math.max(1,Math.round(end/40));
+const iv=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(iv)}el.textContent=cur.toLocaleString()},28)})}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 const topBtn=document.getElementById("top");
 if(topBtn){addEventListener("scroll",()=>topBtn.style.display=scrollY>600?"block":"none");
 topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"})}
