@@ -48,7 +48,7 @@
 const A=window.BT1_ASSETS,D=window.BT1_DATA;
 document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
 
-const galItems=[["logo","Bangladesh Top 1 Team Logo",false],["raad","RAAD VAI YT — Owner",true],["raadLogo","Raad Vai Esports Logo",false],...D.players.map(p=>[p.id,p.name,false])];
+const galItems=[["logo","Bangladesh Top 1 Team Logo",false],["raad","RAAD VAI YT — Owner",false],["raadLogo","Raad Vai Esports Logo",false],...D.players.map(p=>[p.id,p.name,false])];
 document.getElementById("galleryGrid").innerHTML=galItems.map(g=>`<figure class="${g[2]?"white":""}" data-id="${g[0]}" tabindex="0" role="button" aria-label="${g[1]} বড় করে দেখো"><img src="${A[g[0]]}" alt="${g[1]}"><figcaption>${g[1]}</figcaption></figure>`).join("");
 const lb=document.getElementById("lightbox");
 function openLb(id){document.getElementById("lbImg").src=A[id];lb.classList.add("open")}

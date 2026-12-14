@@ -15,9 +15,9 @@ const y=document.getElementById("year");if(y)y.textContent=new Date().getFullYea
 window.bt1Toast=function(msg){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.className="toast";document.body.appendChild(t)}
 t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)};
 /* ---------- TOP 1 AGENT (BD TOP1 official assistant) ---------- */
-const btn=document.createElement("button");btn.id="daBtn";btn.innerHTML='<span class="agent-ava" aria-hidden="true">1</span><span>TOP 1 AGENT</span>';btn.setAttribute("aria-label","Open TOP 1 AGENT chat");
+const btn=document.createElement("button");btn.id="daBtn";btn.innerHTML='<img class="agent-ava" src="'+A.logo+'" alt="" aria-hidden="true"><span>TOP 1 AGENT</span>';btn.setAttribute("aria-label","Open TOP 1 AGENT chat");
 const panel=document.createElement("div");panel.id="daPanel";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","TOP 1 AGENT chat");
-panel.innerHTML=`<div class="da-head"><span class="agent-ava big" aria-hidden="true">1</span><div><b>TOP 1 AGENT</b><small>● BD TOP1 Official Assistant • Born to Win</small></div><button id="daClose" aria-label="Close chat">✕</button></div>
+panel.innerHTML=`<div class="da-head"><img class="agent-ava big" src="${A.logo}" alt="Bangladesh Top 1 logo"><div><b>TOP 1 AGENT</b><small>● BD TOP1 Official Assistant • Born to Win</small></div><button id="daClose" aria-label="Close chat">✕</button></div>
 <div id="daMsgs"></div>
 <div class="da-chips">${["আজকের match update","Owner কে?","Player list","Latest result","FFBPL S5 result","Raad Vai YT"].map(c=>`<button type="button">${c}</button>`).join("")}</div>
 <form class="da-form" id="daForm"><input id="daInput" placeholder="BD TOP1 নিয়ে প্রশ্ন করো…" maxlength="300" autocomplete="off"><button type="submit">➤</button></form>`;
@@ -75,8 +75,8 @@ if(l.includes("facebook"))return ICONS.facebook;
 if(l.includes("liquipedia")||l.includes("wiki")||l.includes("website"))return ICONS.globe;
 return ICONS.youtube}
 function socialBtns(list){return (list||[]).map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${iconFor(s[0])}<span>${s[0]}</span></a>`).join("")}
-function memberImg(m,cls){ /* white frame for raad */
- if(m.id==="raad")return `<div class="white-frame"><img src="${A.raad}" alt="${m.name} bundle character"></div>`;
+function memberImg(m,cls){ /* hero frame for raad */
+ if(m.id==="raad")return `<div class="hero-frame"><img src="${A.raad}" alt="${m.name} bundle character — TOP 1 hero pose"></div>`;
  return `<img ${cls?`class="${cls}"`:""} src="${A[m.id]}" alt="${m.name} photo">`}
 function playerCard(p){const isOwner=p.id==="raad";
 return `<a class="player tilt" href="player.html?id=${p.id}" aria-label="${p.name} full profile">

@@ -81,7 +81,7 @@ const isOwner=id==="raad";
 const p=isOwner?D.owner:(D.players.find(x=>x.id===id)||D.players[0]);
 document.title=p.name+" — Bangladesh Top 1 Profile";
 const img=document.getElementById("pImg");img.src=A[p.id];img.alt=p.name+" photo";
-if(isOwner){document.getElementById("pPhotoWrap").classList.add("white");
+if(isOwner){document.getElementById("pPhotoWrap").classList.add("hero");
 const b=document.getElementById("pBadge");b.src=A.logo;b.alt="Bangladesh Top 1 logo";b.style.display="block"}
 const role=document.getElementById("pRole");role.textContent=p.role;
 if(isOwner)role.classList.add("owner");else if(p.type==="former")role.classList.add("former");
