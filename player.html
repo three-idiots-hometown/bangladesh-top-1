@@ -4,84 +4,68 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Player Profile — Bangladesh Top 1</title>
-<meta name="description" content="Bangladesh Top 1 player profile — bio, facts, achievements, socials.">
+<meta name="description" content="Bangladesh Top 1 player profile — profile info, about, achievements, socials.">
+<meta property="og:title" content="Player Profile — Bangladesh Top 1">
+<meta property="og:description" content="Bangladesh Top 1 player profile — profile info, about, achievements, socials.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#04120b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2300632a'/%3E%3Ccircle cx='50' cy='42' r='24' fill='%23f42a41'/%3E%3Ctext x='50' y='90' font-size='26' font-weight='900' fill='white' text-anchor='middle' font-family='Arial'%3ETOP1%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="common.css">
-<style>
-.profile-hero{padding:130px 18px 60px;position:relative;overflow:hidden;background:radial-gradient(800px 460px at 85% -10%,#00c85333,transparent),radial-gradient(600px 460px at 0% 110%,#f42a4126,transparent),linear-gradient(160deg,#04120b,#071c11 55%,#0a2416)}
-.profile-grid{width:100%;max-width:1200px;margin:auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:42px;align-items:center;position:relative}
-@media(max-width:900px){.profile-grid{grid-template-columns:minmax(0,1fr);text-align:center;gap:32px}.profile-hero{padding:110px 14px 52px}}
-.p-photo{justify-self:center;width:min(420px,88vw);position:relative;animation:float 5s ease-in-out infinite}
-.p-photo img.main{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:28px;border:3px solid var(--green);box-shadow:0 30px 80px #000c,0 0 60px #00c85344}
-.p-photo img.badge{position:absolute;right:6px;bottom:24px;width:118px;height:118px;border-radius:22px;border:3px solid var(--gold);object-fit:cover;box-shadow:0 18px 44px #000c}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-h1{font-family:Orbitron,sans-serif;font-size:clamp(28px,9vw,68px);overflow-wrap:break-word;line-height:1.05;margin:14px 0 4px;font-weight:900}
-.real{color:var(--gold);font-size:clamp(18px,3vw,24px);font-weight:700}
-.bio{color:var(--muted);font-size:18px;margin:18px 0;max-width:640px}
-@media(max-width:900px){.bio{margin-inline:auto}.social{justify-content:center}}
-.fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin:22px 0;text-align:left}
-.fact{background:#05150c;border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:.3s}
-.fact:hover{transform:translateY(-4px);border-color:var(--green)}
-.fact small{color:var(--gold);font-weight:800;letter-spacing:1px;display:block;font-size:12px}
-.tl{display:grid;gap:16px}
-.tl-item{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--green);border-radius:16px;padding:22px;transition:.3s}
-.tl-item:hover{transform:translateX(6px);border-left-color:var(--red)}
-.tl-item time{font-family:Orbitron,sans-serif;color:var(--gold);font-weight:800}
-.tl-item p{color:var(--muted)}
-@media(max-width:640px){.tl-item{grid-template-columns:1fr;gap:6px}}
-.others{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:16px}
-.other{background:linear-gradient(170deg,var(--card),#05150c);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.3s;display:block}
-.other:hover{transform:translateY(-6px);border-color:var(--green2)}
-.other img{aspect-ratio:1;object-fit:cover;width:100%}
-.other div{padding:13px}.other b{font-family:Orbitron,sans-serif;font-size:15px}.other p{color:var(--muted);font-size:14px}
-.back{display:inline-block;margin-bottom:8px;color:var(--gold);font-weight:800}
-@media(max-width:480px){.p-photo img.badge{width:88px;height:88px}.tl-item{padding:16px}.tl-item:hover{transform:none}.bio{font-size:16px}}
-</style>
 </head>
 <body>
 <header><nav class="nav" aria-label="Main">
 <a class="brand" href="index.html"><img data-asset="logo" alt="Bangladesh Top 1 logo"><span>BD TOP 1<small>FREE FIRE ESPORTS</small></span></a>
 <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
-<div class="links" id="links">
-<a href="index.html#home">Home</a><a href="index.html#owner">Owner</a><a href="index.html#roster">Roster</a><a href="index.html#daily">Daily Matches</a><a href="index.html#achievements">Achievements</a><a href="index.html#fanzone">Fan Zone</a>
-</div></nav></header>
-
+<div class="links" id="links"><a href="index.html">Home</a><a href="players.html" class="active" aria-current="page">Players</a><a href="matches.html">Matches</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></div></nav></header>
 <main>
-<section class="profile-hero"><div class="profile-grid">
-<div class="p-photo"><img class="main" id="pImg" alt="Player photo"><img class="badge" id="pBadge" alt="" style="display:none"></div>
+
+<section class="profile-hero"><div class="header-card reveal in">
+<div class="p-photo" id="pPhotoWrap"><img class="main" id="pImg" alt="Player photo"><img class="badge" id="pBadge" alt="" style="display:none"></div>
 <div>
-<a class="back" href="index.html#roster">← Back to Roster</a><br>
-<span class="role" id="pRole"></span>
+<a class="back" href="players.html">← Back to Players</a>
+<div class="badges"><span class="role" id="pRole"></span><span class="type-badge" id="pType"></span></div>
 <h1 id="pName"></h1>
 <div class="real" id="pReal"></div>
-<p class="bio" id="pBio"></p>
+<div class="tagline" id="pTag"></div>
 <div class="social" id="pSocial"></div>
 </div></div></section>
 
 <section><div class="wrap reveal">
-<div class="sec-kicker">PLAYER FACTS</div><h2>Profile Details</h2>
+<div class="sec-kicker">PROFILE INFO</div><h2>Profile Info</h2>
 <div class="fact-grid" id="pFacts"></div>
 </div></section>
 
 <section style="background:var(--bg2)"><div class="wrap reveal">
+<div class="sec-kicker">ABOUT</div><h2 id="aboutTitle">About</h2>
+<div class="card bio-card"><p id="pBio"></p></div>
+</div></section>
+
+<section><div class="wrap reveal">
 <div class="sec-kicker">TROPHY ROAD</div><h2>Achievements</h2>
-<div class="tl" id="pAch"></div>
+<div class="ach-grid" id="pAch"></div>
+</div></section>
+
+<section style="background:var(--bg2)"><div class="wrap reveal">
+<div class="sec-kicker">FOLLOW</div><h2>Socials</h2>
+<div class="card"><div class="social" id="pSocial2" style="margin-top:0"></div></div>
 </div></section>
 
 <section><div class="wrap reveal">
 <div class="sec-kicker">THE FAMILY</div><h2>Other Members</h2>
 <div class="others" id="others"></div>
-<p style="margin-top:30px;text-align:center"><a class="btn primary" href="index.html#daily">🔥 Daily Match Update দেখো</a></p>
+<p style="margin-top:30px;text-align:center"><a class="btn primary" href="matches.html">🔥 Daily Match Update দেখো</a></p>
 </div></section>
-</main>
 
+</main>
 <footer>
 <img data-asset="logo" alt="Bangladesh Top 1 logo">
 <div style="font-family:Orbitron;font-weight:900;font-size:20px">BANGLADESH TOP 1</div>
-<p>Born to Win, Builds Top 1 • Owner: Raad Vai YT • Bangladesh 🇧🇩</p>
-<p style="margin-top:8px">© <span id="year"></span> Bangladesh Top 1.</p>
+<p>Born to Win, Builds Top 1 • Owner: Raad Vai YT • Free Fire Esports • Bangladesh 🇧🇩</p>
+<nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></nav>
+<div class="social" id="footerSocial" aria-label="Official social channels"></div>
+<p style="margin-top:14px">© <span id="year"></span> Bangladesh Top 1. Results verified from Liquipedia, official team site &amp; tournament records.</p>
 </footer>
 <button id="top" aria-label="Back to top">↑</button>
 <div class="toast" id="toast"></div>
@@ -91,22 +75,30 @@ h1{font-family:Orbitron,sans-serif;font-size:clamp(28px,9vw,68px);overflow-wrap:
 <script>
 const A=window.BT1_ASSETS,D=window.BT1_DATA;
 document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
+
 const id=new URLSearchParams(location.search).get("id")||"mehedi";
 const isOwner=id==="raad";
 const p=isOwner?D.owner:(D.players.find(x=>x.id===id)||D.players[0]);
 document.title=p.name+" — Bangladesh Top 1 Profile";
-document.getElementById("pImg").src=A[p.id];document.getElementById("pImg").alt=p.name+" photo";
-if(isOwner){const b=document.getElementById("pBadge");b.src=A.raadLogo;b.alt="Raad Vai Esports logo";b.style.display="block"}
+const img=document.getElementById("pImg");img.src=A[p.id];img.alt=p.name+" photo";
+if(isOwner){document.getElementById("pPhotoWrap").classList.add("white");
+const b=document.getElementById("pBadge");b.src=A.logo;b.alt="Bangladesh Top 1 logo";b.style.display="block"}
 const role=document.getElementById("pRole");role.textContent=p.role;
 if(isOwner)role.classList.add("owner");else if(p.type==="former")role.classList.add("former");
+document.getElementById("pType").textContent=isOwner?"👑 Owner":p.type==="former"?(p.id==="pranto"?"Substitute":"Former Player"):"Current Squad";
 document.getElementById("pName").textContent=p.name;
-document.getElementById("pReal").textContent=p.real+(p.tag?" • "+p.tag:"");
-document.getElementById("pBio").textContent=p.bio;
-document.getElementById("pSocial").innerHTML=p.social.length?p.social.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join(""):"<span style='color:var(--muted)'>Official social link শীঘ্রই আসছে</span>";
+document.getElementById("pReal").textContent=p.real;
+document.getElementById("pTag").textContent=p.tag?("“"+p.tag+"”"):(isOwner?"Face reveal হয়নি — bundle character-ই তার পরিচয়":"");
+const socialHtml=p.social.length?BT1.socialBtns(p.social):"<span style='color:var(--muted)'>Official social link শীঘ্রই আসছে</span>";
+document.getElementById("pSocial").innerHTML=socialHtml;
+document.getElementById("pSocial2").innerHTML=socialHtml;
 document.getElementById("pFacts").innerHTML=p.facts.map(f=>`<div class="fact"><small>${f[0]}</small><b>${f[1]}</b></div>`).join("");
-document.getElementById("pAch").innerHTML=p.achievements.map(t=>`<div class="tl-item"><time>${t[0]}</time><div><h3>${t[1]}</h3><p>${t[2]}</p></div></div>`).join("");
+document.getElementById("aboutTitle").textContent="About "+p.name;
+document.getElementById("pBio").textContent=p.bio;
+document.getElementById("pAch").innerHTML=p.achievements.map(t=>`<article class="ach-card"><time>${t[0]}</time><h3>${t[1]}</h3><p>${t[2]}</p></article>`).join("");
 const others=[D.owner,...D.players].filter(x=>x.id!==p.id);
-document.getElementById("others").innerHTML=others.map(o=>`<a class="other" href="player.html?id=${o.id}"><img src="${A[o.id]}" alt="${o.name}" loading="lazy"><div><b>${o.name}</b><p>${o.role}</p></div></a>`).join("");
+document.getElementById("others").innerHTML=others.map(o=>`<a class="other" href="player.html?id=${o.id}">${BT1.memberImg(o)}<div class="info"><b>${o.name}</b><p>${o.role}</p></div></a>`).join("");
+
 </script>
 </body>
 </html>

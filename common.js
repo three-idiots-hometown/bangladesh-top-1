@@ -42,14 +42,14 @@ if(has("sajid","সাজিদ"))return playerAnswer(P("sajidx"));
 if(has("mahfuz","মাহফুজ"))return playerAnswer(P("mahfuz"));
 if(has("pranto","প্রান্ত"))return playerAnswer(P("pranto"));
 if(has("alif","আলিফ"))return playerAnswer(P("alif"));
-if(has("player","roster","squad","lineup","প্লেয়ার","দল"))return "🏆 <b>Current Squad:</b>\n• TOP1-MEHEDI — Sniper/Leader\n• TOP1-SHOVO7 — Rusher\n• TOP1.SHARIN — Support\n• TOP1.SAJIDX — Bomber\n• TOP1.MAHFUZ — Support\nSubstitute: Pranto Dada • Former: Alif Gaming\n👉 <a href='index.html#roster'>Roster দেখো</a>";
+if(has("player","roster","squad","lineup","প্লেয়ার","দল"))return "🏆 <b>Current Squad:</b>\n• TOP1-MEHEDI — Sniper/Leader\n• TOP1-SHOVO7 — Rusher\n• TOP1.SHARIN — Support\n• TOP1.SAJIDX — Bomber\n• TOP1.MAHFUZ — Support\nSubstitute: Pranto Dada • Former: Alif Gaming\n👉 <a href='players.html'>Roster দেখো</a>";
 if(has("today","আজ","daily","update","match","ম্যাচ","unofficial","tournament","টুর্নামেন্ট","fluxion","vanguard","champion rush")){
 const top=D.daily.slice(0,3).map(d=>`• <b>${d.date}</b> — ${d.title}\n  ${d.result} (${d.channel})`).join("\n");
-return "🔥 <b>Latest Tournament Updates:</b>\n"+top+"\n👉 <a href='index.html#daily'>সব Daily Update দেখো</a>\nUnofficial tour প্রায় প্রতিদিনই হয়, সাধারণত সন্ধ্যা ৭টা–রাত ১০টায় বিভিন্ন org channel-এ।";}
+return "🔥 <b>Latest Tournament Updates:</b>\n"+top+"\n👉 <a href='matches.html'>সব Daily Update দেখো</a>\nUnofficial tour প্রায় প্রতিদিনই হয়, সাধারণত সন্ধ্যা ৭টা–রাত ১০টায় বিভিন্ন org channel-এ।";}
 if(has("ffbpl","pro league","official","অফিসিয়াল"))return "🏆 <b>FFBPL Season 5 (Official):</b>\n• Round 1: #1 — 89 pts, 2 Booyahs, 65 elims\n• Round 2: #1 — 86 pts, 2 Booyahs, 62 elims\n• Round 3: #3 — 58 pts, Qualified ✅\nTable topper form-এ আছে BD TOP1!";
-if(has("ffws","world series","achievement","trophy","অর্জন","champion","জিত"))return "🏆 <b>বড় Achievement:</b>\n• FFWS BD 2025 Grand Final — 5th (95 pts)\n• Road To Glory 2026 — Runner-up\n• Endgame Series S-02 — CHAMPION (3 Dec 2026)\n• FFBPL S5 — টানা table topper\n• Vanguard S02 Grand Final — #4 (105 pts)\n👉 <a href='index.html#achievements'>Full Journey দেখো</a>";
+if(has("ffws","world series","achievement","trophy","অর্জন","champion","জিত"))return "🏆 <b>বড় Achievement:</b>\n• FFWS BD 2025 Grand Final — 5th (95 pts)\n• Road To Glory 2026 — Runner-up\n• Endgame Series S-02 — CHAMPION (3 Dec 2026)\n• FFBPL S5 — টানা table topper\n• Vanguard S02 Grand Final — #4 (105 pts)\n👉 <a href='achievements.html'>Full Journey দেখো</a>";
 if(has("logo","লোগো","slogan"))return "🇧🇩 Team logo: সবুজ shield, লাল disc (Bangladesh flag colours), নিচে TOP1।\nSlogan: <b>“Born to Win, Builds Top 1”</b> 💚";
-if(has("youtube","channel","subscribe","চ্যানেল","follow"))return "📺 <b>Official Channels:</b>\n• Raad Vai YT — 2.08M+ subs\n• Mehedi Prime, Shovo 69x, Sajidx, Mahfuz Bhai, Pranto Dada, Alif Gaming\nসব link player profile-এ পাবা 👉 <a href='index.html#roster'>Roster</a>";
+if(has("youtube","channel","subscribe","চ্যানেল","follow"))return "📺 <b>Official Channels:</b>\n• Raad Vai YT — 2.08M+ subs\n• Mehedi Prime, Shovo 69x, Sajidx, Mahfuz Bhai, Pranto Dada, Alif Gaming\nসব link player profile-এ পাবা 👉 <a href='players.html'>Roster</a>";
 if(has("hi","hello","হাই","হ্যালো","assalamu","আসসালামু","salam"))return "ওয়ালাইকুম আসসালাম! 💚 BD TOP1 fan-কে স্বাগতম। Team, player বা tournament নিয়ে কি জানতে চাও?";
 if(has("thank","ধন্যবাদ","valo","ভালো","best","সেরা"))return "ধন্যবাদ! 💚 BD TOP1 মানেই Born to Win। আর কিছু জানতে চাইলে প্রশ্ন করো!";
 if(has("founded","history","ইতিহাস","কবে","since"))return "📜 Bangladesh Top 1-এর যাত্রা শুরু <b>12 February 2023</b> (official team site অনুযায়ী)। 2025-এ FFWS Grand Finalist, 2026-এ Raad Vai YT-র ownership-এ নতুন era — Sajidx, Sharin signing আর FFBPL S5 table-topper form!";
@@ -59,4 +59,43 @@ const ty=addMsg('<span class="typing"><i></i><i></i><i></i></span>');
 setTimeout(()=>{ty.innerHTML=answer(text);msgs.scrollTop=msgs.scrollHeight},650+Math.random()*500)}
 panel.querySelector("#daForm").onsubmit=e=>{e.preventDefault();const inp=panel.querySelector("#daInput");const v=inp.value.trim();if(!v)return;inp.value="";ask(v)};
 panel.querySelectorAll(".da-chips button").forEach(c=>c.onclick=()=>ask(c.textContent));
+})();
+
+/* ===== v3 shared helpers ===== */
+(function(){
+const A=window.BT1_ASSETS||{},D=window.BT1_DATA||{};
+const ICONS={
+youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4" fill="#FF0000"/><path d="M10 8.8v6.4L15.6 12z" fill="#fff"/></svg>',
+tiktok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 1 1 16.6 3z" fill="#25F4EE" transform="translate(-.7,.5)"/><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 1 1 16.6 3z" fill="#FE2C55" transform="translate(.7,-.4)"/><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 1 1 16.6 3z" fill="#fff"/></svg>',
+facebook:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#1877F2"/><path d="M15.8 21v-6.2h2.1l.3-2.4h-2.4V10.8c0-.7.2-1.2 1.2-1.2h1.3V7.4c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H11v2.4h2.2V21z" fill="#fff"/></svg>',
+globe:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#00e676" stroke-width="2"/><path d="M2.5 12h19M12 2.5c2.7 2.6 4 5.8 4 9.5s-1.3 6.9-4 9.5c-2.7-2.6-4-5.8-4-9.5s1.3-6.9 4-9.5z" fill="none" stroke="#00e676" stroke-width="2"/></svg>'};
+function iconFor(label){const l=String(label).toLowerCase();
+if(l.includes("tiktok"))return ICONS.tiktok;
+if(l.includes("facebook"))return ICONS.facebook;
+if(l.includes("liquipedia")||l.includes("wiki")||l.includes("website"))return ICONS.globe;
+return ICONS.youtube}
+function socialBtns(list){return (list||[]).map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${iconFor(s[0])}<span>${s[0]}</span></a>`).join("")}
+function memberImg(m,cls){ /* white frame for raad */
+ if(m.id==="raad")return `<div class="white-frame"><img src="${A.raad}" alt="${m.name} bundle character"></div>`;
+ return `<img ${cls?`class="${cls}"`:""} src="${A[m.id]}" alt="${m.name} photo">`}
+function playerCard(p){const isOwner=p.id==="raad";
+return `<a class="player tilt" href="player.html?id=${p.id}" aria-label="${p.name} full profile">
+${memberImg(p)}
+<div class="info"><span class="role ${isOwner?"owner":p.type==="former"?"former":""}">${p.role}</span>
+<h3>${p.name}</h3><p>${p.real}${p.tag?" • "+p.tag:""}</p><span class="view">View Profile →</span></div></a>`}
+function matchCard(m){return `<article class="match ${m.type==="Official"?"official":""}">
+<time>${m.date}</time>
+<div><span class="chan">${m.channel}</span><span class="role ${m.type==="Official"?"owner":""}">${m.type}</span>
+<h3>${m.title}</h3><p>${m.note}</p></div>
+<div><div class="res">${m.result}</div>${m.link?`<a class="watch" href="${m.link}" target="_blank" rel="noopener">${ICONS.youtube}<span>Watch</span></a>`:""}</div>
+</article>`}
+function bindTilt(scope){if(matchMedia("(hover:none)").matches)return;
+(scope||document).querySelectorAll(".tilt").forEach(c=>{c.onmousemove=e=>{const r=c.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+c.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-6px)`};
+c.onmouseleave=()=>c.style.transform=""})}
+window.BT1={iconFor,socialBtns,playerCard,matchCard,bindTilt,memberImg,ICONS};
+/* footer socials */
+const fs=document.getElementById("footerSocial");
+if(fs&&D.owner)fs.innerHTML=socialBtns(D.owner.social);
 })();
