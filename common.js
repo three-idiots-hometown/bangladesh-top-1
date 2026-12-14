@@ -204,7 +204,7 @@ const DICT=[
 ["THE SQUAD","THE SQUAD"],["Roster Preview","Roster Preview"],["Current starting five — পুরো roster, substitute আর former legends Players page-এ।","The current starting five — full roster, substitute and former legends on the Players page."],["Full Roster →","Full Roster →"],
 ["EXPLORE BD TOP1","EXPLORE BD TOP1"],["More To Explore","More To Explore"],["সবকিছু এখন আলাদা page-এ সাজানো — যেটা দেখতে চাও, সেখানে যাও।","Everything is arranged on separate pages — go wherever you want."],
 ["Owner Raad Vai YT আর পুরো squad-এর profile, facts ও socials।","Owner Raad Vai YT and the full squad — profiles, facts and socials."],["View Players →","View Players →"],
-["Daily Matches","Daily Matches"],["প্রতিদিনের unofficial tournament আর official match-এর সব result।","All daily unofficial tournament and official match results."],["View Matches →","View Matches →"],
+["Daily Matches","Daily Matches"],["প্রতিদিনের unofficial tournament আর official match-এর সব result।","All daily unofficial tournament and official match results."],["View Matches →","View Matches →"],["আরো match দেখো ↓","See more matches ↓"],
 ["Achievements","Achievements"],["FFWS Grand Final থেকে FFBPL table topper — verified trophy road।","From FFWS Grand Final to FFBPL table topper — the verified trophy road."],["View Journey →","View Journey →"],
 ["Gallery","Gallery"],["Owner ও squad-এর আসল ছবি, বড় করে দেখার lightbox সহ।","Real photos of the owner and squad, with a lightbox to view large."],["View Gallery →","View Gallery →"],
 ["Official Facebook Group","Official Facebook Group"],["BD TOP1-এর official fan group — match update, result আর আড্ডা।","BD TOP1's official fan group — match updates, results and adda."],["Join Group →","Join Group →"],
@@ -290,13 +290,15 @@ function injectNav(){
    const a=document.createElement("a");a.href=href;a.textContent=label;
    if(path===href){a.className="active";a.setAttribute("aria-current","page")}links.appendChild(a)});
  const ctr=document.createElement("span");ctr.className="nav-ctr";
- const tb=document.createElement("button");tb.type="button";tb.className="nav-btn";tb.textContent=theme==="light"?T.themeDark:T.themeLight;
+ const tb=document.createElement("button");tb.type="button";tb.className="nav-btn nav-btn-icon";tb.textContent=theme==="light"?"🌙":"☀️";tb.title=theme==="light"?T.themeDark:T.themeLight;
  tb.setAttribute("aria-label","Toggle dark/light theme");
  tb.onclick=()=>{localStorage.setItem("bt1_theme",theme==="light"?"dark":"light");location.reload()};
  const lb=document.createElement("button");lb.type="button";lb.className="nav-btn";lb.textContent=T.langBtn;
  lb.setAttribute("aria-label","Switch language English/Bangla");
  lb.onclick=()=>{localStorage.setItem("bt1_lang",lang==="en"?"bn":"en");location.reload()};
- ctr.append(tb,lb);links.appendChild(ctr);
+ ctr.append(tb,lb);
+ const burger=document.getElementById("burger");
+ if(burger&&burger.parentNode)burger.parentNode.insertBefore(ctr,burger);else links.appendChild(ctr);
  const fl=document.querySelector(".footer-links");
  if(fl&&!fl.dataset.v5){fl.dataset.v5=1;[["compare.html",T.compare],["quiz.html",T.quiz]].forEach(([h,l])=>{const a=document.createElement("a");a.href=h;a.textContent=l;fl.appendChild(a)})}
 }
