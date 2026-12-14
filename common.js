@@ -17,16 +17,16 @@ t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("sho
 /* ---------- TOP 1 AGENT (BD TOP1 official assistant) ---------- */
 const btn=document.createElement("button");btn.id="daBtn";btn.innerHTML='<img class="agent-ava" src="'+A.logo+'" alt="" aria-hidden="true"><span>TOP 1 AGENT</span>';btn.setAttribute("aria-label","Open TOP 1 AGENT chat");
 const panel=document.createElement("div");panel.id="daPanel";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","TOP 1 AGENT chat");
-panel.innerHTML=`<div class="da-head"><img class="agent-ava big" src="${A.logo}" alt="Bangladesh Top 1 logo"><div><b>TOP 1 AGENT</b><small>● BD TOP1 Official Assistant • Born to Win</small></div><button id="daClose" aria-label="Close chat">✕</button></div>
+panel.innerHTML=`<div class="da-head"><img class="agent-ava big" src="${A.logo}" alt="Bangladesh Top 1 logo"><div><b>TOP 1 AGENT</b><small>● BD TOP1 Official Assistant • Born to Win</small></div><button id="daVoice" type="button" aria-label="Toggle voice replies" title="Voice reply on/off">🔊</button><button id="daClose" aria-label="Close chat">✕</button></div>
 <div id="daMsgs"></div>
 <div class="da-chips">${["আজকের match update","Owner কে?","Player list","Latest result","FFBPL S5 result","Raad Vai YT"].map(c=>`<button type="button">${c}</button>`).join("")}</div>
-<form class="da-form" id="daForm"><input id="daInput" placeholder="যেকোনো প্রশ্ন করো — BD TOP1 বা অন্য কিছু…" maxlength="500" autocomplete="off"><button type="submit">➤</button></form>`;
+<form class="da-form" id="daForm"><button type="button" id="daMic" aria-label="Voice input — speak your question" title="🎤 কথা বলে প্রশ্ন করো">🎤</button><input id="daInput" placeholder="লিখো বা 🎤 চেপে কথা বলো…" maxlength="500" autocomplete="off"><button type="submit">➤</button></form>`;
 document.body.append(btn,panel);
 const msgs=panel.querySelector("#daMsgs");
 function addMsg(text,me){const d=document.createElement("div");d.className="msg "+(me?"me":"bot");d.innerHTML=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 let greeted=false;
 btn.onclick=()=>{panel.classList.toggle("open");if(panel.classList.contains("open")&&!greeted){greeted=true;
-addMsg("আসসালামু আলাইকুম! 👑 আমি <b>TOP 1 AGENT</b>, Bangladesh Top 1-এর official assistant।\nTeam, player, owner Raad Vai YT, daily tournament update সহ যেকোনো প্রশ্নের উত্তর দিতে পারি — আমি এখন Gemini-powered smart agent! 🧠")}};
+addMsg("আসসালামু আলাইকুম! 👑 আমি <b>TOP 1 AGENT</b>, Bangladesh Top 1-এর official assistant।\nTeam, player, owner Raad Vai YT, daily tournament update সহ যেকোনো প্রশ্নের উত্তর দিতে পারি — আমি Gemini-powered smart agent! 🧠 🎤 চেপে কথা বলেও প্রশ্ন করতে পারো, আমি voice-এ উত্তরও দিতে পারি, আর বললেই যেকোনো page-এ নিয়ে যাবো — যেমন “matches page-এ নাও”, “Sajidx-এর profile খোলো”, “quiz খেলবো”।")}};
 panel.querySelector("#daClose").onclick=()=>panel.classList.remove("open");
 document.addEventListener("keydown",e=>{if(e.key==="Escape")panel.classList.remove("open")});
 const P=id=>D.players.find(p=>p.id===id);
@@ -81,7 +81,7 @@ function systemPromptFor(qRaw){return `You are TOP 1 AGENT, the official smart a
 Reply in the user's exact language and script: if they write Roman Bangla (Latin letters like 'Owner ke?'), reply fully in Roman Bangla using Latin letters only, no Bangla script. If they write Bangla script, reply in Bangla script. If English, reply in English. Warm, smart, fan-friendly. Keep answers concise (2-5 sentences or short list) unless detail asked.
 For BD TOP1 team/player/owner/tournament facts use ONLY the knowledge below — never invent results, dates, points, names or links. If a team fact is not in knowledge, say honestly you do not have that verified info yet and point to Matches/Players page or official Facebook group.
 You may also answer general questions (Free Fire tips, study, tech, general knowledge, fun chat) helpfully like a smart assistant. Never claim to be Diamond Agent, never mix in Three Idiots Hometown or any school website content; if asked about those, politely say you are BD TOP1's agent only.
-When useful, mention the relevant page (players.html, matches.html, achievements.html, fanzone.html, player.html?id=...) as plain text.
+When useful, mention the relevant page as plain text. NAVIGATION ACTIONS: if the user clearly wants to GO somewhere or DO a site action (open a page/profile, play quiz, download wallpaper, join Facebook group, watch YouTube, change theme/language), end your reply with exactly one action tag on its own line: [[ACTION:home]] [[ACTION:players]] [[ACTION:matches]] [[ACTION:achievements]] [[ACTION:gallery]] [[ACTION:fanzone]] [[ACTION:compare]] [[ACTION:quiz]] [[ACTION:wallpaper]] [[ACTION:profile:PLAYERID]] (PLAYERID one of raad,mehedi,shovo,sharin,sajidx,mahfuz,pranto,alif) [[ACTION:fbgroup]] [[ACTION:youtube]] [[ACTION:theme:light]] [[ACTION:theme:dark]] [[ACTION:lang:en]] [[ACTION:lang:bn]]. Only when they ask to go/do, never for pure information questions.
 KNOWLEDGE (live from website data):
 ${knowledgeFor(qRaw)}`}
 function escHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -100,15 +100,98 @@ const reply=data&&data.reply?String(data.reply).trim():"";
 if(!reply)throw new Error("empty reply");
 return reply;
 }finally{if(timer)clearTimeout(timer)}}
+
+/* ---- voice input/output + navigation actions ---- */
+const siteLang=()=>localStorage.getItem("bt1_lang")==="en"?"en":"bn";
+let voiceOn=localStorage.getItem("bt1_voice")!=="off";
+const voiceBtn=panel.querySelector("#daVoice");
+function paintVoice(){voiceBtn.textContent=voiceOn?"🔊":"🔇";voiceBtn.setAttribute("aria-pressed",voiceOn)}
+paintVoice();
+voiceBtn.onclick=()=>{voiceOn=!voiceOn;localStorage.setItem("bt1_voice",voiceOn?"on":"off");paintVoice();if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();else speak(siteLang()==="en"?"Voice replies on":"Voice reply চালু হলো")};
+function speak(html){
+ if(!voiceOn||!("speechSynthesis" in window))return;
+ const text=String(html).replace(/<[^>]+>/g," ").replace(/https?:\/\/\S+/g,"").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\s+/g," ").trim().slice(0,420);
+ if(!text)return;
+ try{speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ const bn=/[\u0980-\u09FF]/.test(text);
+ u.lang=bn?"bn-BD":"en-US";u.rate=1;u.pitch=1;
+ const vs=speechSynthesis.getVoices();
+ const v=vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith(bn?"bn":"en"));
+ if(v)u.voice=v;
+ speechSynthesis.speak(u)}catch(_){}}
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const micBtn=panel.querySelector("#daMic");let recog=null,listening=false;
+if(!SR){micBtn.disabled=true;micBtn.title="Voice input এই browser-এ নেই — Chrome ব্যবহার করো";micBtn.style.opacity=.45}
+micBtn.onclick=()=>{
+ if(!SR){addMsg("🎤 দুঃখিত, এই browser-এ voice input নেই। Chrome (Android) ব্যবহার করলে Bangla/English দুটোতেই কথা বলে প্রশ্ন করা যাবে।");return}
+ if(listening&&recog){recog.stop();return}
+ recog=new SR();recog.lang=siteLang()==="en"?"en-US":"bn-BD";recog.interimResults=true;recog.maxAlternatives=1;
+ const inp=panel.querySelector("#daInput");let finalText="";
+ recog.onstart=()=>{listening=true;micBtn.classList.add("listening");micBtn.textContent="🔴";inp.placeholder=siteLang()==="en"?"Listening… speak now":"শুনছি… এখন বলো"};
+ recog.onresult=e=>{let interim="";for(const r of e.results){if(r.isFinal)finalText+=r[0].transcript;else interim+=r[0].transcript}inp.value=(finalText+interim).trim()};
+ recog.onerror=e=>{if(e.error!=="aborted")addMsg(e.error==="not-allowed"?"🎤 Mic permission দাও, তাহলেই কথা শুনতে পারবো।":"🎤 শুনতে পাইনি, আবার try করো।")};
+ recog.onend=()=>{listening=false;micBtn.classList.remove("listening");micBtn.textContent="🎤";inp.placeholder="লিখো বা 🎤 চেপে কথা বলো…";
+  const v=inp.value.trim();if(v){inp.value="";ask(v)}};
+ try{recog.start()}catch(_){}};
+const ACTION_PAGES={home:["index.html","Home"],players:["players.html","Players"],matches:["matches.html","Matches"],achievements:["achievements.html","Achievements"],gallery:["gallery.html","Gallery"],fanzone:["fanzone.html","Fan Zone"],compare:["compare.html","Player Compare"],quiz:["quiz.html","Fan Quiz"],wallpaper:["gallery.html","Gallery — wallpaper download"]};
+function runAction(act){
+ const en=siteLang()==="en";
+ if(act.startsWith("profile:")){const id=act.slice(8);const m=id==="raad"?{name:"RAAD VAI YT"}:P(id);if(!m)return false;
+  const msg=en?`Opening ${m.name} profile…`:`ঠিক আছে! ${m.name}-এর profile খুলছি…`;addMsg(msg);speak(msg);
+  setTimeout(()=>location.href="player.html?id="+id,900);return true}
+ if(act==="fbgroup"||act==="youtube"){const url=act==="fbgroup"?"https://www.facebook.com/groups/1139101504644099/":"https://www.youtube.com/@raadvaiyt829";
+  const label=act==="fbgroup"?"Official Facebook Group":"Raad Vai YT YouTube";
+  const msg=en?`Tap to open ${label} (external site):`:`${label}-এ যেতে নিচের button-এ tap করো (external site):`;
+  addMsg(`${msg}<br><a class="da-action-btn" href="${url}" target="_blank" rel="noopener">👉 ${label} খোলো</a>`);speak(msg);return true}
+ if(act.startsWith("theme:")){const t=act.slice(6);const cur=localStorage.getItem("bt1_theme")==="light"?"light":"dark";
+  const msg=cur===t?(en?`Already in ${t} mode.`:`আগে থেকেই ${t==="light"?"light":"dark"} mode-এ আছো।`):(en?`Switching to ${t} mode…`:`${t==="light"?"Light":"Dark"} mode করছি…`);
+  addMsg(msg);speak(msg);if(cur!==t)setTimeout(()=>{localStorage.setItem("bt1_theme",t);location.reload()},900);return true}
+ if(act.startsWith("lang:")){const l=act.slice(5);const cur=siteLang();
+  const msg=cur===l?(l==="en"?"Already in English.":"আগে থেকেই বাংলায় আছো।"):(l==="en"?"Switching to English…":"বাংলা করে দিচ্ছি…");
+  addMsg(msg);speak(msg);if(cur!==l)setTimeout(()=>{localStorage.setItem("bt1_lang",l);location.reload()},900);return true}
+ const pg=ACTION_PAGES[act];if(!pg)return false;
+ const msg=en?`Taking you to ${pg[1]}…`:`ঠিক আছে! ${pg[1]} page-এ নিয়ে যাচ্ছি…`;addMsg(msg);speak(msg);
+ setTimeout(()=>location.href=pg[0],900);return true}
+function detectAction(text){
+ const q=" "+text.toLowerCase()+" ";
+ const verb=/(nao|niye|niya|khulo|khule|open|go to|take me|dekhao|dekha|jabo|jete|chol|khelbo|khelte|download|korbo|koro|kor|change|switch|নাও|নিয়ে|খোলো|খুল|দেখাও|যাবো|যেতে|চলো|খেলবো|করো|কর|দাও)/.test(q);
+ if(!verb)return null;
+ if(/(light mode|light theme|লাইট)/.test(q))return "theme:light";
+ if(/(dark mode|dark theme|ডার্ক)/.test(q))return "theme:dark";
+ if(/(english|ইংরেজি|ingreji)/.test(q)&&/(koro|kor|change|switch|করো|কর)/.test(q))return "lang:en";
+ if(/(bangla|বাংলা)/.test(q)&&/(koro|kor|change|switch|করো|কর)/.test(q))return "lang:bn";
+ if(/(facebook group|fb group|ফেসবুক গ্রুপ|গ্রুপে|group e|group-এ)/.test(q))return "fbgroup";
+ if(/(youtube|ইউটিউব)/.test(q))return "youtube";
+ if(/(wallpaper|ওয়ালপেপার)/.test(q))return "wallpaper";
+ if(/(quiz|কুইজ)/.test(q))return "quiz";
+ if(/(compare|কমপেয়ার|তুলনা)/.test(q))return "compare";
+ const named=[["raad",/(raad|রাদ|owner|মালিক)/],["mehedi",/(mehedi|মেহেদি)/],["shovo",/(shovo|shuvo|শোভো|শুভ)/],["sharin",/(sharin|শারিন)/],["sajidx",/(sajid|সাজিদ)/],["mahfuz",/(mahfuz|মাহফুজ)/],["pranto",/(pranto|প্রান্ত)/],["alif",/(alif|আলিফ)/]].find(([,r])=>r.test(q));
+ if(named&&/(profile|প্রোফাইল|page|পেজ)/.test(q))return "profile:"+named[0];
+ if(/(matches|match page|ম্যাচ|result page|ফলাফল)/.test(q))return "matches";
+ if(/(players|roster|squad|প্লেয়ার|দল)/.test(q))return "players";
+ if(/(achievements|trophy|অর্জন)/.test(q))return "achievements";
+ if(/(gallery|গ্যালারি|ছবি)/.test(q))return "gallery";
+ if(/(fan zone|fanzone|ফ্যান)/.test(q))return "fanzone";
+ if(/(home|হোম|homepage)/.test(q))return "home";
+ if(named)return "profile:"+named[0];
+ return null}
 async function ask(text){addMsg(text.replace(/</g,"&lt;"),true);
+const localAct=detectAction(text);
+if(localAct&&runAction(localAct)){chatHistory.push({role:"User",text},{role:"TOP 1 AGENT",text:"[action "+localAct+"]"});return}
 const ty=addMsg('<span class="typing"><i></i><i></i><i></i></span>');
-let replyHtml;
-try{const reply=await askGemini(text);replyHtml=formatReply(reply);
+let replyHtml,gemAct=null;
+try{let reply=await askGemini(text);
+const m=reply.match(/\[\[ACTION:([a-z]+(?::[a-z]+)?)\]\]/i);
+if(m){gemAct=m[1].toLowerCase();reply=reply.replace(m[0],"").trim()}
+replyHtml=formatReply(reply);
 chatHistory.push({role:"User",text},{role:"TOP 1 AGENT",text:reply.slice(0,400)});
 }catch(e){ /* fallback: instant local knowledge base */
 replyHtml=answer(text);
 chatHistory.push({role:"User",text},{role:"TOP 1 AGENT",text:replyHtml.replace(/<[^>]+>/g,"").slice(0,400)});}
-ty.innerHTML=replyHtml;msgs.scrollTop=msgs.scrollHeight}
+ty.innerHTML=replyHtml;msgs.scrollTop=msgs.scrollHeight;speak(replyHtml);
+if(gemAct)setTimeout(()=>runAction(gemAct),700)}
 panel.querySelector("#daForm").onsubmit=e=>{e.preventDefault();const inp=panel.querySelector("#daInput");const v=inp.value.trim();if(!v)return;inp.value="";ask(v)};
 panel.querySelectorAll(".da-chips button").forEach(c=>c.onclick=()=>ask(c.textContent));
 })();

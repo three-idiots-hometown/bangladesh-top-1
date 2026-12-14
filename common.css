@@ -410,3 +410,10 @@ html[data-theme="light"] .hero h1 .g{background:linear-gradient(90deg,#007a33,#0
 @media(max-width:400px){.brand{gap:8px}.brand img{width:38px;height:38px}.brand small{letter-spacing:1.5px}.nav-btn{padding:6px 8px;font-size:12px}.burger{padding:5px 9px;font-size:20px}.nav{padding:10px 10px;gap:6px}}
 
 .see-more-wrap{display:flex;justify-content:center;margin-top:22px}.see-more-btn{min-width:220px;text-align:center}
+/* agent voice + actions */
+.da-head #daVoice{margin-left:auto;background:#00c85333;border:1px solid var(--green);font-size:15px}
+.da-head #daClose{margin-left:8px}
+.da-form #daMic{flex:none;padding:0 14px;background:#00c85322;border:1px solid var(--green);color:var(--text)}
+.da-form #daMic.listening{background:var(--red);color:#fff;animation:daPulse 1s infinite}
+.da-form input{min-width:0}
+.da-action-btn{display:inline-block;margin-top:8px;background:var(--green);color:#02130a!important;font-weight:900;padding:9px 16px;border-radius:999px}
