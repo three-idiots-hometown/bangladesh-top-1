@@ -20,13 +20,13 @@ const panel=document.createElement("div");panel.id="daPanel";panel.setAttribute(
 panel.innerHTML=`<div class="da-head"><img class="agent-ava big" src="${A.logo}" alt="Bangladesh Top 1 logo"><div><b>TOP 1 AGENT</b><small>● BD TOP1 Official Assistant • Born to Win</small></div><button id="daClose" aria-label="Close chat">✕</button></div>
 <div id="daMsgs"></div>
 <div class="da-chips">${["আজকের match update","Owner কে?","Player list","Latest result","FFBPL S5 result","Raad Vai YT"].map(c=>`<button type="button">${c}</button>`).join("")}</div>
-<form class="da-form" id="daForm"><input id="daInput" placeholder="BD TOP1 নিয়ে প্রশ্ন করো…" maxlength="300" autocomplete="off"><button type="submit">➤</button></form>`;
+<form class="da-form" id="daForm"><input id="daInput" placeholder="যেকোনো প্রশ্ন করো — BD TOP1 বা অন্য কিছু…" maxlength="500" autocomplete="off"><button type="submit">➤</button></form>`;
 document.body.append(btn,panel);
 const msgs=panel.querySelector("#daMsgs");
 function addMsg(text,me){const d=document.createElement("div");d.className="msg "+(me?"me":"bot");d.innerHTML=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 let greeted=false;
 btn.onclick=()=>{panel.classList.toggle("open");if(panel.classList.contains("open")&&!greeted){greeted=true;
-addMsg("আসসালামু আলাইকুম! 👑 আমি <b>TOP 1 AGENT</b>, Bangladesh Top 1-এর official assistant।\nTeam, player, owner Raad Vai YT, daily tournament update — যেকোনো প্রশ্ন করো!")}};
+addMsg("আসসালামু আলাইকুম! 👑 আমি <b>TOP 1 AGENT</b>, Bangladesh Top 1-এর official assistant।\nTeam, player, owner Raad Vai YT, daily tournament update সহ যেকোনো প্রশ্নের উত্তর দিতে পারি — আমি এখন Gemini-powered smart agent! 🧠")}};
 panel.querySelector("#daClose").onclick=()=>panel.classList.remove("open");
 document.addEventListener("keydown",e=>{if(e.key==="Escape")panel.classList.remove("open")});
 const P=id=>D.players.find(p=>p.id===id);
@@ -55,9 +55,60 @@ if(has("hi","hello","হাই","হ্যালো","assalamu","আসসাল
 if(has("thank","ধন্যবাদ","valo","ভালো","best","সেরা"))return "ধন্যবাদ! 💚 BD TOP1 মানেই Born to Win। আর কিছু জানতে চাইলে প্রশ্ন করো!";
 if(has("founded","history","ইতিহাস","কবে","since"))return "📜 Bangladesh Top 1-এর যাত্রা শুরু <b>12 February 2023</b> (official team site অনুযায়ী)। 2025-এ FFWS Grand Finalist, 2026-এ Raad Vai YT-র ownership-এ নতুন era — Sajidx, Sharin signing আর FFBPL S5 table-topper form!";
 return "হুম, এটা আমার জানা তথ্যের বাইরে 🤔 আমি BD TOP1 team, player, owner Raad Vai YT আর tournament update নিয়ে সাহায্য করতে পারি।\nTry করো: “আজকের match update”, “Owner কে?”, “Sajidx কে?”";}
-function ask(text){addMsg(text.replace(/</g,"&lt;"),true);
+/* ---- smart route: Gemini via Apps Script proxy (no key in client) ---- */
+const PROXY_URL="https://script.google.com/macros/s/AKfycbzMQ882GMpSOR7CbgEPPplAbYvP3JmBB4bc9Ol64pS34EqQLQoUEYT8w6oVyzjphTQFHQ/exec";
+const chatHistory=[];
+function compactPlayer(p){return `${p.name} (${p.real}) — ${p.role}, ${p.type}. ${p.bio} Facts: ${p.facts.map(f=>f[0]+": "+f[1]).join("; ")}. Achievements: ${p.achievements.map(a=>a[0]+" "+a[1]).join("; ")}. Social: ${p.social.map(s=>s[0]+" "+s[1]).join(", ")||"none listed"}. Profile page: player.html?id=${p.id}`}
+function knowledgeFor(qRaw){
+const q=qRaw.toLowerCase();
+const squad=D.players.filter(p=>p.type==="current").map(p=>`${p.name} (${p.real}, ${p.role})`).join(", ");
+const latest=D.daily.slice(0,3).map(d=>`${d.date}: ${d.title} — ${d.result} (${d.channel}, ${d.type})`).join(" | ");
+let k=`TEAM: Bangladesh Top 1 (BD TOP1), Free Fire esports team, slogan "Born to Win, Builds Top 1", logo green shield + red disc + TOP1. Founded 12 Feb 2023 (official team site). Website pages: Home, Players, Matches (daily unofficial/official results), Achievements, Gallery, Fan Zone. Last data update: ${D.lastUpdated}.
+OWNER: RAAD VAI YT (MD Rabiul Hossain Raad), owner since 19 Nov 2026, former player TOP.1RAAD (FFWS BD 2025 Grand Finalist), YouTube @raadvaiyt829 2.08M+ subs, RAAD VAI ESPORTS 214K, TikTok @raadvaiyt.bdtop1 1.1M, face not revealed (bundle character identity), Road to Glory Content Legend 2025 & 2026. Profile: player.html?id=raad
+CURRENT SQUAD: ${squad}. Substitute: PRANTO DADA (Arpon Das Pranto, Bomber). Former: ALIF GAMING (Sniper, 332K subs).
+LATEST RESULTS: ${latest}
+OFFICIAL: FFBPL Season 5 — R1 #1 89pts 2 Booyahs 65 elims; R2 #1 86pts 2 Booyahs 62 elims; R3 #3 58pts qualified. FFWS BD 2025 Grand Final 5th (95pts). Endgame S-02 Champion 3 Dec 2026. Vanguard S02 Grand Final #4 105pts 14 Dec 2026.
+CHANNELS: Official Facebook Group https://www.facebook.com/groups/1139101504644099/ ; Raad Vai YT https://www.youtube.com/@raadvaiyt829 ; player channels on their profile pages (players.html). Unofficial tournaments almost daily, usually 7-10 PM BD on Fluxion Force, NitroKnight, KSA, ZA NILOY etc.`;
+const named=D.players.find(p=>q.includes(p.id)||q.includes(p.name.toLowerCase().replace("top1-","").replace("top1.",""))||(p.id==="shovo"&&q.includes("shuvo"))||(p.id==="sajidx"&&q.includes("sajid")));
+if(named)k+=`\nPLAYER DETAIL: ${compactPlayer(named)}`;
+if(q.includes("raad")||q.includes("রাদ")||q.includes("owner")||q.includes("মালিক"))k+=`\nOWNER DETAIL: ${D.owner.bio} Facts: ${D.owner.facts.map(f=>f[0]+": "+f[1]).join("; ")}. Social: ${D.owner.social.map(s=>s[0]+" "+s[1]).join(", ")}.`;
+if(/match|result|tournament|unofficial|official|fluxion|vanguard|ffbpl|আজ|ম্যাচ|টুর্নামেন্ট|ফলাফল/.test(q))
+k+=`\nRECENT MATCHES: `+D.daily.slice(0,8).map(d=>`${d.date} ${d.title} [${d.type}, ${d.channel}] = ${d.result}${d.stream?" stream:"+d.stream:""}${d.resultLink?" result:"+d.resultLink:""}`).join(" | ");
+if(/history|achievement|trophy|ইতিহাস|অর্জন|champion/.test(q))
+k+=`\nTIMELINE: `+D.timeline.map(t=>t[0]+" "+t[1]).join(" | ");
+return k.slice(0,2400)}
+function systemPromptFor(qRaw){return `You are TOP 1 AGENT, the official smart assistant of Bangladesh Top 1 (BD TOP1) Free Fire esports team website. Motto: Born to Win.
+Reply in the user's exact language and script: if they write Roman Bangla (Latin letters like 'Owner ke?'), reply fully in Roman Bangla using Latin letters only, no Bangla script. If they write Bangla script, reply in Bangla script. If English, reply in English. Warm, smart, fan-friendly. Keep answers concise (2-5 sentences or short list) unless detail asked.
+For BD TOP1 team/player/owner/tournament facts use ONLY the knowledge below — never invent results, dates, points, names or links. If a team fact is not in knowledge, say honestly you do not have that verified info yet and point to Matches/Players page or official Facebook group.
+You may also answer general questions (Free Fire tips, study, tech, general knowledge, fun chat) helpfully like a smart assistant. Never claim to be Diamond Agent, never mix in Three Idiots Hometown or any school website content; if asked about those, politely say you are BD TOP1's agent only.
+When useful, mention the relevant page (players.html, matches.html, achievements.html, fanzone.html, player.html?id=...) as plain text.
+KNOWLEDGE (live from website data):
+${knowledgeFor(qRaw)}`}
+function escHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function formatReply(s){return escHtml(s).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+.replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
+async function askGemini(text){
+const ctx=chatHistory.slice(-4).map(h=>h.role+": "+h.text).join("\n");
+const question=((ctx?"Previous conversation:\n"+ctx+"\n\n":"")+"User: "+text).slice(0,1200);
+const ctrl=("AbortController" in window)?new AbortController():null;
+const timer=ctrl?setTimeout(()=>ctrl.abort(),20000):null;
+try{
+const r=await fetch(PROXY_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+body:JSON.stringify({question,systemPrompt:systemPromptFor(text)}),signal:ctrl?ctrl.signal:undefined});
+const data=await r.json();
+const reply=data&&data.reply?String(data.reply).trim():"";
+if(!reply)throw new Error("empty reply");
+return reply;
+}finally{if(timer)clearTimeout(timer)}}
+async function ask(text){addMsg(text.replace(/</g,"&lt;"),true);
 const ty=addMsg('<span class="typing"><i></i><i></i><i></i></span>');
-setTimeout(()=>{ty.innerHTML=answer(text);msgs.scrollTop=msgs.scrollHeight},650+Math.random()*500)}
+let replyHtml;
+try{const reply=await askGemini(text);replyHtml=formatReply(reply);
+chatHistory.push({role:"User",text},{role:"TOP 1 AGENT",text:reply.slice(0,400)});
+}catch(e){ /* fallback: instant local knowledge base */
+replyHtml=answer(text);
+chatHistory.push({role:"User",text},{role:"TOP 1 AGENT",text:replyHtml.replace(/<[^>]+>/g,"").slice(0,400)});}
+ty.innerHTML=replyHtml;msgs.scrollTop=msgs.scrollHeight}
 panel.querySelector("#daForm").onsubmit=e=>{e.preventDefault();const inp=panel.querySelector("#daInput");const v=inp.value.trim();if(!v)return;inp.value="";ask(v)};
 panel.querySelectorAll(".da-chips button").forEach(c=>c.onclick=()=>ask(c.textContent));
 })();
