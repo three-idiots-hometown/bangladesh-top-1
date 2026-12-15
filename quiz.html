@@ -32,7 +32,7 @@
 <footer>
 <img data-asset="logo" alt="Bangladesh Top 1 logo">
 <div style="font-family:Orbitron;font-weight:900;font-size:20px">BANGLADESH TOP 1</div>
-<p>Born to Win, Builds Top 1 • Owner: Raad Vai YT • Free Fire Esports • Bangladesh 🇧🇩</p>
+<p>Remember the name • Owner: Raad Vai YT • Free Fire Esports • Bangladesh 🇧🇩</p>
 <nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></nav>
 <div class="social" id="footerSocial" aria-label="Official social channels"></div>
 <p style="margin-top:14px">© <span id="year"></span> Bangladesh Top 1. Results verified from Liquipedia, official team site &amp; tournament records.</p>
@@ -50,7 +50,7 @@ if(en){document.getElementById("quizLead").textContent="10 questions, all from v
 document.getElementById("lbNote").textContent="The leaderboard is saved on your own device (localStorage) — it is not a server leaderboard.";}
 const Q=[
 {bn:"Bangladesh Top 1-এর owner কে?",en:"Who is the owner of Bangladesh Top 1?",o:["Raad Vai YT","Mehedi","Pranto Dada","Alif Gaming"],a:0},
-{bn:"Team-এর slogan কোনটা?",en:"What is the team slogan?",o:["Born to Win, Builds Top 1","Play Hard, Go Home","Top or Nothing","Win Every Day"],a:0},
+{bn:"Team-এর slogan কোনটা?",en:"What is the team slogan?",o:["Remember the name","Play Hard, Go Home","Top or Nothing","Win Every Day"],a:0},
 {bn:"Current squad-এর sniper ও leader কে?",en:"Who is the current squad's sniper and leader?",o:["Shovo7","Mehedi","Sajidx","Sharin"],a:1},
 {bn:"Current roster-এ সবচেয়ে পুরনো player কে (Oct 2024 থেকে)?",en:"Who is the longest-serving current player (since Oct 2024)?",o:["Mahfuz","Sharin","Shovo7","Sajidx"],a:2},
 {bn:"Bomber Sajidx কবে BD TOP1-এ যোগ দিয়েছেন?",en:"When did bomber Sajidx join BD TOP1?",o:["3 December 2026","20 July 2025","12 February 2023","19 November 2026"],a:3},
@@ -72,7 +72,7 @@ function renderQ(){
    if(answered)return;answered=true;const i=+b.dataset.i,ok=i===q.a;if(ok)score++;
    card.querySelectorAll(".quiz-opts button").forEach(x=>{x.disabled=true;
      if(+x.dataset.i===q.a)x.classList.add("correct");else if(x===b)x.classList.add("wrong")});
-   document.getElementById("quizFb").textContent=ok?(en?"✅ Correct! Born to Win!":"✅ ঠিক উত্তর! Born to Win!"):(en?"❌ Wrong — correct answer highlighted.":"❌ ভুল — ঠিক উত্তরটা highlight করা আছে।");
+   document.getElementById("quizFb").textContent=ok?(en?"✅ Correct! Remember the name!":"✅ ঠিক উত্তর! Remember the name!"):(en?"❌ Wrong — correct answer highlighted.":"❌ ভুল — ঠিক উত্তরটা highlight করা আছে।");
    setTimeout(()=>{idx++;idx<Q.length?renderQ():renderResult()},1400);
  });
 }
@@ -84,7 +84,7 @@ function renderLb(){
 }
 function renderResult(){
  const msg=score===10?(en?"👑 Perfect! You are a true TOP 1 fan!":"👑 Perfect! তুমি সত্যিকারের TOP 1 fan!")
- :score>=7?(en?"🔥 Great! Born to Win!":"🔥 দারুণ! Born to Win!")
+ :score>=7?(en?"🔥 Great! Remember the name!":"🔥 দারুণ! Remember the name!")
  :score>=4?(en?"💚 Good try — keep supporting BD TOP1!":"💚 ভালো চেষ্টা — BD TOP1-কে support করে যাও!")
  :(en?"💪 Keep watching matches, you will learn fast!":"💪 Match দেখতে থাকো, শিখে যাবা!");
  card.innerHTML=`<div class="sec-kicker">${en?"RESULT":"ফলাফল"}</div>
@@ -101,7 +101,7 @@ function renderResult(){
    localStorage.setItem("bt1_quiz_scores",JSON.stringify(s.slice(-50)));renderLb();
    bt1Toast(en?"🏆 Score saved to leaderboard!":"🏆 Score leaderboard-এ save হয়েছে!");};
  document.getElementById("shareScore").onclick=async()=>{
-   const text=(en?`I scored ${score}/${Q.length} on the BD TOP1 Fan Quiz! Born to Win 🇧🇩`:`BD TOP1 Fan Quiz-এ আমার score ${score}/${Q.length}! Born to Win 🇧🇩`);
+   const text=(en?`I scored ${score}/${Q.length} on the BD TOP1 Fan Quiz! Remember the name 🇧🇩`:`BD TOP1 Fan Quiz-এ আমার score ${score}/${Q.length}! Remember the name 🇧🇩`);
    try{if(navigator.share)await navigator.share({title:"BD TOP1 Fan Quiz",text,url:location.href});
    else{await navigator.clipboard.writeText(text+" "+location.href);bt1Toast("✅ Score copy হয়ে গেছে!")}}catch(_){}};
  document.getElementById("again").onclick=()=>{idx=0;score=0;renderQ()};
