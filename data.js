@@ -42,7 +42,7 @@ social:[["YouTube","https://www.youtube.com/@alifgaming007"],["Facebook","https:
 achievements:[["Oct 2025","FFWS BD Grand Final — 5th","BD TOP1-এর হয়ে finalist।"],["2025","FFMAI 2025","Asia Invitational।"],["Jan 2026","CPL — Crossroads Crushers","৳35,000 valuation।"]]}
 ],
 daily:[
-{date:"15 Dec 2026 • 7:00 PM",title:"Reign of Glory S-02 — Quarter Final",iso:"2026-12-15",time:"7:00 PM",channel:"IMPORTAL Org",type:"Unofficial",result:"আজ রাত 7:00 PM",note:"আজ রাত ৭টায় Quarter Final 🔥 Official match update অনুযায়ী আজকের একমাত্র match আপাতত। 50,000 BDT prize pool, 12 teams — BD TOP1 সবার উপরে!",noteEn:"Quarter Final tonight at 7:00 PM — the only match announced so far today per the official match update. 50,000 BDT prize pool, 12 teams including Bangladesh Top 1.",stream:"https://www.youtube.com/watch?v=VmelTKZSUyM"},
+{date:"15 Dec 2026 • 7:00 PM",title:"Reign of Glory S-02 — Quarter Final",iso:"2026-12-15",time:"7:00 PM",channel:"IMPORTAL Org",type:"Unofficial",result:"LIVE",note:"আজ রাত ৭টায় Quarter Final 🔥 Official match update অনুযায়ী আজকের একমাত্র match আপাতত। 50,000 BDT prize pool, 12 teams — BD TOP1 সবার উপরে!",noteEn:"Quarter Final tonight at 7:00 PM — the only match announced so far today per the official match update. 50,000 BDT prize pool, 12 teams including Bangladesh Top 1.",stream:"https://www.youtube.com/watch?v=VmelTKZSUyM"},
 {date:"14 Dec 2026 • 10:00 PM",title:"Vanguard Championship S-02 — Champion Rush Grand Final",iso:"2026-12-14",time:"10:00 PM",placement:"#4",points:105,booyahs:1,channel:"Fluxion Force",type:"Unofficial",result:"#4 • 105 Points",note:"Game 1 (Bermuda) BOOYAH 🔥 12 finalist-এর মধ্যে 4th।",stream:"https://www.youtube.com/watch?v=fIhfBTAKsXE",resultLink:"https://www.facebook.com/groups/1139101504644099/permalink/1455300333024213/"},
 {date:"14 Dec 2026 • 9:00 PM",title:"NKO Elite Show S-3 — Semi Final (Group B)",iso:"2026-12-14",time:"9:00 PM",channel:"NitroKnight Organisation",type:"Unofficial",result:"Semi Final Played",note:"60,000 BDT prize pool, 12 teams।",stream:"https://www.youtube.com/watch?v=J45Rf7S8VTE"},
 {date:"13 Dec 2026 • 7:00 PM",title:"Spider Hunt S-2 — Qualify Phase",iso:"2026-12-13",time:"7:00 PM",channel:"NitroKnight Organisation",type:"Unofficial",result:"Qualify Phase Played",note:"12 teams qualify battle।",stream:"https://www.youtube.com/watch?v=Q7HdpIhRyqk"},
@@ -69,7 +69,7 @@ scheduled:[
 {title:"FFBPL Season 5 — Next Official Round",channel:"Official (Garena)",type:"Official",time:"TBA",cadence:"Official season",status:"Qualified • TBA",next:"Round 3-এ #3 (58 pts) হয়ে qualified — next round-এর official date announce হলে এখানে আসবে।",note:"Official tournament unofficial daily cup থেকে আলাদা — result Official tab-এও পাবা।",link:""}
 ],
 /* LIVE banner: set live:{title:"...",channel:"...",link:"https://...",startedAt:"10:00 PM"} while a match is live; set live:null when finished. A daily[] entry with live:true or result:"LIVE" also triggers the banner. */
-live:null,
+live:{title:"Reign of Glory S-02 — Quarter Final",channel:"IMPORTAL Org",link:"https://www.youtube.com/watch?v=VmelTKZSUyM",startedAt:"7:00 PM"},
 timeline:[
 ["12 Feb 2023","Team Created","Bangladesh Top 1-এর যাত্রা শুরু (official team site অনুযায়ী) — Raad Vai YT শুরু থেকেই team owner।"],
 ["Oct 2025","FFWS Bangladesh 2025 — Grand Finalist (5th)","Dhaka-তে Grand Final-এ 95 points নিয়ে 5th। Global Finals থেকে মাত্র প্রায় 4 points দূরে।"],
