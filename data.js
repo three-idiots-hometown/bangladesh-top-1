@@ -1,9 +1,9 @@
 window.BT1_DATA={
 owner:{id:"raad",name:"RAAD VAI YT",real:"MD Rabiul Hossain Raad",role:"Team Owner • Former Player (TOP.1RAAD)",
-bio:"Bangladesh-এর অন্যতম biggest YouTuber Raad Vai YT — Bangladesh Top 1-এর owner। Face reveal হয়নি বলে তিনি সব জায়গায় তার iconic in-game bundle character দিয়েই নিজেকে প্রকাশ করেন। 2025-এ TOP.1RAAD হিসেবে FFWS Bangladesh Grand Final খেলেছেন, এখন team-এর মালিক হিসেবে squad-কে সামনে থেকে নেতৃত্ব দিচ্ছেন। Road to Glory Content Legend 2025 ও 2026 — টানা দুইবার।",
-facts:[["Real Name","MD Rabiul Hossain Raad"],["Role","Team Owner (since 19 Nov 2026)"],["Former IGN","TOP.1RAAD"],["YouTube","RAADVAI YT — 2.08M+ subscribers"],["2nd Channel","RAAD VAI ESPORTS — 214K subscribers"],["TikTok","@raadvaiyt.bdtop1 — 1.1M followers"],["Face Reveal","না — bundle character-ই তার পরিচয়"],["Award","Road to Glory Content Legend 2025 & 2026"]],
+bio:"Bangladesh-এর অন্যতম biggest YouTuber Raad Vai YT — Bangladesh Top 1-এর শুরু থেকেই owner (team created 12 February 2023)। Face reveal হয়নি বলে তিনি সব জায়গায় তার iconic in-game bundle character দিয়েই নিজেকে প্রকাশ করেন। তিনি নিজে TOP.1RAAD হিসেবে 2025-এ FFWS Bangladesh Grand Final খেলেছেন, আর শুরু থেকেই team-এর মালিক হিসেবে squad-কে সামনে থেকে নেতৃত্ব দিচ্ছেন। Road to Glory Content Legend 2025 ও 2026 — টানা দুইবার।",
+facts:[["Real Name","MD Rabiul Hossain Raad"],["Role","শুরু থেকেই Team Owner (Team created 12 February 2023)"],["Former IGN","TOP.1RAAD"],["YouTube","RAADVAI YT — 2.08M+ subscribers"],["2nd Channel","RAAD VAI ESPORTS — 214K subscribers"],["TikTok","@raadvaiyt.bdtop1 — 1.1M followers"],["Face Reveal","না — bundle character-ই তার পরিচয়"],["Award","Road to Glory Content Legend 2025 & 2026"]],
 social:[["YouTube","https://www.youtube.com/@raadvaiyt829"],["Esports YT","https://www.youtube.com/@raadvaiesports"],["TikTok","https://www.tiktok.com/@raadvaiyt.bdtop1"]],
-achievements:[["2025","FFWS Bangladesh Grand Finalist","TOP.1RAAD হিসেবে খেলেছেন, team 5th place।"],["2025 & 2026","Road to Glory Content Legend","টানা দুইবার Content Legend।"],["19 Nov 2026","Bangladesh Top 1 Owner","Liquipedia অনুযায়ী owner হিসেবে দায়িত্ব নেন।"],["Dec 2026","#1 BD Gaming Live Streamer","Average views/stream অনুযায়ী শীর্ষে।"]]},
+achievements:[["12 Feb 2023","Team Created — Owner From The Beginning","Bangladesh Top 1 তৈরি হয় 12 February 2023 — Raad Vai YT শুরু থেকেই team owner।"],["2025","FFWS Bangladesh Grand Finalist","TOP.1RAAD হিসেবে খেলেছেন, team 5th place।"],["2025 & 2026","Road to Glory Content Legend","টানা দুইবার Content Legend।"],["Dec 2026","#1 BD Gaming Live Streamer","Average views/stream অনুযায়ী শীর্ষে।"]]},
 players:[
 {id:"mehedi",name:"TOP1-MEHEDI",real:"Mahidul Hasan Mehedi",role:"Sniper • Leader",type:"current",tag:"Mehedi Prime",
 bio:"Team-এর sniper ও in-game leader। 20 July 2025-এ BD TOP1-এ যোগ দিয়ে FFWS Bangladesh 2025 Grand Final-এ (5th) দলকে নেতৃত্ব দিয়েছেন। Long-range AWM sniping highlight-এর জন্য বিখ্যাত, MEHEDI PRIME channel-এ 80K+ subscriber। তার motto: “WORK HARD DREAM BIG KEEP SUPPORTING.”",
@@ -71,12 +71,12 @@ scheduled:[
 /* LIVE banner: set live:{title:"...",channel:"...",link:"https://...",startedAt:"10:00 PM"} while a match is live; set live:null when finished. A daily[] entry with live:true or result:"LIVE" also triggers the banner. */
 live:null,
 timeline:[
-["12 Feb 2023","Team Created","Bangladesh Top 1-এর যাত্রা শুরু (official team site অনুযায়ী)।"],
+["12 Feb 2023","Team Created","Bangladesh Top 1-এর যাত্রা শুরু (official team site অনুযায়ী) — Raad Vai YT শুরু থেকেই team owner।"],
 ["Oct 2025","FFWS Bangladesh 2025 — Grand Finalist (5th)","Dhaka-তে Grand Final-এ 95 points নিয়ে 5th। Global Finals থেকে মাত্র প্রায় 4 points দূরে।"],
 ["2025","FFMAI 2025","Free Fire MAX Asia Invitational-এ অংশগ্রহণ।"],
 ["30 Jan 2026","Road To Glory 2026 — Runner-up","2nd place + Clash Squad Showmatch champion।"],
 ["2026","FFWS BD 2026 Spring & Fall","Fall-এ 11th, 64 points, BDT 60,000 prize।"],
-["19 Nov 2026","New Era Begins","Raad Vai YT owner, Sajidx signing — “A Champion Has Arrived!”"],
+["19 Nov 2026","New Era Begins — Sajidx Signing","Sajidx signing — “A Champion Has Arrived!”"],
 ["3 Dec 2026","Endgame Series S-02 — CHAMPION 🏆","Fluxion Force Champion Rush Grand Final champion।"],
 ["Dec 2026","FFBPL Season 5 — Table Topper","R1 1st (89), R2 1st (86), R3 3rd (58) — qualified। Sharin signing 3 Dec।"],
 ["14 Dec 2026","Vanguard Championship S02 Grand Final — #4","105 points, Game 1 Booyah।"]
