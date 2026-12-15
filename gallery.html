@@ -27,7 +27,7 @@
 <div class="gal" id="galleryGrid"></div>
 </div></section>
 <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-<button class="close" data-close aria-label="Close">✕</button><img id="lbImg" alt="Photo large view">
+<button class="close" data-close aria-label="Close">✕</button><img id="lbImg" data-asset="logo" alt="Photo large view">
 </div>
 
 </main>
@@ -48,7 +48,7 @@
 const A=window.BT1_ASSETS,D=window.BT1_DATA;
 document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
 
-const galItems=[["logo","Bangladesh Top 1 Team Logo",false],["raad","RAAD VAI YT — Owner",false],["raadLogo","Raad Vai Esports Logo",false],...D.players.map(p=>[p.id,p.name,false])];
+const galItems=[["logo","Bangladesh Top 1 Team Logo",false],["raad","RAAD VAI YT — Owner • Royal Throne",false],["raadLogo","Raad Vai Esports Logo",false],...D.players.map(p=>[p.id,p.name,false])];
 document.getElementById("galleryGrid").innerHTML=galItems.map(g=>`<figure class="${g[2]?"white":""}" data-id="${g[0]}" tabindex="0" role="button" aria-label="${g[1]} বড় করে দেখো"><img src="${A[g[0]]}" alt="${g[1]}"><button type="button" class="wp-btn" data-wp="${g[0]}" data-label="${g[1]}" aria-label="${g[1]} wallpaper download">📱 Wallpaper</button><figcaption>${g[1]}</figcaption></figure>`).join("");
 document.querySelectorAll("[data-wp]").forEach(b=>b.onclick=e=>{e.stopPropagation();BT1.downloadWallpaper(b.dataset.wp,b.dataset.label)});
 const lb=document.getElementById("lightbox");
