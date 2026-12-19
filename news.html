@@ -13,7 +13,7 @@
 <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
 <div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html" class="active" aria-current="page">News</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></div></nav></header>
 <main>
-<section class="page-hero"><div class="wrap reveal in"><h1>📰 Esports News</h1><p class="lead">দুইটা option: Esports Community News-এ পুরা community-র সব খবর (A–Z), আর Bangladesh Top 1 News-এ শুধু Top 1 team-এর খবর। শুধু Free Fire official tournament related news — game update না।</p></div></section>
+<section class="page-hero"><div class="wrap reveal in"><h1>📰 Esports News</h1><p class="lead">দুইটা option: Esports Community News-এ শুধু পুরা community-র খবর (A–Z), আর Bangladesh Top 1 News-এ শুধু Top 1 team-এর খবর — একটার খবর আরেকটায় দেখা যাবে না। শুধু Free Fire official tournament related news — game update না।</p></div></section>
 <section><div class="wrap reveal">
 <div class="tabs" role="tablist" aria-label="News category">
 <button class="tab on" data-cat="all">🌐 Esports Community News</button>
@@ -36,7 +36,7 @@ const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 let cat="all";
 function render(){
  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.cat===cat));
- const list=(D.news||[]).filter(n=>cat==="all"||n.cat===cat);
+ const list=(D.news||[]).filter(n=>cat==="BD TOP1"?n.cat==="BD TOP1":n.cat!=="BD TOP1");
  document.getElementById("newsList").innerHTML=list.length?list.map(n=>`<article class="news-card"><div class="news-meta"><span class="news-cat">${esc(n.cat)}</span><span>📅 ${esc(n.date)}</span><span>Source: ${esc(n.source)}</span></div><h2>${esc(n.title)}</h2><p>${esc(n.body)}</p>${n.link?`<a class="btn ghost small" href="${esc(n.link)}" target="_blank" rel="noopener">Source দেখো ↗</a>`:""}</article>`).join(""):"<p>এই category-তে এখনো news নাই।</p>";
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});

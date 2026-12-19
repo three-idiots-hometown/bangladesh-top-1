@@ -6,8 +6,10 @@ if(burger){burger.onclick=()=>{const o=links.classList.toggle("open");burger.set
 links.querySelectorAll("a").forEach(a=>a.onclick=()=>links.classList.remove("open"))}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");
 e.target.querySelectorAll("[data-count]").forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count;let cur=0;const step=Math.max(1,Math.round(end/40));
-const iv=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(iv)}el.textContent=cur.toLocaleString()},28)})}}),{threshold:.12});
+const iv=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(iv)}el.textContent=cur.toLocaleString()},28)})}}),{threshold:0,rootMargin:"0px 0px 45% 0px"});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const earlyReveal=()=>document.querySelectorAll(".reveal:not(.in)").forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*1.45)el.classList.add("in")});
+addEventListener("touchstart",earlyReveal,{passive:true});addEventListener("scroll",earlyReveal,{passive:true});earlyReveal();
 const topBtn=document.getElementById("top");
 if(topBtn){addEventListener("scroll",()=>topBtn.style.display=scrollY>600?"block":"none");
 topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"})}
