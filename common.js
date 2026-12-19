@@ -110,8 +110,7 @@ let voiceOn=localStorage.getItem("bt1_voice")!=="off";
 const voiceBtn=panel.querySelector("#daVoice");
 function paintVoice(){voiceBtn.textContent=voiceOn?"🔊":"🔇";voiceBtn.setAttribute("aria-pressed",voiceOn)}
 paintVoice();
-voiceBtn.onclick=()=>{voiceOn=!voiceOn;localStorage.setItem("bt1_voice",voiceOn?"on":"off");paintVoice();if(!voiceOn){if(window.speechSynthesis)speechSynthesis.cancel();if(typeof fenrirAudio!=="undefined"&&fenrirAudio)fenrirAudio.pause()}else speak(siteLang()==="en"?"Bangladesh Top 1 voice replies on":"Bangladesh Top 1 voice reply চালু হলো")};
-let fenrirAudio=null,fenrirSeq=0;
+voiceBtn.onclick=()=>{voiceOn=!voiceOn;localStorage.setItem("bt1_voice",voiceOn?"on":"off");paintVoice();if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel()else speak(siteLang()==="en"?"Bangladesh Top 1 voice replies on":"Bangladesh Top 1 voice reply চালু হলো")};
 function spokenText(html){
  return String(html).replace(/<[^>]+>/g," ").replace(/https?:\/\/\S+/g,"")
  .replace(/Bangladesh\s+Top\s*1/gi,"Bangladesh Top One")
@@ -125,35 +124,15 @@ function browserSpeak(text){
  const bn=/[\u0980-\u09FF]/.test(text);
  u.lang=bn?"bn-BD":"en-US";u.rate=.95;u.pitch=.75;
  const vs=speechSynthesis.getVoices();
- const male=/(male|man|david|daniel|george|ravi|hemant|pradeep|deep|fenrir)/i;
+ const male=/(male|man|david|daniel|george|ravi|hemant|pradeep|deep)/i;
  const v=vs.filter(x=>x.lang&&x.lang.toLowerCase().startsWith(bn?"bn":"en")).sort((a,b)=>(male.test(b.name)?1:0)-(male.test(a.name)?1:0))[0]
        ||vs.find(x=>male.test(x.name));
  if(v)u.voice=v;
  speechSynthesis.speak(u)}catch(_){}}
-async function speak(html){
+function speak(html){
  if(!voiceOn)return;
  const text=spokenText(html);if(!text)return;
- const seq=++fenrirSeq;
- if(fenrirAudio){fenrirAudio.pause();fenrirAudio=null}
- if(window.speechSynthesis)speechSynthesis.cancel();
- /* Gemini Fenrir via Apps Script proxy TTS mode (key stays server-side).
-    If proxy has no TTS mode, remember for this session and use deep male fallback. */
- if(sessionStorage.getItem("bt1_fenrir_proxy")!=="off"){
-  try{
-   const ctrl=("AbortController" in window)?new AbortController():null;
-   const timer=ctrl?setTimeout(()=>ctrl.abort(),15000):null;
-   const r=await fetch(PROXY_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify({mode:"tts",voice:"Fenrir",text}),signal:ctrl?ctrl.signal:undefined});
-   if(timer)clearTimeout(timer);
-   const data=await r.json().catch(()=>null);
-   const b64=data&&(data.audio||data.audioBase64||data.base64);
-   if(b64){
-    fenrirAudio=new Audio("data:"+(data.mimeType||"audio/wav")+";base64,"+b64);
-    if(seq===fenrirSeq&&voiceOn)await fenrirAudio.play();
-    return}
-   sessionStorage.setItem("bt1_fenrir_proxy","off");
-  }catch(_){sessionStorage.setItem("bt1_fenrir_proxy","off")}}
- if(seq===fenrirSeq&&voiceOn)browserSpeak(text)}
+ browserSpeak(text)}
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const micBtn=panel.querySelector("#daMic");let recog=null,listening=false;
