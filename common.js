@@ -110,7 +110,7 @@ let voiceOn=localStorage.getItem("bt1_voice")!=="off";
 const voiceBtn=panel.querySelector("#daVoice");
 function paintVoice(){voiceBtn.textContent=voiceOn?"🔊":"🔇";voiceBtn.setAttribute("aria-pressed",voiceOn)}
 paintVoice();
-voiceBtn.onclick=()=>{voiceOn=!voiceOn;localStorage.setItem("bt1_voice",voiceOn?"on":"off");paintVoice();if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel()else speak(siteLang()==="en"?"Bangladesh Top 1 voice replies on":"Bangladesh Top 1 voice reply চালু হলো")};
+voiceBtn.onclick=()=>{voiceOn=!voiceOn;localStorage.setItem("bt1_voice",voiceOn?"on":"off");paintVoice();if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();else speak(siteLang()==="en"?"Bangladesh Top 1 voice replies on":"Bangladesh Top 1 voice reply চালু হলো")};
 function spokenText(html){
  return String(html).replace(/<[^>]+>/g," ").replace(/https?:\/\/\S+/g,"")
  .replace(/Bangladesh\s+Top\s*1/gi,"Bangladesh Top One")
