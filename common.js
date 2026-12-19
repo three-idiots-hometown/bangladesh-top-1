@@ -395,8 +395,16 @@ function injectNav(){
 }
 /* LIVE banner (homepage) */
 function liveEntry(){
- if(D.live&&(D.live.title||D.live.link))return D.live;
- const m=(D.daily||[]).find(x=>x.live===true||String(x.status||x.result||"").toUpperCase()==="LIVE");
+ /* Auto-expiry: banner removes itself after endsAt, or 6h after startedAtISO, or if daily entry is not today (Dhaka). */
+ const now=Date.now();
+ const fresh=x=>{
+   if(x.endsAt&&now>Date.parse(x.endsAt))return false;
+   if(x.startedAtISO&&now-Date.parse(x.startedAtISO)>6*3600*1000)return false;
+   return true;
+ };
+ if(D.live&&(D.live.title||D.live.link)&&fresh(D.live))return D.live;
+ const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"});
+ const m=(D.daily||[]).find(x=>(x.live===true||String(x.status||x.result||"").toUpperCase()==="LIVE")&&(!x.iso||x.iso===today)&&fresh(x));
  return m?{title:m.title,channel:m.channel,link:m.stream||m.link,startedAt:m.time||""}:null;
 }
 function injectLive(){
