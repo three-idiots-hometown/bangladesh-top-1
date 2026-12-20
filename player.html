@@ -100,5 +100,6 @@ const others=[D.owner,...D.players].filter(x=>x.id!==p.id);
 document.getElementById("others").innerHTML=others.map(o=>`<a class="other" href="player.html?id=${o.id}">${BT1.memberImg(o)}<div class="info"><b>${o.name}</b><p>${o.role}</p></div></a>`).join("");
 
 </script>
+<script src="boss-analytics.js" defer></script>
 </body>
 </html>

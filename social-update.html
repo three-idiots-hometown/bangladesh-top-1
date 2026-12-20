@@ -71,4 +71,5 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{pf=b.dataset.p;rende
 render();
 const people=[D.owner].concat((D.players||[]).filter(p=>p.type==="current"||p.id==="pranto"));
 document.getElementById("creators").innerHTML=people.map(p=>`<div class="creator"><h3>${esc(p.name)}</h3><p>${esc(p.role)}</p><div class="row">${(p.social||[]).map(s=>`<a class="btn ghost small" href="${esc(s[1])}" target="_blank" rel="noopener">${ico(s[0])} ${esc(s[0])} ↗</a>`).join("")}</div></div>`).join("");
-</script></body></html>
+</script><script src="boss-analytics.js" defer></script>
+</body></html>
