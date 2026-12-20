@@ -7,18 +7,23 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2300632a'/%3E%3Ccircle cx='50' cy='42' r='24' fill='%23f42a41'/%3E%3Ctext x='50' y='90' font-size='26' font-weight='900' fill='white' text-anchor='middle' font-family='Arial'%3ETOP1%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="common.css">
 <style>
-.notif{display:grid;gap:14px}
-.notif-card{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);align-items:flex-start}
-.notif-card img{width:150px;max-width:38vw;aspect-ratio:16/9;object-fit:cover;border-radius:14px;flex:none}
-.notif-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;opacity:.9;margin-bottom:6px}
-.badge{background:#f42a41;color:#fff;font-weight:700;border-radius:999px;padding:2px 12px}
+/* YouTube-style compact grid: small thumbnails, many per row (Boss 2026-12-20) */
+.notif{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px;align-items:start}
+.notif-card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow);min-width:0}
+.notif-card .thumb{display:block;border-radius:12px;overflow:hidden}
+.notif-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.notif-meta{display:flex;gap:5px;flex-wrap:wrap;font-size:11px;opacity:.9;margin-bottom:2px;align-items:center}
+.badge{background:#f42a41;color:#fff;font-weight:700;border-radius:999px;padding:1px 8px;font-size:11px}
 .badge.yt{background:#ff0000}.badge.fb{background:#1877f2}.badge.tt{background:#111}
-.notif-card h2{font-size:clamp(17px,3.4vw,23px);margin:4px 0 8px;line-height:1.35}
+.notif-who{font-weight:700;font-size:13px;line-height:1.3}
+.notif-card h2{font-size:15px;margin:2px 0 6px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notif-card .btn.small{padding:6px 14px;font-size:13px}
 .creators{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .creator{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
 .creator h3{margin:0 0 4px}.creator p{margin:0 0 12px;opacity:.85;font-size:14px}
 .creator .row{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:560px){.notif-card{flex-direction:column}.notif-card img{width:100%;max-width:none}}
+@media(max-width:1024px){.notif{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.notif{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.notif-card{padding:8px;border-radius:14px}.notif-card h2{font-size:13.5px}.notif-who{font-size:12px}.notif-meta{font-size:10.5px}.badge{font-size:10.5px;padding:1px 7px}.notif-card .btn.small{padding:5px 11px;font-size:12px}}
 </style>
 </head><body>
 <header><nav class="nav" aria-label="Main">
@@ -59,7 +64,7 @@ let pf="all";
 function render(){
  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.p===pf));
  const cutoff=new Date(Date.now()-30*864e5).toISOString().slice(0,10);const list=(D.uploads||[]).filter(u=>(!u.iso||u.iso>=cutoff)&&(pf==="all"||u.platform===pf));
- document.getElementById("feed").innerHTML=list.length?list.map(u=>`<article class="notif-card">${u.thumb?`<img src="${esc(u.thumb)}" alt="" loading="lazy">`:""}<div><div class="notif-meta"><span class="badge ${cls(u.platform)}">${ico(u.platform)} ${esc(u.platform)}</span><span class="badge">${esc(u.kind)}</span><span>📅 ${esc(u.date)}</span></div><div style="font-weight:700">🔔 ${esc(u.who)} নতুন ${esc(u.kind)} দিয়েছে</div><h2>${esc(u.title)}</h2><a class="btn ghost small" href="${esc(u.link)}" target="_blank" rel="noopener">এখনই দেখো ↗</a></div></article>`).join(""):`<p>এই platform-এ এখনো কোনো আপডেট নাই — নতুন upload হলেই auto-check-এ এখানে আসবে। নিচে সবার official account দেওয়া আছে।</p>`;
+ document.getElementById("feed").innerHTML=list.length?list.map(u=>`<article class="notif-card">${u.thumb?`<a class="thumb" href="${esc(u.link)}" target="_blank" rel="noopener"><img src="${esc(u.thumb)}" alt="" loading="lazy"></a>`:""}<div><div class="notif-meta"><span class="badge ${cls(u.platform)}">${ico(u.platform)} ${esc(u.platform)}</span><span class="badge">${esc(u.kind)}</span><span>📅 ${esc(u.date)}</span></div><div class="notif-who">🔔 ${esc(u.who)} নতুন ${esc(u.kind)} দিয়েছে</div><h2>${esc(u.title)}</h2><a class="btn ghost small" href="${esc(u.link)}" target="_blank" rel="noopener">এখনই দেখো ↗</a></div></article>`).join(""):`<p>এই platform-এ এখনো কোনো আপডেট নাই — নতুন upload হলেই auto-check-এ এখানে আসবে। নিচে সবার official account দেওয়া আছে।</p>`;
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{pf=b.dataset.p;render()});
 render();
