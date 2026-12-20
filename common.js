@@ -148,7 +148,7 @@ micBtn.onclick=()=>{
  recog.onend=()=>{listening=false;micBtn.classList.remove("listening");micBtn.textContent="🎤";inp.placeholder="লিখো বা 🎤 চেপে কথা বলো…";
   const v=inp.value.trim();if(v){inp.value="";ask(v)}};
  try{recog.start()}catch(_){}};
-const ACTION_PAGES={home:["index.html","Home"],players:["players.html","Players"],matches:["matches.html","Matches"],achievements:["achievements.html","Achievements"],gallery:["gallery.html","Gallery"],fanzone:["fanzone.html","Fan Zone"],compare:["compare.html","Player Compare"],quiz:["quiz.html","Fan Quiz"],wallpaper:["gallery.html","Gallery — wallpaper download"]};
+const ACTION_PAGES={home:["index.html","Home"],players:["players.html","Players"],matches:["matches.html","Matches"],achievements:["achievements.html","Achievements"],gallery:["gallery.html","Gallery"],fanzone:["fanzone.html","Fan Zone"],compare:["compare.html","Player Compare"],quiz:["quiz.html","Fan Quiz"],social:["social-update.html","Social Update"],wallpaper:["gallery.html","Gallery — wallpaper download"]};
 function runAction(act){
  const en=siteLang()==="en";
  if(act.startsWith("profile:")){const id=act.slice(8);const m=id==="raad"?{name:"RAAD VAI YT"}:P(id);if(!m)return false;
