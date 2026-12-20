@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: bangladeshtop1
+    runtime: static
+    branch: main
+    buildCommand: echo "Static site - no build needed"
+    staticPublishPath: ./
