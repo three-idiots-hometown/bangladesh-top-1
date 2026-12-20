@@ -77,7 +77,7 @@ scheduled:[
 {title:"FFBPL Season 5 — Next Official Round",channel:"Official (Garena)",type:"Official",time:"TBA",cadence:"Official season",status:"Qualified • TBA",next:"Round 3-এ #3 (58 pts) হয়ে qualified — next round-এর official date announce হলে এখানে আসবে।",note:"Official tournament unofficial daily cup থেকে আলাদা — result Official tab-এও পাবা।",link:""}
 ],
 /* LIVE banner: set live:{title:"...",channel:"...",link:"https://...",startedAt:"10:00 PM",startedAtISO:"2026-12-19T22:00:00+06:00",endsAt:"2026-12-20T01:00:00+06:00"} while a match is live; set live:{title:"XTE Super Legacy War — Grand Final (Champion Rush)",channel:"XTE ESP Production",link:"https://www.youtube.com/watch?v=BirYq4_KSRc",startedAt:"19 Dec 2026 • 10:00 PM",startedAtISO:"2026-12-19T22:00:00+06:00",endsAt:"2026-12-20T04:00:00+06:00"} when finished. A daily[] entry with live:true or result:"LIVE" also triggers the banner. */
-live:null,
+live:{title:"DG Esports Ultimate Battle S-2 — Grand Final",channel:"DG Esports Organization",link:"https://www.youtube.com/live/pHQywFYB_BA",startedAt:"20 Dec 2026 • 10:00 PM",startedAtISO:"2026-12-20T22:00:00+06:00",endsAt:"2026-12-21T04:00:00+06:00"},
 uploads:[
 {date:"20 Dec 2026 • 03:44 PM",iso:"2026-12-20",who:"MEHEDI PRIME",platform:"YouTube",kind:"Live Stream",title:"BIRTHDAY SPECIAL LIVE🛑FACECAM LIVE🛑MEHEDI PRIME",link:"https://www.youtube.com/watch?v=nEPT9XdfsuA",thumb:"https://i.ytimg.com/vi/nEPT9XdfsuA/hqdefault.jpg"},
 {date:"20 Dec 2026 • 03:33 PM",iso:"2026-12-20",who:"SAJIDX",platform:"YouTube",kind:"Live Stream",title:"Grinding 2026-12-20 11:23",link:"https://www.youtube.com/watch?v=MC15iwHVcRU",thumb:"https://i.ytimg.com/vi/MC15iwHVcRU/hqdefault.jpg"},
