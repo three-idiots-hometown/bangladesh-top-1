@@ -110,7 +110,7 @@ let voiceOn=localStorage.getItem("bt1_voice")!=="off";
 const voiceBtn=panel.querySelector("#daVoice");
 function paintVoice(){voiceBtn.textContent=voiceOn?"🔊":"🔇";voiceBtn.setAttribute("aria-pressed",voiceOn)}
 paintVoice();
-voiceBtn.onclick=()=>{voiceOn=!voiceOn;localStorage.setItem("bt1_voice",voiceOn?"on":"off");paintVoice();if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();else speak(siteLang()==="en"?"Bangladesh Top 1 voice replies on":"Bangladesh Top 1 voice reply চালু হলো")};
+voiceBtn.onclick=()=>{voiceOn=!voiceOn;localStorage.setItem("bt1_voice",voiceOn?"on":"off");paintVoice();if(!voiceOn){stopSpeak()}else speak(siteLang()==="en"?"Bangladesh Top 1 voice replies on":"Bangladesh Top 1 voice reply চালু হলো")};
 function spokenText(html){
  return String(html).replace(/<[^>]+>/g," ").replace(/https?:\/\/\S+/g,"")
  .replace(/Bangladesh\s+Top\s*1/gi,"Bangladesh Top One")
@@ -129,10 +129,42 @@ function browserSpeak(text){
        ||vs.find(x=>male.test(x.name));
  if(v)u.voice=v;
  speechSynthesis.speak(u)}catch(_){}}
+/* ---- Puck voice (Gemini TTS via Apps Script proxy; browser voice fallback) ---- */
+let puckAudio=null,puckCtx=null,puckSeq=0;
+function stopSpeak(){puckSeq++;if(window.speechSynthesis)speechSynthesis.cancel();
+ if(puckAudio){try{puckAudio.pause()}catch(_){}puckAudio=null}
+ if(puckCtx){try{puckCtx.close()}catch(_){}puckCtx=null}}
+function playPcmBase64(b64,rate){
+ const bin=atob(b64),n=bin.length>>1;
+ puckCtx=new (window.AudioContext||window.webkitAudioContext)();
+ const buf=puckCtx.createBuffer(1,n,rate||24000),ch=buf.getChannelData(0);
+ for(let i=0;i<n;i++){let v=bin.charCodeAt(i*2)|(bin.charCodeAt(i*2+1)<<8);if(v>32767)v-=65536;ch[i]=v/32768}
+ const src=puckCtx.createBufferSource();src.buffer=buf;src.connect(puckCtx.destination);src.start();
+ return new Promise(res=>{src.onended=res})}
+async function puckSpeak(text,seq){
+ const ctrl=("AbortController" in window)?new AbortController():null;
+ const timer=ctrl?setTimeout(()=>ctrl.abort(),25000):null;
+ try{
+  const r=await fetch(PROXY_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+   body:JSON.stringify({mode:"tts",voice:"Puck",text}),signal:ctrl?ctrl.signal:undefined});
+  const data=await r.json();
+  if(seq!==puckSeq||!voiceOn)return true;
+  if(!data||!data.audio)throw new Error("no tts audio");
+  const mime=String(data.mimeType||"");
+  if(/wav|mp3|mpeg|ogg/i.test(mime)){
+   puckAudio=new Audio("data:"+mime+";base64,"+data.audio);
+   await puckAudio.play();
+  }else{
+   const m=mime.match(/rate=(\d+)/);
+   await playPcmBase64(data.audio,m?parseInt(m[1],10):24000);
+  }
+  return true;
+ }finally{if(timer)clearTimeout(timer)}}
 function speak(html){
  if(!voiceOn)return;
  const text=spokenText(html);if(!text)return;
- browserSpeak(text)}
+ stopSpeak();const seq=puckSeq;
+ puckSpeak(text,seq).catch(()=>{if(seq===puckSeq&&voiceOn)browserSpeak(text)})}
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const micBtn=panel.querySelector("#daMic");let recog=null,listening=false;
