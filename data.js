@@ -556,22 +556,6 @@ window.BT1_DATA={
  ],
  "daily": [
   {
-   "date": "21 Dec 2026 . 10:00PM",
-   "title": "HABIB TEST TOURNAMENT",
-   "iso": "2026-12-21",
-   "time": "10:00 PM",
-   "placement": "",
-   "points": "",
-   "booyahs": "",
-   "elims": "",
-   "channel": "HRH TOURNAMENT",
-   "type": "Unofficial",
-   "result": "",
-   "note": "",
-   "stream": "https://youtu.be/m8K7HbmUP5s?si=-M09dl9zAah-9s_5",
-   "resultLink": ""
-  },
-  {
    "date": "20 Dec 2026 • 10:00 PM",
    "title": "DG Esports Ultimate Battle S-2 — Grand Final",
    "iso": "2026-12-20",
@@ -936,14 +920,7 @@ window.BT1_DATA={
    "link": ""
   }
  ],
- "live": {
-  "title": "HRH Tournament",
-  "channel": "HRH Tour",
-  "link": "https://youtu.be/m8K7HbmUP5s?si=-M09dl9zAah-9s_5",
-  "startedAt": "21 DEC 2026 . 10:00 PM",
-  "startedAtISO": "2026-12-21T10:31:54.696Z",
-  "endsAt": "2026-12-21T16:31:54.696Z"
- },
+ "live": null,
  "uploads": [
   {
    "date": "21 Dec 2026 • 01:53 PM",
