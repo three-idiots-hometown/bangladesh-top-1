@@ -1,7 +1,280 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=index.html">
-<link rel="canonical" href="index.html">
-<title>Bangladesh Top 1 Home — Bangladesh Top 1</title></head>
-<body><p>Redirecting to <a href="index.html">Bangladesh Top 1 Home</a>…</p>
-<script>location.replace("index.html")</script></body></html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Panel — Bangladesh Top 1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b1020;color:#eef1ff}
+header{position:sticky;top:0;background:#111936;padding:12px 16px;border-bottom:2px solid #f5c542;z-index:5}
+h1{font-size:19px;margin:0}h1 span{color:#f5c542}.sub{font-size:12px;opacity:.8;margin-top:2px}
+main{max-width:860px;margin:0 auto;padding:14px}
+.card{background:#151d3d;border:1px solid #2a3768;border-radius:14px;padding:14px;margin:12px 0}
+button{background:#f5c542;color:#111;border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:15px;cursor:pointer}
+button.ghost{background:#232e5c;color:#eef1ff}button.danger{background:#e5484d;color:#fff}button:disabled{opacity:.45}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #2a3768;background:#0d1430;color:#fff;font-size:15px;margin:4px 0 10px}
+label{font-size:13px;opacity:.85}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#232e5c;color:#fff}.tabs button.on{background:#f5c542;color:#111}
+.item{background:#0d1430;border:1px solid #2a3768;border-radius:12px;padding:10px 12px;margin:8px 0}
+.item b{display:block;font-size:15px}.item small{opacity:.75}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row button{padding:8px 12px;font-size:13px}
+#status{white-space:pre-wrap;font-size:14px;line-height:1.5}.ok{color:#5ee38d}.err{color:#ff8a8e}.warn{color:#ffd166}
+.pin{max-width:380px;margin:12vh auto;text-align:center}.pin input{text-align:center;font-size:26px;letter-spacing:8px}
+a{color:#8ec5ff}.small{font-size:13px;line-height:1.6;opacity:.92}
+#publishBar{position:sticky;bottom:0;background:#111936;border-top:2px solid #f5c542;padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+</style></head><body>
+<header><h1>🏆 Bangladesh Top 1 <span>Admin Panel</span></h1>
+<div class="sub">এখানে change করে Publish চাপলেই live website-এ automatic update হবে (1–2 মিনিট)।</div></header>
+
+<main>
+<section id="pinGate" class="card pin">
+<h2>🔐 PIN দাও</h2>
+<input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off">
+<button id="pinBtn" style="width:100%">Unlock</button>
+<p class="small" id="pinMsg"></p>
+</section>
+
+<section id="app" hidden>
+<div class="card" id="tokenCard">
+<h3>🔑 GitHub Token (একবারই বসাতে হবে)</h3>
+<p class="small">Publish করার জন্য তোমার GitHub token লাগবে। Token শুধু <b>এই ফোনের browser-এ</b> থাকবে, website/repo-তে যাবে না, কেউ দেখতে পাবে না।<br>
+Token বানাও: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a><br>
+• Token name: <b>BD Top1 Admin</b> • Expiration: 1 year<br>
+• Repository access: <b>Only select repositories → bangladesh-top-1</b><br>
+• Permissions → Repository permissions → <b>Contents: Read and write</b> (আর কিছু না)<br>
+• Generate token → copy করে নিচে বসাও</p>
+<input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off">
+<div class="row"><button id="saveToken">Token Save + Test</button>
+<button class="ghost" id="removeToken">Token মুছে ফেলো</button></div>
+<p class="small" id="tokenMsg"></p>
+</div>
+
+<div class="card"><div id="status">Data load হচ্ছে…</div>
+<div class="row"><button class="ghost" id="reloadBtn">↻ Live data আবার load করো</button>
+<button class="ghost" id="changePin">PIN বদলাও</button>
+<button class="ghost" id="lockBtn">🔒 Lock</button></div></div>
+
+<nav class="tabs" id="tabs">
+<button data-tab="daily" class="on">⚔️ Daily Match</button>
+<button data-tab="live">🔴 LIVE Banner</button>
+<button data-tab="news">📰 News</button>
+<button data-tab="uploads">📱 Social Update</button>
+</nav>
+
+<section id="editor"></section>
+<div style="height:90px"></div>
+</section>
+</main>
+
+<div id="publishBar" hidden>
+<span id="dirtyMsg" class="small">কোনো change নাই</span>
+<button id="publishBtn" disabled>🚀 Publish — Website Live করো</button>
+</div>
+
+<script>
+"use strict";
+const REPO="three-idiots-hometown/bangladesh-top-1", FILE="data.js", BRANCH="main";
+const DEFAULT_PIN_HASH="e244a9a1934e539fb43559026285c8207a106fc8a709586e42ca2a9df92bd59b";
+let data=null, sha=null, loadedCounts=null, dirty=false, tab="daily", editIdx=-1;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function sha256(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function setStatus(msg,cls){const el=$("status");el.textContent=msg;el.className=cls||""}
+function markDirty(){dirty=true;$("dirtyMsg").textContent="⚠️ Change আছে — Publish না করলে website বদলাবে না";$("publishBtn").disabled=false}
+
+/* ---------- PIN ---------- */
+async function tryUnlock(){
+  const pin=$("pinInput").value.trim(); if(!pin)return;
+  const h=await sha256("bt1-admin:"+pin);
+  const saved=localStorage.getItem("bt1_pin_hash")||DEFAULT_PIN_HASH;
+  if(h===saved){sessionStorage.setItem("bt1_unlocked","1");showApp()}
+  else{$("pinMsg").textContent="❌ ভুল PIN";$("pinMsg").className="small err"}
+}
+$("pinBtn").onclick=tryUnlock;
+$("pinInput").addEventListener("keydown",e=>{if(e.key==="Enter")tryUnlock()});
+function showApp(){$("pinGate").hidden=true;$("app").hidden=false;$("publishBar").hidden=false;
+  if(localStorage.getItem("bt1_gh_token"))$("tokenMsg").textContent="✅ Token এই ফোনে save আছে।";
+  loadData();}
+if(sessionStorage.getItem("bt1_unlocked")==="1")showApp();
+$("lockBtn").onclick=()=>{sessionStorage.removeItem("bt1_unlocked");location.reload()};
+$("changePin").onclick=async()=>{
+  const p=prompt("নতুন PIN দাও (কমপক্ষে 4 digit):");if(!p)return;
+  if(p.trim().length<4){alert("PIN কমপক্ষে 4 digit হতে হবে");return}
+  localStorage.setItem("bt1_pin_hash",await sha256("bt1-admin:"+p.trim()));
+  alert("✅ PIN বদলানো হয়েছে (এই ফোনে)")};
+
+/* ---------- GitHub API ---------- */
+function token(){return localStorage.getItem("bt1_gh_token")||""}
+function ghHeaders(){return{"Authorization":"Bearer "+token(),"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}}
+function b64decodeUtf8(b64){const bin=atob(b64.replace(/\n/g,""));const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
+function b64encodeUtf8(str){const bytes=new TextEncoder().encode(str);let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
+function parseData(text){
+  const clean=text.replace(/^\s*window\.BT1_DATA\s*=/,"").replace(/;\s*$/,"");
+  const obj=(new Function("return ("+clean+")"))();
+  if(!obj||!Array.isArray(obj.daily)||!Array.isArray(obj.news)||!Array.isArray(obj.uploads))throw new Error("data.js format বোঝা যায়নি");
+  return obj;
+}
+function serializeData(d){
+  return "/* Bangladesh Top 1 data — Admin Panel / Muse auto-check দুটোই এই file update করে।\n"+
+  "   live: null অথবা {title,channel,link,startedAt,startedAtISO,endsAt} — match শেষে live:null।\n"+
+  "   Tournament/match = daily[] শুধু, News = professional team/esports news শুধু। */\n"+
+  "window.BT1_DATA="+JSON.stringify(d,null,1)+";\n";
+}
+async function loadData(){
+  setStatus("Live data load হচ্ছে…");
+  try{
+    if(token()){
+      const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}?ref=${BRANCH}`,{headers:ghHeaders(),cache:"no-store"});
+      if(!r.ok)throw new Error("GitHub API "+r.status+" — token ঠিক আছে কিনা দেখো");
+      const j=await r.json(); sha=j.sha; data=parseData(b64decodeUtf8(j.content));
+    }else{
+      const r=await fetch(FILE+"?v="+Date.now(),{cache:"no-store"});
+      if(!r.ok)throw new Error("data.js load হয়নি ("+r.status+")");
+      data=parseData(await r.text()); sha=null;
+    }
+    loadedCounts={daily:data.daily.length,news:data.news.length,uploads:data.uploads.length};
+    dirty=false;$("publishBtn").disabled=true;$("dirtyMsg").textContent="কোনো change নাই";
+    setStatus(`✅ Live data loaded — Match ${data.daily.length}টা, News ${data.news.length}টা, Social ${data.uploads.length}টা, LIVE banner ${data.live?"ON 🔴":"OFF"}`+(token()?"":"\n⚠️ Token নাই — দেখতে পারবা, Publish করতে token বসাও।"),"ok");
+    render();
+  }catch(e){setStatus("❌ "+e.message,"err")}
+}
+$("reloadBtn").onclick=()=>{if(dirty&&!confirm("Publish না করা change হারিয়ে যাবে। তবু load করবা?"))return;loadData()};
+
+$("saveToken").onclick=async()=>{
+  const t=$("tokenInput").value.trim(); if(!t){$("tokenMsg").textContent="আগে token বসাও";return}
+  localStorage.setItem("bt1_gh_token",t);$("tokenInput").value="";
+  $("tokenMsg").textContent="Token test হচ্ছে…";
+  try{
+    const r=await fetch(`https://api.github.com/repos/${REPO}`,{headers:ghHeaders()});
+    if(!r.ok)throw new Error("GitHub "+r.status);
+    const j=await r.json();
+    if(!j.permissions||!j.permissions.push)throw new Error("এই token-এ write permission নাই — Contents: Read and write দাও");
+    $("tokenMsg").innerHTML="✅ Token ঠিক আছে, Publish করা যাবে।";
+    loadData();
+  }catch(e){$("tokenMsg").textContent="❌ "+e.message}
+};
+$("removeToken").onclick=()=>{localStorage.removeItem("bt1_gh_token");$("tokenMsg").textContent="Token মুছে ফেলা হয়েছে।"};
+
+/* ---------- Publish ---------- */
+$("publishBtn").onclick=async()=>{
+  if(!token()){alert("আগে GitHub token বসাও (উপরে)");window.scrollTo({top:0,behavior:"smooth"});return}
+  if(!data)return;
+  // No-overwrite guard
+  const drops=[];
+  for(const k of["daily","news","uploads"])if(data[k].length<loadedCounts[k])drops.push(`${k}: ${loadedCounts[k]} → ${data[k].length}`);
+  if(drops.length&&!confirm("⚠️ কিছু entry কমে গেছে:\n"+drops.join("\n")+"\n\nসত্যিই delete করতে চাইলে OK চাপো।"))return;
+  if(!confirm("Publish করলে live website (দুই link-ই) 1–2 মিনিটে update হয়ে যাবে। নিশ্চিত?"))return;
+  const btn=$("publishBtn");btn.disabled=true;btn.textContent="Publish হচ্ছে…";
+  try{
+    // fresh sha (auto-check মাঝখানে push করে থাকলে conflict এড়াতে)
+    const gr=await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}?ref=${BRANCH}`,{headers:ghHeaders(),cache:"no-store"});
+    if(!gr.ok)throw new Error("GitHub API "+gr.status);
+    const gj=await gr.json();
+    if(sha&&gj.sha!==sha){
+      const fresh=parseData(b64decodeUtf8(gj.content));
+      if(fresh.daily.length>loadedCounts.daily||fresh.news.length>loadedCounts.news||fresh.uploads.length>loadedCounts.uploads){
+        if(!confirm("⚠️ মাঝখানে auto-check নতুন update দিয়েছে। Publish করলে সেটা হারাতে পারে।\nCancel করে আগে 'Live data আবার load' করো — সেটাই নিরাপদ।\nতবু Publish করবা?")){btn.disabled=false;btn.textContent="🚀 Publish — Website Live করো";return}
+      }
+    }
+    data.lastUpdated=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+    const body={message:"Admin panel update — Bangladesh Top 1",content:b64encodeUtf8(serializeData(data)),sha:gj.sha,branch:BRANCH};
+    const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`,{method:"PUT",headers:{...ghHeaders(),"Content-Type":"application/json"},body:JSON.stringify(body)});
+    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error("Publish fail ("+r.status+") "+(e.message||""))}
+    const j=await r.json(); sha=j.content.sha;
+    loadedCounts={daily:data.daily.length,news:data.news.length,uploads:data.uploads.length};
+    dirty=false;$("dirtyMsg").textContent="✅ Published";
+    setStatus("✅ Publish হয়ে গেছে! 1–2 মিনিটে দুই link-এই দেখা যাবে:\nhttps://bangladeshtop1.onrender.com/\nhttps://three-idiots-hometown.github.io/bangladesh-top-1/","ok");
+  }catch(e){setStatus("❌ "+e.message,"err");btn.disabled=false}
+  btn.textContent="🚀 Publish — Website Live করো";
+};
+
+/* ---------- Editors ---------- */
+const FIELDS={
+ daily:[["date","Date (যেমন: 21 Dec 2026 • 10:00 PM)"],["title","Tournament / Match নাম"],["iso","ISO date (2026-12-21)"],["time","Time (10:00 PM)"],["placement","Placement (#1 / #2)"],["points","Points","number"],["booyahs","Booyahs","number"],["elims","Elims","number"],["channel","Channel / Organization"],["type","Type (Official / Unofficial)"],["result","Result (যেমন: #1 • 130 Points)"],["note","Note (Bangla)"],["stream","Watch Stream link"],["resultLink","Watch Result link"]],
+ news:[["date","Date (21 Dec 2026)"],["iso","ISO date (2026-12-21)"],["cat","Category","select:BD TOP1|Bangladesh Esports|Global Esports"],["title","Headline"],["body","বিস্তারিত"],["source","Source নাম"],["link","Source link"]],
+ uploads:[["date","Date (21 Dec 2026 • 01:53 PM)"],["iso","ISO date (2026-12-21)"],["who","কে (RAAD VAI YT / MEHEDI PRIME…)"],["platform","Platform","select:YouTube|Facebook|TikTok"],["kind","Kind (Video/Short/Live)"],["title","Video title"],["link","Video link"],["thumb","Thumbnail link"]]
+};
+const TITLES={daily:"Daily Match",news:"News",uploads:"Social Update"};
+$("tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-tab]");if(!b)return;
+  tab=b.dataset.tab;editIdx=-1;
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  render();
+});
+function render(){
+  const ed=$("editor"); if(!data){ed.innerHTML="";return}
+  if(tab==="live"){renderLive(ed);return}
+  const arr=data[tab];
+  let h=`<div class="card"><h3>${TITLES[tab]} (${arr.length}টা)</h3>
+  <button id="addBtn">➕ নতুন ${TITLES[tab]} add করো</button><div id="formBox"></div></div>`;
+  arr.slice(0,60).forEach((it,i)=>{
+    h+=`<div class="item"><b>${esc(it.title||"(title নাই)")}</b>
+    <small>${esc(it.date||"")} ${esc(it.result||it.cat||it.who||"")}</small>
+    <div class="row"><button class="ghost" data-edit="${i}">✏️ Edit</button>
+    <button class="danger" data-del="${i}">🗑️ Delete</button></div></div>`;
+  });
+  if(arr.length>60)h+=`<p class="small">আরও ${arr.length-60}টা পুরনো entry আছে (panel-এ প্রথম 60টা দেখানো হয়, বাকিগুলো অক্ষত থাকবে)।</p>`;
+  ed.innerHTML=h;
+  $("addBtn").onclick=()=>showForm(-1);
+  ed.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>showForm(+b.dataset.edit));
+  ed.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.del;
+    if(!confirm("Delete করবা?\n"+(arr[i].title||"")))return;
+    arr.splice(i,1);markDirty();render();
+  });
+  if(editIdx>=0)showForm(editIdx);
+}
+function showForm(idx){
+  editIdx=idx;
+  const it=idx>=0?data[tab][idx]:{};
+  let h=`<div class="card"><h4>${idx>=0?"✏️ Edit":"➕ নতুন"} — ${TITLES[tab]}</h4>`;
+  for(const[key,label,type]of FIELDS[tab]){
+    h+=`<label>${esc(label)}</label>`;
+    if(type&&type.startsWith("select:")){
+      h+=`<select id="f_${key}">`+type.slice(7).split("|").map(o=>`<option ${it[key]===o?"selected":""}>${esc(o)}</option>`).join("")+`</select>`;
+    }else if(key==="body"||key==="note"){
+      h+=`<textarea id="f_${key}" rows="3">${esc(it[key]||"")}</textarea>`;
+    }else{
+      h+=`<input id="f_${key}" type="${type==="number"?"number":"text"}" value="${esc(it[key]??"")}">`;
+    }
+  }
+  h+=`<div class="row"><button id="saveItem">💾 Save (তারপর Publish)</button>
+  <button class="ghost" id="cancelItem">Cancel</button></div></div>`;
+  $("formBox").innerHTML=h;
+  $("formBox").scrollIntoView({behavior:"smooth"});
+  $("cancelItem").onclick=()=>{editIdx=-1;$("formBox").innerHTML=""};
+  $("saveItem").onclick=()=>{
+    const obj=idx>=0?{...data[tab][idx]}:{};
+    for(const[key,,type]of FIELDS[tab]){
+      let v=$("f_"+key).value.trim();
+      if(type==="number")v=v===""?"":Number(v);
+      obj[key]=v;
+    }
+    if(!obj.title){alert("Title লাগবে");return}
+    if(idx>=0)data[tab][idx]=obj;else data[tab].unshift(obj);
+    editIdx=-1;markDirty();render();
+    setStatus("💾 Save হয়েছে panel-এ। Website-এ যেতে নিচে 🚀 Publish চাপো।","warn");
+  };
+}
+function renderLive(ed){
+  const L=data.live||{};
+  ed.innerHTML=`<div class="card"><h3>🔴 LIVE Banner — এখন ${data.live?"ON":"OFF"}</h3>
+  <label>Tournament নাম</label><input id="lv_title" value="${esc(L.title||"")}">
+  <label>Channel</label><input id="lv_channel" value="${esc(L.channel||"")}">
+  <label>Watch link (YouTube live)</label><input id="lv_link" value="${esc(L.link||"")}">
+  <label>Started (যেমন: 21 Dec 2026 • 10:00 PM)</label><input id="lv_startedAt" value="${esc(L.startedAt||"")}">
+  <div class="row"><button id="liveOn">🔴 Banner চালু করো</button>
+  <button class="danger" id="liveOff">Banner বন্ধ করো</button></div>
+  <p class="small">চালু/বন্ধ যেটাই করো, শেষে 🚀 Publish চাপতে হবে। Banner নিজে নিজে মেয়াদ শেষে নেমে যায়, তবু match শেষে বন্ধ করে result বসানোই ভালো।</p></div>`;
+  $("liveOn").onclick=()=>{
+    const title=$("lv_title").value.trim(),link=$("lv_link").value.trim();
+    if(!title||!link){alert("Tournament নাম আর watch link লাগবে");return}
+    const now=new Date(),end=new Date(now.getTime()+6*3600*1000);
+    data.live={title,channel:$("lv_channel").value.trim(),link,
+      startedAt:$("lv_startedAt").value.trim()||now.toLocaleString("en-GB"),
+      startedAtISO:now.toISOString(),endsAt:end.toISOString()};
+    markDirty();renderLive(ed);
+    setStatus("🔴 Banner ON করা হয়েছে panel-এ। Website-এ যেতে 🚀 Publish চাপো।","warn");
+  };
+  $("liveOff").onclick=()=>{data.live=null;markDirty();renderLive(ed);
+    setStatus("Banner OFF করা হয়েছে panel-এ। Website-এ যেতে 🚀 Publish চাপো।","warn")};
+}
+</script></body></html>
