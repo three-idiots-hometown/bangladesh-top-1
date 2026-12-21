@@ -556,6 +556,23 @@ window.BT1_DATA={
  ],
  "daily": [
   {
+   "date": "21 Dec 2026 • 07:00 PM",
+   "title": "FFBPL Season 5 — Round 5",
+   "iso": "2026-12-21",
+   "time": "07:00 PM",
+   "placement": "#2",
+   "points": 82,
+   "booyahs": 2,
+   "elims": 53,
+   "channel": "Official (Garena)",
+   "type": "Official",
+   "result": "#2 • 82 Points • Qualified",
+   "note": "Group 9-এ 2 Booyah ও 53 eliminations নিয়ে 82 points, overall #2 — Round 5 qualified 🔥",
+   "noteEn": "#2 overall in Group 9 with 82 points, 2 Booyahs and 53 eliminations — qualified from Round 5.",
+   "link": "",
+   "resultLink": "https://facebook.com/groups/1139101504644099/permalink/1461926829028230/"
+  },
+  {
    "date": "20 Dec 2026 • 10:00 PM",
    "title": "DG Esports Ultimate Battle S-2 — Grand Final",
    "iso": "2026-12-20",
@@ -922,6 +939,16 @@ window.BT1_DATA={
  ],
  "live": null,
  "uploads": [
+  {
+   "date": "21 Dec 2026 • 08:28 PM",
+   "iso": "2026-12-21",
+   "who": "SAJIDX",
+   "platform": "YouTube",
+   "kind": "Live Stream",
+   "title": "Grinding",
+   "link": "https://www.youtube.com/watch?v=VeoBkc9GBL0",
+   "thumb": "https://i.ytimg.com/vi/VeoBkc9GBL0/hqdefault.jpg"
+  },
   {
    "date": "21 Dec 2026 • 03:47 PM",
    "iso": "2026-12-21",
