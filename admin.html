@@ -72,7 +72,7 @@ Token বানাও: <a href="https://github.com/settings/personal-access-toke
 <script>
 "use strict";
 const REPO="three-idiots-hometown/bangladesh-top-1", FILE="data.js", BRANCH="main";
-const DEFAULT_PIN_HASH="e244a9a1934e539fb43559026285c8207a106fc8a709586e42ca2a9df92bd59b";
+const DEFAULT_PIN_HASH="bc35c3ca59e068666b9059c0c5a84db2c1581dbedfe9d858865acf3c815e8605";
 let data=null, sha=null, loadedCounts=null, dirty=false, tab="daily", editIdx=-1;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -84,8 +84,8 @@ function markDirty(){dirty=true;$("dirtyMsg").textContent="⚠️ Change আছ�
 async function tryUnlock(){
   const pin=$("pinInput").value.trim(); if(!pin)return;
   const h=await sha256("bt1-admin:"+pin);
-  const saved=localStorage.getItem("bt1_pin_hash")||DEFAULT_PIN_HASH;
-  if(h===saved){sessionStorage.setItem("bt1_unlocked","1");showApp()}
+  const saved=localStorage.getItem("bt1_pin_hash_v2")||DEFAULT_PIN_HASH;
+  if(h===saved){sessionStorage.setItem("bt1_unlocked_v2","1");showApp()}
   else{$("pinMsg").textContent="❌ ভুল PIN";$("pinMsg").className="small err"}
 }
 $("pinBtn").onclick=tryUnlock;
@@ -93,12 +93,12 @@ $("pinInput").addEventListener("keydown",e=>{if(e.key==="Enter")tryUnlock()});
 function showApp(){$("pinGate").hidden=true;$("app").hidden=false;$("publishBar").hidden=false;
   if(localStorage.getItem("bt1_gh_token"))$("tokenMsg").textContent="✅ Token এই ফোনে save আছে।";
   loadData();}
-if(sessionStorage.getItem("bt1_unlocked")==="1")showApp();
-$("lockBtn").onclick=()=>{sessionStorage.removeItem("bt1_unlocked");location.reload()};
+if(sessionStorage.getItem("bt1_unlocked_v2")==="1")showApp();
+$("lockBtn").onclick=()=>{sessionStorage.removeItem("bt1_unlocked_v2");location.reload()};
 $("changePin").onclick=async()=>{
   const p=prompt("নতুন PIN দাও (কমপক্ষে 4 digit):");if(!p)return;
   if(p.trim().length<4){alert("PIN কমপক্ষে 4 digit হতে হবে");return}
-  localStorage.setItem("bt1_pin_hash",await sha256("bt1-admin:"+p.trim()));
+  localStorage.setItem("bt1_pin_hash_v2",await sha256("bt1-admin:"+p.trim()));
   alert("✅ PIN বদলানো হয়েছে (এই ফোনে)")};
 
 /* ---------- GitHub API ---------- */
