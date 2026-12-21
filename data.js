@@ -923,6 +923,16 @@ window.BT1_DATA={
  "live": null,
  "uploads": [
   {
+   "date": "21 Dec 2026 • 03:47 PM",
+   "iso": "2026-12-21",
+   "who": "MEHEDI PRIME",
+   "platform": "TikTok",
+   "kind": "Video",
+   "title": "join koro sobai #fyp #garenafreefire #bdtiktokofficial🇧🇩 #freefire #b...",
+   "link": "https://www.tiktok.com/@mehedi_prime_07/video/7721691538211736839",
+   "thumb": ""
+  },
+  {
    "date": "21 Dec 2026 • 01:53 PM",
    "iso": "2026-12-21",
    "who": "MEHEDI PRIME",
