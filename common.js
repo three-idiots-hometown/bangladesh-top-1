@@ -526,13 +526,13 @@ function injectAppBar(){
  const bar=document.createElement("div");bar.id="appBar";bar.className="app-bar";
  bar.innerHTML='<a class="app-bar-main" href="download-app.html" aria-label="Download Our Application">'
   +'<span class="app-bar-ico"><img src="'+(A.logo||"")+'" alt=""></span>'
-  +'<span class="app-bar-txt"><b>Download Our Application</b><small id="appBarVer">Bangladesh Top 1 App • Android</small></span>'
-  +'<span class="app-bar-btn">⬇ Download</span></a>';
+  +'<span class="app-bar-txt"><b>Download App</b><small id="appBarVer">Version 3.1 • 12.4 MB</small></span>'
+  +'<span class="app-bar-btn" aria-hidden="true">⬇</span></a>';
  document.body.appendChild(bar);
  document.body.classList.add("has-app-bar");
  fetch("app-version.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
    if(v&&v.versionName){const s=document.getElementById("appBarVer");
-     if(s)s.textContent="Version "+v.versionName+" • 12.4 MB • Android";}
+     if(s)s.textContent="Version "+v.versionName+" • 12.4 MB";}
  }).catch(()=>{});
 }
 function init(){injectNav();injectLive();injectAppBar();translateNode(document.body);

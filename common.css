@@ -35,8 +35,8 @@ h2{font-family:Orbitron,sans-serif;font-size:clamp(30px,5vw,48px);margin:8px 0 1
 footer{border-top:1px solid var(--line);padding:44px 18px;text-align:center;color:var(--muted);background:#03100a}
 footer img{width:74px;height:74px;border-radius:16px;margin:0 auto 14px;object-fit:cover;border:2px solid var(--green)}
 #top{position:fixed;right:18px;bottom:92px;z-index:60;background:var(--green);color:#02130a;border:0;width:50px;height:50px;border-radius:50%;font-size:22px;font-weight:900;cursor:pointer;display:none;box-shadow:0 12px 30px #000a}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--green);color:#02130a;font-weight:800;padding:14px 26px;border-radius:999px;z-index:120;transition:.4s;max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,180px);opacity:0;visibility:hidden;pointer-events:none;background:var(--green);color:#02130a;font-weight:800;padding:14px 26px;border-radius:999px;z-index:120;transition:.4s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 /* Diamond Agent */
 #daBtn{position:fixed;right:14px;max-width:calc(100vw - 28px);white-space:nowrap;bottom:18px;z-index:110;background:linear-gradient(135deg,#00e676,#00b0ff);color:#02130a;border:0;border-radius:999px;padding:14px 22px;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 14px 36px #00e67655;animation:daPulse 2.4s infinite}
 @keyframes daPulse{50%{box-shadow:0 14px 44px #00b0ff88}}
@@ -419,7 +419,7 @@ html[data-theme="light"] .hero h1 .g{background:linear-gradient(90deg,#007a33,#0
 .da-action-btn{display:inline-block;margin-top:8px;background:var(--green);color:#02130a!important;font-weight:900;padding:9px 16px;border-radius:999px}
 
 /* ===== Always-visible Download App bar (left) + TOP 1 AGENT (right) ===== */
-body.has-app-bar{padding-bottom:104px}
+body.has-app-bar{padding-bottom:88px}
 .app-bar{position:fixed;left:12px;bottom:14px;z-index:109;max-width:min(560px,calc(100vw - 232px));
  animation:appBarIn .7s cubic-bezier(.2,1.4,.3,1) both}
 @keyframes appBarIn{from{transform:translateY(90px);opacity:0}to{transform:none;opacity:1}}
@@ -439,34 +439,39 @@ body.has-app-bar{padding-bottom:104px}
 .app-bar-txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .app-bar-txt b{font-family:Orbitron,sans-serif;font-size:15px;letter-spacing:.3px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .app-bar-txt small{color:#9fd8b4;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.app-bar-btn{flex:0 0 auto;position:relative;background:linear-gradient(135deg,#00e676,#00c853 55%,#00b0ff);
- color:#02130a;font-weight:900;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 8px 22px #00c85366;
+.app-bar-btn{flex:0 0 auto;position:relative;display:grid;place-items:center;width:38px;height:38px;background:linear-gradient(135deg,#00e676,#00c853 55%,#00b0ff);
+ color:#02130a;font-weight:900;font-size:17px;border-radius:50%;box-shadow:0 8px 22px #00c85366;
  animation:appBarPulse 2s ease-in-out infinite}
 @keyframes appBarPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-body.has-app-bar #top{bottom:104px}
-body.has-app-bar .toast{bottom:104px}
+body.has-app-bar #top{bottom:88px}
+body.has-app-bar .toast{bottom:88px}
 .links a[href="download-app.html"]{background:linear-gradient(135deg,#ffc107,#00e676);color:#02130a;font-weight:900;
  box-shadow:0 6px 20px #00c85355}
 .links a[href="download-app.html"]:hover{background:linear-gradient(135deg,#00e676,#ffc107);color:#02130a}
 html[data-theme="light"] .app-bar-txt b{color:#fff}
 @media(max-width:640px){
- /* mobile: bar full-width at the very bottom, TOP 1 AGENT stacked above it — zero overlap */
- .app-bar{left:8px;right:8px;bottom:8px;max-width:none}
- .app-bar-main{gap:10px;padding:9px 10px;border-radius:18px}
- .app-bar-ico{width:42px;height:42px;border-radius:12px}
+ /* mobile (Boss-approved preview): small Download pill bottom-left + TOP 1 AGENT bottom-right
+    in its ORIGINAL spot, same row, zero overlap, nothing stacked above */
+ .app-bar{left:8px;right:auto;bottom:10px;width:calc(56vw - 10px);max-width:235px}
+ .app-bar-main{gap:7px;padding:7px 8px;border-radius:18px}
+ .app-bar-ico{width:36px;height:36px;border-radius:11px}
  .app-bar-txt{flex:1}
- .app-bar-txt b{font-size:14px}
- .app-bar-txt small{font-size:11px}
- .app-bar-btn{font-size:13.5px;padding:11px 16px}
- body.has-app-bar{padding-bottom:96px}
- body.has-app-bar #daBtn{bottom:86px}
- body.has-app-bar #daPanel{bottom:152px;height:min(560px,calc(100svh - 176px))}
- body.has-app-bar #top{bottom:156px}
- body.has-app-bar .toast{bottom:156px}
+ .app-bar-txt b{font-size:13px}
+ .app-bar-txt small{font-size:10px;letter-spacing:-.2px}
+ .app-bar-btn{width:32px;height:32px;font-size:15px}
+ body.has-app-bar{padding-bottom:84px}
+ body.has-app-bar #daBtn{bottom:10px;right:8px;padding:9px 12px;font-size:13px;gap:7px;max-width:calc(44vw - 8px)}
+ body.has-app-bar #daBtn .agent-ava{width:30px;height:30px}
+ body.has-app-bar #daPanel{bottom:78px;height:min(560px,calc(100svh - 102px))}
+ body.has-app-bar #top{bottom:80px}
+ body.has-app-bar .toast{bottom:84px}
 }
 @media(max-width:380px){
- .app-bar-txt b{font-size:13px}
- .app-bar-btn{padding:10px 13px}
+ .app-bar-txt b{font-size:12px}
+ .app-bar-txt small{font-size:9.5px}
+ .app-bar-ico{width:32px;height:32px}
+ .app-bar-btn{width:28px;height:28px;font-size:13px}
+ body.has-app-bar #daBtn{font-size:12px;padding:8px 10px}
 }
 @media(prefers-reduced-motion:reduce){
  .app-bar,.app-bar-main::after,.app-bar-ico,.app-bar-btn{animation:none}
