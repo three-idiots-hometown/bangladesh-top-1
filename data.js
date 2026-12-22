@@ -556,6 +556,23 @@ window.BT1_DATA={
  ],
  "daily": [
   {
+   "date": "21 Dec 2026 • 07:15 PM",
+   "title": "Fallen On Mercy Championship S-2 — Pro Phase",
+   "iso": "2026-12-21",
+   "time": "07:15 PM",
+   "placement": "#9",
+   "points": 41,
+   "booyahs": 0,
+   "elims": 27,
+   "channel": "FALLEN ESPORTS ORGANISATION",
+   "type": "Unofficial",
+   "result": "#9 • 41 Points • Play-Ins",
+   "note": "5 match শেষে 41 points (27 elims, 14 position points) নিয়ে #9 — top 6 direct Grand Finale, BD TOP1 Play-Ins-এ খেলবে।",
+   "noteEn": "#9 after 5 matches with 41 points (27 elims, 14 position points) — top 6 go direct to the Grand Finale, BD TOP1 will play the Play-Ins.",
+   "stream": "https://www.youtube.com/watch?v=WeZcfunFGqg",
+   "resultLink": "https://www.youtube.com/watch?v=WeZcfunFGqg&t=6000s"
+  },
+  {
    "date": "21 Dec 2026 • 07:00 PM",
    "title": "FFBPL Season 5 — Round 5",
    "iso": "2026-12-21",
@@ -878,7 +895,7 @@ window.BT1_DATA={
    "stream": "https://www.youtube.com/watch?v=9QO5h-8xY6w"
   }
  ],
- "lastUpdated": "21 Dec 2026",
+ "lastUpdated": "22 Dec 2026",
  "updateNote": "প্রতিদিন বিকাল ৩টা, সন্ধ্যা ৬টা ও রাত ৯টায় (Asia/Dhaka) Muse search করে সেদিনের unofficial + official tournament, channel, result আর watch link update করে। Fixture সাধারণত সন্ধ্যায় announce হয়, তাই দিনের বেলা schedule confirm নাও থাকতে পারে।",
  "scheduled": [
   {
@@ -939,6 +956,36 @@ window.BT1_DATA={
  ],
  "live": null,
  "uploads": [
+  {
+   "date": "22 Dec 2026 • 01:48 PM",
+   "iso": "2026-12-22",
+   "who": "MEHEDI PRIME",
+   "platform": "YouTube",
+   "kind": "Live Stream",
+   "title": "GRINDING FOR BETTER ACCURACY🛑FACECAM LIVE🛑MEHEDI PRIME 2026-12-22 08:57",
+   "link": "https://www.youtube.com/watch?v=BBhucGF4eq0",
+   "thumb": "https://i.ytimg.com/vi/BBhucGF4eq0/hqdefault.jpg"
+  },
+  {
+   "date": "22 Dec 2026 • 12:06 PM",
+   "iso": "2026-12-22",
+   "who": "SHOVO 69x",
+   "platform": "TikTok",
+   "kind": "Video",
+   "title": "1&3 ExE 💣 BY TOP1-SHOVO    . . . . #Bangladesh #Top1 #tournament #esports #tiktok",
+   "link": "https://www.tiktok.com/@shovogaming69/video/7722005778286284050",
+   "thumb": ""
+  },
+  {
+   "date": "22 Dec 2026 • 12:16 AM",
+   "iso": "2026-12-22",
+   "who": "SAJIDX",
+   "platform": "YouTube",
+   "kind": "Live Stream",
+   "title": "Grinding",
+   "link": "https://www.youtube.com/watch?v=KOjIEuVm6Jg",
+   "thumb": "https://i.ytimg.com/vi/KOjIEuVm6Jg/hqdefault.jpg"
+  },
   {
    "date": "21 Dec 2026 • 08:28 PM",
    "iso": "2026-12-21",
@@ -2081,6 +2128,15 @@ window.BT1_DATA={
   }
  ],
  "news": [
+  {
+   "date": "21 Dec 2026",
+   "iso": "2026-12-21",
+   "cat": "BD TOP1",
+   "title": "50K Subscribers পূর্ণ করল TOP1-SAJIDX",
+   "body": "Bangladesh Top 1-এর player SAJIDX-এর YouTube channel 50,000 subscribers পূর্ণ করেছে। Official Facebook group-এ milestone-টি উদ্‌যাপন করা হয়েছে।",
+   "source": "Bangladesh Top 1 Official Facebook Group",
+   "link": "https://facebook.com/groups/1139101504644099/permalink/1461965775691002/"
+  },
   {
    "date": "20 Dec 2026",
    "iso": "2026-12-20",
