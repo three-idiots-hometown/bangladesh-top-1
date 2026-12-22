@@ -568,6 +568,23 @@ window.BT1_DATA={
    "stream": "https://www.youtube.com/watch?v=UTvyLJJ-kvk"
   },
   {
+   "date": "22 Dec 2026",
+   "title": "FFBPL Season 5 — Round 6",
+   "iso": "2026-12-22",
+   "time": "",
+   "placement": "#1",
+   "points": 104,
+   "booyahs": 1,
+   "elims": 90,
+   "channel": "Official (Garena)",
+   "type": "Official",
+   "result": "#1 • 104 Points • Qualified",
+   "note": "Round 6 Group 6-এ 1 Booyah ও 90 eliminations নিয়ে 104 points, #1 — Group Stage-এ qualified, Group Stage শুরু 31 Dec থেকে।",
+   "noteEn": "#1 in Round 6 Group 6 with 104 points, 1 Booyah and 90 eliminations — qualified for the Group Stage starting 31 Dec.",
+   "link": "",
+   "resultLink": "https://facebook.com/groups/1139101504644099/permalink/1463114442242802/"
+  },
+  {
    "date": "21 Dec 2026 • 07:15 PM",
    "title": "Fallen On Mercy Championship S-2 — Pro Phase",
    "iso": "2026-12-21",
@@ -960,14 +977,24 @@ window.BT1_DATA={
    "type": "Official",
    "time": "TBA",
    "cadence": "Official season",
-   "status": "Qualified • TBA",
-   "next": "Round 5-এ #2 (82 pts) হয়ে qualified — next stage-এর official date announce হলে এখানে আসবে।",
+   "status": "Qualified • Group Stage 31 Dec",
+   "next": "Round 6-এ #1 (104 pts) হয়ে Group Stage-এ qualified — Group Stage 31 Dec 2026 থেকে।",
    "note": "Official tournament unofficial daily cup থেকে আলাদা — result Official tab-এও পাবা।",
    "link": ""
   }
  ],
  "live": null,
  "uploads": [
+  {
+   "date": "22 Dec 2026 • 09:48 PM",
+   "iso": "2026-12-22",
+   "who": "SAJIDX",
+   "platform": "YouTube",
+   "kind": "Live Stream",
+   "title": "dis ffbpl s5..? 💔",
+   "link": "https://www.youtube.com/watch?v=kbrjwgwHJa0",
+   "thumb": "https://i.ytimg.com/vi/kbrjwgwHJa0/hqdefault.jpg"
+  },
   {
    "date": "22 Dec 2026 • 06:07 PM",
    "iso": "2026-12-22",
@@ -989,6 +1016,16 @@ window.BT1_DATA={
    "thumb": ""
   },
   {
+   "date": "22 Dec 2026 • 03:31 PM",
+   "iso": "2026-12-22",
+   "who": "SAJIDX",
+   "platform": "TikTok",
+   "kind": "Video",
+   "title": "😤",
+   "link": "https://www.tiktok.com/@sajidx.69/video/7722058679012445447",
+   "thumb": ""
+  },
+  {
    "date": "22 Dec 2026 • 01:48 PM",
    "iso": "2026-12-22",
    "who": "MEHEDI PRIME",
@@ -997,6 +1034,16 @@ window.BT1_DATA={
    "title": "GRINDING FOR BETTER ACCURACY🛑FACECAM LIVE🛑MEHEDI PRIME 2026-12-22 08:57",
    "link": "https://www.youtube.com/watch?v=BBhucGF4eq0",
    "thumb": "https://i.ytimg.com/vi/BBhucGF4eq0/hqdefault.jpg"
+  },
+  {
+   "date": "22 Dec 2026 • 01:10 PM",
+   "iso": "2026-12-22",
+   "who": "SAJIDX",
+   "platform": "TikTok",
+   "kind": "Video",
+   "title": "Never give up hope, Allah is the best planner...! 🫠 #sajidx #top1",
+   "link": "https://www.tiktok.com/@sajidx.69/video/7722022165364690183",
+   "thumb": ""
   },
   {
    "date": "22 Dec 2026 • 12:06 PM",
@@ -2160,6 +2207,15 @@ window.BT1_DATA={
   }
  ],
  "news": [
+  {
+   "date": "22 Dec 2026",
+   "iso": "2026-12-22",
+   "cat": "Bangladesh Esports",
+   "title": "Free Fire Bangladesh Super League 24–25 Dec",
+   "body": "Free Fire Bangladesh Super League (BSL)-এর match 24–25 Dec 2026 অনুষ্ঠিত হবে — ৳10 lakh prize pool, 94 players, 6 teams।",
+   "source": "Voice of Startup",
+   "link": "https://www.voiceofstartup.bd/en/read/free-fire-announces-bangladesh-super-league"
+  },
   {
    "date": "21 Dec 2026",
    "iso": "2026-12-21",
