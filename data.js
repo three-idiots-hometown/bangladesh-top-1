@@ -556,15 +556,15 @@ window.BT1_DATA={
  ],
  "daily": [
   {
-   "date": "22 Dec 2026 • 9:00 PM",
+   "date": "23 Dec 2026 • 7:00 PM",
    "title": "Crown of Glory — Tier 1 Final",
-   "iso": "2026-12-22",
-   "time": "9:00 PM",
+   "iso": "2026-12-23",
+   "time": "7:00 PM",
    "channel": "ZA NILOY",
    "type": "Unofficial",
-   "result": "Tonight • 9:00 PM",
-   "note": "আজ রাত ৯টায় Tier 1 Final — 6 maps, 12 teams: BD TOP1, TEC, A1, Jawbreakers, Mentiras, Pirate-সহ। Stream ZA NILOY channel-এ।",
-   "noteEn": "Tier 1 Final tonight at 9:00 PM — 6 maps, 12 teams including BD TOP1, TEC, A1, Jawbreakers, Mentiras and Pirate. Stream on ZA NILOY.",
+   "result": "Tomorrow • 7:00 PM",
+   "note": "আগামীকাল 23 Dec সন্ধ্যা ৭টায় Tier 1 Final — 6 maps, 12 teams: BD TOP1, TEC, A1, Jawbreakers, Mentiras, Pirate-সহ। Stream ZA NILOY channel-এ।",
+   "noteEn": "Tier 1 Final tomorrow, 23 Dec at 7:00 PM — 6 maps, 12 teams including BD TOP1, TEC, A1, Jawbreakers, Mentiras and Pirate. Stream on ZA NILOY.",
    "stream": "https://www.youtube.com/watch?v=UTvyLJJ-kvk"
   },
   {
