@@ -957,6 +957,26 @@ window.BT1_DATA={
  "live": null,
  "uploads": [
   {
+   "date": "22 Dec 2026 • 06:07 PM",
+   "iso": "2026-12-22",
+   "who": "SAJIDX",
+   "platform": "YouTube",
+   "kind": "Live Stream",
+   "title": "Grinding 2026-12-22 12:07",
+   "link": "https://www.youtube.com/watch?v=W4lXh95w4j0",
+   "thumb": "https://i.ytimg.com/vi/W4lXh95w4j0/hqdefault.jpg"
+  },
+  {
+   "date": "22 Dec 2026 • 04:37 PM",
+   "iso": "2026-12-22",
+   "who": "RAAD VAI YT",
+   "platform": "TikTok",
+   "kind": "Video",
+   "title": "BSL এ কি আমিও আছি? #bdtop1#FFBSL2026#FreeFire",
+   "link": "https://www.tiktok.com/@raadvaiyt.bdtop1/video/7722075709874670868",
+   "thumb": ""
+  },
+  {
    "date": "22 Dec 2026 • 01:48 PM",
    "iso": "2026-12-22",
    "who": "MEHEDI PRIME",
