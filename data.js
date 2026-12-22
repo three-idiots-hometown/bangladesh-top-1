@@ -879,7 +879,7 @@ window.BT1_DATA={
   }
  ],
  "lastUpdated": "21 Dec 2026",
- "updateNote": "প্রতিদিন রাত ১১:৪৫ (Asia/Dhaka) Muse search করে সেদিনের unofficial + official tournament, channel, result আর watch link update করে। Fixture সাধারণত সন্ধ্যায় announce হয়, তাই দিনের বেলা schedule confirm নাও থাকতে পারে।",
+ "updateNote": "প্রতিদিন বিকাল ৩টা, সন্ধ্যা ৬টা ও রাত ৯টায় (Asia/Dhaka) Muse search করে সেদিনের unofficial + official tournament, channel, result আর watch link update করে। Fixture সাধারণত সন্ধ্যায় announce হয়, তাই দিনের বেলা schedule confirm নাও থাকতে পারে।",
  "scheduled": [
   {
    "title": "Fluxion Force — Champion Rush Grand Finals",
@@ -932,7 +932,7 @@ window.BT1_DATA={
    "time": "TBA",
    "cadence": "Official season",
    "status": "Qualified • TBA",
-   "next": "Round 3-এ #3 (58 pts) হয়ে qualified — next round-এর official date announce হলে এখানে আসবে।",
+   "next": "Round 5-এ #2 (82 pts) হয়ে qualified — next stage-এর official date announce হলে এখানে আসবে।",
    "note": "Official tournament unofficial daily cup থেকে আলাদা — result Official tab-এও পাবা।",
    "link": ""
   }
@@ -2078,46 +2078,6 @@ window.BT1_DATA={
    "title": "টিম BD রেডি থাকছে🔥 #bdtop1#top1team#FreeFire#FFWSGF2026#ReachYourPrime",
    "link": "https://www.tiktok.com/@raadvaiyt.bdtop1/video/7710707882748153109",
    "thumb": ""
-  },
-  {
-   "date": "21 Nov 2026 • 09:43 PM",
-   "iso": "2026-11-21",
-   "who": "RAAD VAI YT",
-   "platform": "YouTube",
-   "kind": "Live Stream",
-   "title": "FFWS Global Finals 2026 | নকআউট ফেজ ২ | ডে ৩ | কারা যাবে ফাইনালে 😍থাইল্যান্ড এ বসে LIVE🛑",
-   "link": "https://www.youtube.com/watch?v=9Ek3FRKZgGM",
-   "thumb": "https://i.ytimg.com/vi/9Ek3FRKZgGM/hqdefault.jpg"
-  },
-  {
-   "date": "21 Nov 2026 • 09:37 PM",
-   "iso": "2026-11-21",
-   "who": "MEHEDI PRIME",
-   "platform": "YouTube",
-   "kind": "Live Stream",
-   "title": "GRINDING FOR BETTER GAMEPLAY🛑MEHEDI PRIME",
-   "link": "https://www.youtube.com/watch?v=93uMsu75gKk",
-   "thumb": "https://i.ytimg.com/vi/93uMsu75gKk/hqdefault.jpg"
-  },
-  {
-   "date": "21 Nov 2026 • 12:46 PM",
-   "iso": "2026-11-21",
-   "who": "SAJIDX",
-   "platform": "YouTube",
-   "kind": "Shorts",
-   "title": "#sajidx #freefire #freefireindiatournament",
-   "link": "https://www.youtube.com/watch?v=W_FIoUITSkY",
-   "thumb": "https://i.ytimg.com/vi/W_FIoUITSkY/hqdefault.jpg"
-  },
-  {
-   "date": "21 Nov 2026 • 04:42 AM",
-   "iso": "2026-11-21",
-   "who": "MAHFUZ BHAI",
-   "platform": "YouTube",
-   "kind": "Live Stream",
-   "title": "GRINDING",
-   "link": "https://www.youtube.com/watch?v=WBXp81ffrZ8",
-   "thumb": "https://i.ytimg.com/vi/WBXp81ffrZ8/hqdefault.jpg"
   }
  ],
  "news": [
