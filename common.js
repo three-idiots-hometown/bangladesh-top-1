@@ -302,8 +302,8 @@ const theme=localStorage.getItem("bt1_theme")==="light"?"light":"dark";
 document.documentElement.dataset.theme=theme;
 document.documentElement.lang=lang==="en"?"en":"bn";
 const T={
-bn:{live:"LIVE চলছে",watch:"Watch Stream",compare:"Compare",quiz:"Quiz",themeLight:"☀️ Light",themeDark:"🌙 Dark",langBtn:"EN",reminder:"Match Reminder",wallpaper:"📱 Wallpaper"},
-en:{live:"LIVE NOW",watch:"Watch Stream",compare:"Compare",quiz:"Quiz",themeLight:"☀️ Light",themeDark:"🌙 Dark",langBtn:"বাংলা",reminder:"Match Reminder",wallpaper:"📱 Wallpaper"}}[lang];
+bn:{live:"LIVE চলছে",watch:"Watch Stream",compare:"Compare",quiz:"Quiz",themeLight:"☀️ Light",themeDark:"🌙 Dark",langBtn:"EN",reminder:"Match Reminder",wallpaper:"📱 Wallpaper",downloadApp:"📱 Download Our Application"},
+en:{live:"LIVE NOW",watch:"Watch Stream",compare:"Compare",quiz:"Quiz",themeLight:"☀️ Light",themeDark:"🌙 Dark",langBtn:"বাংলা",reminder:"Match Reminder",wallpaper:"📱 Wallpaper",downloadApp:"📱 Download Our Application"}}[lang];
 /* English bios (verified facts, translated) */
 const BIO_EN={
 raad:"One of Bangladesh's biggest YouTubers, Raad Vai YT has been the owner of Bangladesh Top 1 from the very beginning (team created 12 February 2023). His face has never been revealed, so he presents himself everywhere through his iconic in-game bundle character. He himself played the FFWS Bangladesh Grand Final in 2025 as TOP.1RAAD and has led the squad as team owner from the start. Road to Glory Content Legend in both 2025 and 2026. On 30 October 2026 he won 3 trophies at the Free Fire Glory Award 2026 — Best Esports Content Creator, Best Esports Co-Streamer and Best Gameplay Content.",
@@ -421,7 +421,7 @@ function translateNode(root){
 function injectNav(){
  const links=document.getElementById("links");if(!links||links.dataset.v5)return;links.dataset.v5=1;
  const path=location.pathname.split("/").pop()||"index.html";
- [["compare.html",T.compare],["quiz.html",T.quiz]].forEach(([href,label])=>{
+ [["compare.html",T.compare],["quiz.html",T.quiz],["download-app.html",T.downloadApp]].forEach(([href,label])=>{
    const a=document.createElement("a");a.href=href;a.textContent=label;
    if(path===href){a.className="active";a.setAttribute("aria-current","page")}links.appendChild(a)});
  const ctr=document.createElement("span");ctr.className="nav-ctr";
@@ -435,7 +435,7 @@ function injectNav(){
  const burger=document.getElementById("burger");
  if(burger&&burger.parentNode)burger.parentNode.insertBefore(ctr,burger);else links.appendChild(ctr);
  const fl=document.querySelector(".footer-links");
- if(fl&&!fl.dataset.v5){fl.dataset.v5=1;[["compare.html",T.compare],["quiz.html",T.quiz]].forEach(([h,l])=>{const a=document.createElement("a");a.href=h;a.textContent=l;fl.appendChild(a)})}
+ if(fl&&!fl.dataset.v5){fl.dataset.v5=1;[["compare.html",T.compare],["quiz.html",T.quiz],["download-app.html",T.downloadApp]].forEach(([h,l])=>{const a=document.createElement("a");a.href=h;a.textContent=l;fl.appendChild(a)})}
 }
 /* LIVE banner (homepage) */
 function liveEntry(){
@@ -518,7 +518,24 @@ async function downloadWallpaper(id,label){
 window.BT1=window.BT1||{};
 Object.assign(window.BT1,{lang,theme,T,bio:p=>(lang==="en"&&BIO_EN[p.id])?BIO_EN[p.id]:p.bio,
  liveEntry,downloadWallpaper,reminderState,saveReminder,notify,translateNode});
-function init(){injectNav();injectLive();translateNode(document.body);
+
+/* always-visible app download bar (left side; TOP 1 AGENT stays right, no overlap) */
+function injectAppBar(){
+ if(navigator.userAgent.includes("BangladeshTop1App"))return;
+ if(document.getElementById("appBar"))return;
+ const bar=document.createElement("div");bar.id="appBar";bar.className="app-bar";
+ bar.innerHTML='<a class="app-bar-main" href="download-app.html" aria-label="Download Our Application">'
+  +'<span class="app-bar-ico"><img src="'+(A.logo||"")+'" alt=""></span>'
+  +'<span class="app-bar-txt"><b>Download Our Application</b><small id="appBarVer">Bangladesh Top 1 App • Android</small></span>'
+  +'<span class="app-bar-btn">⬇ Download</span></a>';
+ document.body.appendChild(bar);
+ document.body.classList.add("has-app-bar");
+ fetch("app-version.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
+   if(v&&v.versionName){const s=document.getElementById("appBarVer");
+     if(s)s.textContent="Version "+v.versionName+" • 12.4 MB • Android";}
+ }).catch(()=>{});
+}
+function init(){injectNav();injectLive();injectAppBar();translateNode(document.body);
  let t;const obs=new MutationObserver(ms=>{clearTimeout(t);t=setTimeout(()=>{translateNode(document.body)},120)});
  obs.observe(document.body,{childList:true,subtree:true});
  setTimeout(()=>obs.disconnect(),8000);
