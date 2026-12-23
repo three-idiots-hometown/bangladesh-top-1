@@ -556,6 +556,18 @@ window.BT1_DATA={
  ],
  "daily": [
   {
+   "date": "23 Dec 2026 • 7:00 PM",
+   "title": "Crown of Glory — Tier 1 Final",
+   "iso": "2026-12-23",
+   "time": "7:00 PM",
+   "channel": "ZA NILOY",
+   "type": "Unofficial",
+   "result": "Tonight • 7:00 PM",
+   "note": "আজ রাত 7:00 PM Crown of Glory Tier 1 Final — 6 maps, 12 teams-এর মধ্যে BANGLADESH TOP 1। ZA NILOY channel-এ live।",
+   "noteEn": "Crown of Glory Tier 1 Final tonight at 7:00 PM — 6 maps, BANGLADESH TOP 1 among 12 teams, live on ZA NILOY.",
+   "stream": "https://www.youtube.com/watch?v=UTvyLJJ-kvk"
+  },
+  {
    "date": "22 Dec 2026",
    "title": "FFBPL Season 5 — Round 6",
    "iso": "2026-12-22",
@@ -973,6 +985,36 @@ window.BT1_DATA={
  ],
  "live": null,
  "uploads": [
+  {
+   "date": "23 Dec 2026 • 01:38 PM",
+   "iso": "2026-12-23",
+   "who": "SAJIDX",
+   "platform": "YouTube",
+   "kind": "Video",
+   "title": "FREE FIRE TOURNAMENT HIGHLIGHT || TOP1.SAJIDX 🔥|| TEAM BANGLADESH TOP1 🇧🇩 || 📱IQOO 15✨",
+   "link": "https://www.youtube.com/watch?v=9a_5kg3UD7Y",
+   "thumb": "https://i.ytimg.com/vi/9a_5kg3UD7Y/hqdefault.jpg"
+  },
+  {
+   "date": "23 Dec 2026 • 12:55 PM",
+   "iso": "2026-12-23",
+   "who": "SAJIDX",
+   "platform": "TikTok",
+   "kind": "Video",
+   "title": "oo re neta re 🧘‍♂️ #top1 #sajidx #bangladesh #freefire #foryou",
+   "link": "https://www.tiktok.com/@sajidx.69/video/7722389586411818258",
+   "thumb": ""
+  },
+  {
+   "date": "23 Dec 2026 • 11:48 AM",
+   "iso": "2026-12-23",
+   "who": "RAAD VAI YT",
+   "platform": "TikTok",
+   "kind": "Video",
+   "title": "আমি কি আছি😆 #bdtop1#top1team#FFBSL2026#FreeFire",
+   "link": "https://www.tiktok.com/@raadvaiyt.bdtop1/video/7722372319271931157",
+   "thumb": ""
+  },
   {
    "date": "22 Dec 2026 • 09:48 PM",
    "iso": "2026-12-22",
@@ -2152,46 +2194,6 @@ window.BT1_DATA={
    "title": "GRINDING",
    "link": "https://www.youtube.com/watch?v=dlNeSPB9rCc",
    "thumb": "https://i.ytimg.com/vi/dlNeSPB9rCc/hqdefault.jpg"
-  },
-  {
-   "date": "22 Nov 2026 • 09:50 PM",
-   "iso": "2026-11-22",
-   "who": "RAAD VAI YT",
-   "platform": "YouTube",
-   "kind": "Live Stream",
-   "title": "FFWS Global Finals 2026 | নকআউট ফেজ ২ | ডে ৪ | টিম বাংলাদেশ  কি পারবে ফাইনালে যেতে? 🇧🇩🔥",
-   "link": "https://www.youtube.com/watch?v=AMIoq_8R9Kc",
-   "thumb": "https://i.ytimg.com/vi/AMIoq_8R9Kc/hqdefault.jpg"
-  },
-  {
-   "date": "22 Nov 2026 • 07:39 PM",
-   "iso": "2026-11-22",
-   "who": "MEHEDI PRIME",
-   "platform": "YouTube",
-   "kind": "Live Stream",
-   "title": "GRINDING FOR NEXT OFFICIAL 🛑MEHEDI PRIME",
-   "link": "https://www.youtube.com/watch?v=oDT1Ir7srFc",
-   "thumb": "https://i.ytimg.com/vi/oDT1Ir7srFc/hqdefault.jpg"
-  },
-  {
-   "date": "22 Nov 2026 • 11:57 AM",
-   "iso": "2026-11-22",
-   "who": "SAJIDX",
-   "platform": "YouTube",
-   "kind": "Video",
-   "title": "TOURNAMENT HIGHLIGHTS BY TOP.1-SAJIDx || TEAM BANGLADESH TOP1 || DEVICE:-IQOO 15 🔥",
-   "link": "https://www.youtube.com/watch?v=Rojbhn7iwr4",
-   "thumb": "https://i.ytimg.com/vi/Rojbhn7iwr4/hqdefault.jpg"
-  },
-  {
-   "date": "22 Nov 2026 • 01:24 AM",
-   "iso": "2026-11-22",
-   "who": "RAAD VAI YT",
-   "platform": "TikTok",
-   "kind": "Video",
-   "title": "টিম BD রেডি থাকছে🔥 #bdtop1#top1team#FreeFire#FFWSGF2026#ReachYourPrime",
-   "link": "https://www.tiktok.com/@raadvaiyt.bdtop1/video/7710707882748153109",
-   "thumb": ""
   }
  ],
  "news": [
