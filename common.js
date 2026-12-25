@@ -4,19 +4,26 @@ document.querySelectorAll("[data-asset]").forEach(el=>{el.src=A[el.dataset.asset
 const burger=document.getElementById("burger"),links=document.getElementById("links");
 if(burger&&links){
  const backdrop=document.createElement("div");backdrop.className="menu-backdrop";backdrop.setAttribute("aria-hidden","true");document.body.appendChild(backdrop);
+ const menuFade=document.createElement("div");menuFade.className="menu-scroll-fade";menuFade.setAttribute("aria-hidden","true");document.body.appendChild(menuFade);
+ const menuHint=document.createElement("div");menuHint.className="menu-scroll-hint";menuHint.setAttribute("aria-hidden","true");menuHint.innerHTML='Scroll for more <span class="hint-arrow">\u2193</span>';document.body.appendChild(menuHint);
  let savedScrollY=0,menuOpen=false;
- const closeMenu=()=>{if(!menuOpen)return;menuOpen=false;links.classList.remove("open");backdrop.classList.remove("show");burger.setAttribute("aria-expanded","false");
+ const syncHeaderH=()=>{const h=burger.closest("header");if(h)document.documentElement.style.setProperty("--bt1-header-h",h.offsetHeight+"px")};
+ const syncMenuHint=()=>{if(menuOpen){const items=links.querySelectorAll("a");let natural=14+96;items.forEach((a,i)=>{natural+=a.offsetHeight+(i?4:0)});links.classList.toggle("menu-fits",natural<=links.clientHeight)}const more=menuOpen&&!links.classList.contains("menu-fits")&&links.scrollHeight-links.scrollTop-links.clientHeight>8;menuFade.classList.toggle("show",more);menuHint.classList.toggle("show",more)};
+ const closeMenu=()=>{if(!menuOpen)return;menuOpen=false;links.classList.remove("open");backdrop.classList.remove("show");burger.setAttribute("aria-expanded","false");syncMenuHint();
   document.documentElement.classList.remove("menu-locked");document.body.classList.remove("menu-locked");
   document.body.style.position="";document.body.style.top="";document.body.style.left="";document.body.style.right="";document.body.style.width="";
   scrollTo({top:savedScrollY,behavior:"instant"})};
- const openMenu=()=>{if(menuOpen)return;menuOpen=true;savedScrollY=scrollY;links.classList.add("open");backdrop.classList.add("show");burger.setAttribute("aria-expanded","true");
+ const openMenu=()=>{if(menuOpen)return;menuOpen=true;savedScrollY=scrollY;syncHeaderH();links.classList.add("open");backdrop.classList.add("show");burger.setAttribute("aria-expanded","true");
   document.documentElement.classList.add("menu-locked");document.body.classList.add("menu-locked");
-  document.body.style.position="fixed";document.body.style.top=(-savedScrollY)+"px";document.body.style.left="0";document.body.style.right="0";document.body.style.width="100%"};
+  document.body.style.position="fixed";document.body.style.top=(-savedScrollY)+"px";document.body.style.left="0";document.body.style.right="0";document.body.style.width="100%";
+  syncMenuHint();requestAnimationFrame(syncMenuHint);setTimeout(syncMenuHint,60)};
  burger.onclick=()=>menuOpen?closeMenu():openMenu();
  backdrop.onclick=closeMenu;
- links.addEventListener("click",e=>{if(e.target.closest("a"))closeMenu()});
+ links.addEventListener("click",e=>{closeMenu()});
+ links.addEventListener("scroll",syncMenuHint,{passive:true});
  addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
- addEventListener("resize",()=>{if(innerWidth>900)closeMenu()});
+ addEventListener("resize",()=>{syncHeaderH();if(innerWidth>900)closeMenu();else syncMenuHint()});
+ syncHeaderH();
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");
 e.target.querySelectorAll("[data-count]").forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count;let cur=0;const step=Math.max(1,Math.round(end/40));

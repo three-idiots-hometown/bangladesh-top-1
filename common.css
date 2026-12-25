@@ -477,11 +477,24 @@ html[data-theme="light"] .app-bar-txt b{color:#fff}
  .app-bar,.app-bar-main::after,.app-bar-ico,.app-bar-btn{animation:none}
 }
 
-/* ===== Menu fix (Boss approved 2026-12-26): menu scrolls itself, page locked, outside tap closes. Menu text size/design unchanged. ===== */
-.menu-backdrop{display:none}
+/* ===== Menu fix (Boss approved 2026-12-26): menu fills full height + scrolls itself, page locked,
+   outside/empty tap closes, fade + "Scroll for more" hint (hides at bottom). Menu text size/design unchanged. ===== */
+.menu-backdrop,.menu-scroll-fade,.menu-scroll-hint{display:none}
 @media(max-width:900px){
- .links{flex-wrap:nowrap;max-height:calc(100dvh - 190px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:104px}
+ .links{flex-wrap:nowrap;justify-content:flex-start;height:calc(100dvh - var(--bt1-header-h,68px));max-height:calc(100dvh - var(--bt1-header-h,68px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:112px}
+ .links a{flex:none}
+ .links{scrollbar-width:none}
+ .links::-webkit-scrollbar{display:none}
+ .links.menu-fits{justify-content:space-evenly;padding-bottom:96px}
  .menu-backdrop{display:block;position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s}
  .menu-backdrop.show{opacity:1;pointer-events:auto}
+ .menu-scroll-fade{display:block;position:fixed;left:0;right:0;bottom:0;height:150px;z-index:51;pointer-events:none;opacity:0;transition:opacity .25s;background:linear-gradient(to bottom,transparent,rgba(4,18,11,.88) 55%,#04120b)}
+ html[data-theme="light"] .menu-scroll-fade{background:linear-gradient(to bottom,transparent,rgba(242,251,244,.9) 55%,#f2fbf4)}
+ .menu-scroll-fade.show{opacity:1}
+ .menu-scroll-hint{display:flex;align-items:center;gap:6px;position:fixed;left:50%;bottom:86px;transform:translate(-50%,10px);z-index:52;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;background:linear-gradient(135deg,#00e676,#00c853);color:#02130a;font-size:13px;font-weight:900;letter-spacing:.2px;padding:9px 18px;border-radius:999px;box-shadow:0 10px 28px #00c85366;white-space:nowrap}
+ .menu-scroll-hint.show{opacity:1;transform:translate(-50%,0)}
+ .menu-scroll-hint .hint-arrow{display:inline-block;animation:menuHintBounce 1.2s ease-in-out infinite}
+ @keyframes menuHintBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
  html.menu-locked,body.menu-locked{overflow:hidden}
 }
+@media(prefers-reduced-motion:reduce){.menu-scroll-hint .hint-arrow{animation:none}}
