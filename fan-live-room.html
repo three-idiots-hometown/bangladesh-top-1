@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fan Live Room — Bangladesh Top 1</title><meta name="description" content="BD TOP1 Fan Live Room — voice room-e boshe kotha bolte bolte match dekho, room chat koro.">
+<meta name="theme-color" content="#04120b"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css"><style>
+.flr-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}@media(max-width:820px){.flr-grid{grid-template-columns:1fr}}
+.flr-card{background:linear-gradient(160deg,#0d2f1b,#071c11);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 24px 60px #0008}
+.flr-btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:800;padding:15px 30px;border-radius:999px;background:linear-gradient(135deg,var(--green2),var(--green));color:#02130a;box-shadow:0 12px 36px #00c85366;transition:.25s}
+.flr-btn:hover{transform:translateY(-3px)} .flr-btn.gold{background:linear-gradient(135deg,#ffe082,var(--gold));box-shadow:0 12px 36px #ffc10755}
+.flr-btn.ghost{background:transparent;color:var(--green2);border:2px solid var(--green);box-shadow:none}
+#voiceFrame{width:100%;height:560px;border:2px solid var(--green);border-radius:20px;background:#03100a;display:none;margin-top:18px}
+.live-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 #f42a4188;animation:pulse 1.4s infinite;vertical-align:middle}
+@keyframes pulse{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.count{font-family:Orbitron;font-size:clamp(26px,6vw,44px);font-weight:900;color:var(--gold)}
+.muted{color:var(--muted)} .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+</style></head><body>
+<header><nav class="nav" aria-label="Main"><a class="brand" href="index.html"><img data-asset="logo" alt="Bangladesh Top 1 logo"><span>BD TOP 1<small>FREE FIRE ESPORTS</small></span></a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="social-update.html">Social Update</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a><a href="fan-live-room.html" class="active" aria-current="page">Fan Live Room</a></div></nav></header>
+<main>
+<section class="page-hero"><div class="wrap reveal in"><div class="sec-kicker">🎙️ FAN LIVE ROOM</div><h1>Fan Live Room</h1>
+<p class="lead">সব fan এক room-এ বসে কথা বলতে বলতে খেলা দেখো, enjoy করো, room chat করো — Remember the name! 👑</p></div></section>
+<section><div class="wrap reveal"><div class="flr-grid">
+<div class="flr-card"><h3 style="font-family:Orbitron">🎙️ Voice Room</h3>
+<p class="muted" style="margin:12px 0">Join চাপ দিলে mic Allow করতে হবে। Camera off থাকবে, শুধু voice। Room-এর ভিতরেই <b>room chat</b> আছে — একজন chat করলে room-এর সবাই দেখতে পারবে, সবাই join করে chatting করতে পারবে।</p>
+<div class="row"><button class="flr-btn" id="joinBtn" type="button">🎙️ Join Voice Room</button>
+<a class="flr-btn gold" href="https://p2p.mirotalk.com/join?room=BDTop1FanLiveRoom&audio=1&video=0&screen=0&notify=0" target="_blank" rel="noopener">নতুন Tab-এ খোলো</a>
+<a class="flr-btn ghost" href="https://meet.ffmuc.net/BDTop1FanLiveRoom-RememberTheName" target="_blank" rel="noopener">Backup Room</a></div>
+<iframe id="voiceFrame" title="BD TOP1 Fan Voice Room" allow="microphone; camera; display-capture; autoplay" allowfullscreen></iframe>
+<p class="muted" style="margin-top:14px;font-size:14px">Free public voice server — account/card লাগে না, time limit নাই। একসাথে 10-15 জন speaker পর্যন্ত সবচেয়ে ভালো চলবে। Room public, তাই ভদ্রভাবে কথা বলো।</p></div>
+<div>
+<div class="flr-card" id="liveCard"><div class="sec-kicker">🏆 MATCH</div><h3 style="font-family:Orbitron;margin:10px 0" id="matchTitle">Loading…</h3><p class="muted" id="matchInfo"></p><div class="row" id="matchBtns"></div></div>
+<div class="flr-card" style="margin-top:22px"><div class="sec-kicker">⏰ NEXT FINAL</div>
+<h3 style="font-family:Orbitron;margin:10px 0">EEE Mega Clash Grand Final</h3><p class="muted">26 December 2026, রাত 9:00 PM (Day 1) • 27 December Day 2</p>
+<div class="count" id="countdown">--:--:--</div><p class="muted">Match শুরুর আগে voice room-এ এসে বসো!</p></div>
+<div class="flr-card" style="margin-top:22px"><h3 style="font-family:Orbitron">💬 Room Chat কিভাবে?</h3>
+<p class="muted" style="margin-top:10px">Voice Room join করার পর ভিতরে chat button পাবা। ওখানে message দিলে room-এর সব fan দেখতে পারবে।</p></div>
+</div></div></div></section></main>
+<footer><img data-asset="logo" alt="Bangladesh Top 1 logo"><div><b>BANGLADESH TOP 1</b> — Remember the name 👑</div><div>© <span id="year"></span> Bangladesh Top 1</div></footer>
+<button id="top" aria-label="Back to top">↑</button>
+<script src="assets.js"></script><script src="data.js"></script><script src="common.js"></script>
+<script>
+const D=window.BT1_DATA||{};const live=D.live;
+const t=document.getElementById('matchTitle'),i=document.getElementById('matchInfo'),b=document.getElementById('matchBtns');
+if(live){t.innerHTML='<span class="live-dot"></span> LIVE — '+live.title;i.textContent=(live.channel||'')+' • '+(live.startedAt||'');
+b.innerHTML='<a class="flr-btn" href="'+live.link+'" target="_blank" rel="noopener">▶ Watch Live</a>';}
+else{const last=(D.daily||[])[0];t.textContent='এখন কোনো match live নাই';
+i.textContent=last?('শেষ match: '+last.title+' — '+last.result+' ('+last.date+')'):'';
+b.innerHTML='<a class="flr-btn ghost" href="matches.html">Matches দেখো</a>';}
+document.getElementById('joinBtn').onclick=function(){const f=document.getElementById('voiceFrame');
+f.src='https://p2p.mirotalk.com/join?room=BDTop1FanLiveRoom&audio=1&video=0&screen=0&notify=0';
+f.style.display='block';this.textContent='🎙️ Room চালু হয়েছে — mic Allow করো';f.scrollIntoView({behavior:'smooth'});};
+const target=new Date('2026-12-26T21:00:00+06:00').getTime();
+setInterval(()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));
+const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');
+document.getElementById('countdown').textContent=s>0?h+':'+m+':'+x:'LIVE TIME! 🔥';},1000);
+</script></body></html>
