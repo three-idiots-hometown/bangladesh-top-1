@@ -476,3 +476,12 @@ html[data-theme="light"] .app-bar-txt b{color:#fff}
 @media(prefers-reduced-motion:reduce){
  .app-bar,.app-bar-main::after,.app-bar-ico,.app-bar-btn{animation:none}
 }
+
+/* ===== Menu fix (Boss approved 2026-12-26): menu scrolls itself, page locked, outside tap closes. Menu text size/design unchanged. ===== */
+.menu-backdrop{display:none}
+@media(max-width:900px){
+ .links{flex-wrap:nowrap;max-height:calc(100dvh - 190px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:104px}
+ .menu-backdrop{display:block;position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+ .menu-backdrop.show{opacity:1;pointer-events:auto}
+ html.menu-locked,body.menu-locked{overflow:hidden}
+}

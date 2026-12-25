@@ -2,8 +2,22 @@
 const A=window.BT1_ASSETS||{},D=window.BT1_DATA||{players:[],daily:[],owner:{}};
 document.querySelectorAll("[data-asset]").forEach(el=>{el.src=A[el.dataset.asset]||""});
 const burger=document.getElementById("burger"),links=document.getElementById("links");
-if(burger){burger.onclick=()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
-links.querySelectorAll("a").forEach(a=>a.onclick=()=>links.classList.remove("open"))}
+if(burger&&links){
+ const backdrop=document.createElement("div");backdrop.className="menu-backdrop";backdrop.setAttribute("aria-hidden","true");document.body.appendChild(backdrop);
+ let savedScrollY=0,menuOpen=false;
+ const closeMenu=()=>{if(!menuOpen)return;menuOpen=false;links.classList.remove("open");backdrop.classList.remove("show");burger.setAttribute("aria-expanded","false");
+  document.documentElement.classList.remove("menu-locked");document.body.classList.remove("menu-locked");
+  document.body.style.position="";document.body.style.top="";document.body.style.left="";document.body.style.right="";document.body.style.width="";
+  scrollTo({top:savedScrollY,behavior:"instant"})};
+ const openMenu=()=>{if(menuOpen)return;menuOpen=true;savedScrollY=scrollY;links.classList.add("open");backdrop.classList.add("show");burger.setAttribute("aria-expanded","true");
+  document.documentElement.classList.add("menu-locked");document.body.classList.add("menu-locked");
+  document.body.style.position="fixed";document.body.style.top=(-savedScrollY)+"px";document.body.style.left="0";document.body.style.right="0";document.body.style.width="100%"};
+ burger.onclick=()=>menuOpen?closeMenu():openMenu();
+ backdrop.onclick=closeMenu;
+ links.addEventListener("click",e=>{if(e.target.closest("a"))closeMenu()});
+ addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+ addEventListener("resize",()=>{if(innerWidth>900)closeMenu()});
+}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");
 e.target.querySelectorAll("[data-count]").forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count;let cur=0;const step=Math.max(1,Math.round(end/40));
 const iv=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(iv)}el.textContent=cur.toLocaleString()},28)})}}),{threshold:0,rootMargin:"0px 0px 45% 0px"});
