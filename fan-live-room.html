@@ -82,6 +82,16 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 .voice-card{box-shadow:0 0 0 1px rgba(0,224,101,.25),0 22px 48px rgba(0,224,101,.12)}
 .stat2{border:1px solid rgba(255,255,255,.06)}
 .count{text-shadow:0 0 22px rgba(245,197,66,.45)}
+.mc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.mc-card{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:12px;padding:14px;min-height:118px}
+.mc-card .eyebrow{color:var(--accent)} .mc-card h4{font-size:20px;line-height:1.15;margin:6px 0}
+.mc-card p{font-size:13px;color:var(--dim)} .mc-big{font-size:30px;font-weight:800;color:var(--gold2);line-height:1}
+.form-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.form-chip{border:1px solid var(--border);background:rgba(0,0,0,.3);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.form-chip b{color:var(--accent)}
+.pred{border-radius:12px;padding:16px;min-height:92px}
+.pred.mine{box-shadow:0 0 0 2px var(--accent),0 14px 30px rgba(0,224,101,.18)}
+@media(max-width:640px){.mc-grid{grid-template-columns:1fr}.mc-card{min-height:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><nav class="nav" aria-label="Main"><a class="brand" href="index.html"><img data-asset="logo" alt="Bangladesh Top 1 logo"><span>BD TOP 1<small>FREE FIRE ESPORTS</small></span></a>
@@ -89,7 +99,7 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 <div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="social-update.html">Social Update</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a><a href="fan-live-room.html" class="active" aria-current="page">Fan Live Room</a></div></nav></header>
 <main class="arena"><div class="flr">
 <h1 class="display">Fan <span class="green">Live</span> Room</h1>
-<p class="intro">When the match goes live, every fan sits in one <b>voice room</b> — talking, chatting, following the score and making predictions, all on one screen. Tap <b>Start Live Preview</b> to see the score demo, or <b>Join Voice Room</b> below to talk with fellow fans.</p>
+<p class="intro">When the match goes live, every fan sits in one <b>voice room</b> — talking, chatting, following the score and making predictions, all on one screen. Follow the match in the <b>Match Centre</b>, then tap <b>Join Voice Room</b> below to talk with fellow fans.</p>
 
 <section class="card2 fixture" aria-label="Tonight's match">
 <div><div class="eyebrow green">Tonight · 9:00 PM</div>
@@ -99,26 +109,18 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 <div class="count display" id="countdown">--:--:--</div></div>
 </section>
 
-<section class="card2" aria-label="Live scoreboard preview" id="scoreCard">
-<div class="score-head"><span class="badge"><span class="dot"></span><span id="badgeText">Live Demo</span></span>
-<span class="eyebrow dim" style="font-size:11px" id="scoreLabel">Demo score — not the real match</span></div>
-<div class="team-row"><div class="team display">BD TOP <span class="green">1</span></div>
-<div class="remember display">Remember<br>the name</div></div>
-<div class="stats4">
-<div class="stat2"><b class="display" id="pts">0</b><span>Points</span></div>
-<div class="stat2"><b class="display" id="elims">0</b><span>Elims</span></div>
-<div class="stat2"><b class="display" id="alive">—</b><span>Alive</span></div>
-<div class="stat2"><b class="display" id="booyah">0</b><span>Booyah</span></div></div>
-<div class="feed" id="feed" aria-live="polite"><div style="color:var(--dim);font-weight:400">Live match updates will appear here — eliminations, zone, final fight, every moment as it happens.</div></div>
-<div class="btnrow"><button class="btn2 btn-green" id="demoBtn" type="button">▶ Start Live Preview</button>
-<button class="btn2 btn-line" id="resetBtn" type="button" style="display:none;flex:0 1 140px">Reset</button></div>
-</section>
-
-<div class="players">
-<div class="player2"><b class="display">Mehedi</b><span>IGL</span></div>
-<div class="player2"><b class="display">Sharin</b><span>Player</span></div>
-<div class="player2"><b class="display">Sajidx</b><span>Player</span></div>
+<section class="card2" aria-label="Match Centre" id="matchCentre">
+<div class="card-head"><h3 class="display">Match <span class="green">Centre</span></h3><span class="pill" id="mcPill">Auto-updated</span></div>
+<p class="dim" style="font-size:14px;margin-top:4px">Live status, the latest verified result and the next known stage — updated from the same match data as the rest of this website, so it changes with every tournament.</p>
+<div class="mc-grid">
+<div class="mc-card" id="mcLive"></div>
+<div class="mc-card" id="mcLatest"></div>
+<div class="mc-card" id="mcNext"></div>
 </div>
+<div class="eyebrow dim" style="margin-top:16px">Recent form — last 5 results</div>
+<div class="form-row" id="formRow"></div>
+<div class="btnrow"><a class="linkbtn" href="matches.html">All Match Results</a><a class="linkbtn" href="tournaments.html">Tournaments</a></div>
+</section>
 
 <section class="card2 voice-card" aria-label="Voice room and room chat">
 <div class="card-head"><h3 class="display">Voice <span class="green">Room</span></h3>
@@ -154,11 +156,15 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 <p class="dim" style="font-size:12px">Your hype is saved on this device only</p>
 </section>
 
-<section class="card2">
-<h3 class="display" style="font-size:32px;font-weight:800;line-height:1">Prediction</h3>
-<p class="dim" style="font-size:14px;margin-top:4px">Where will BD TOP 1 finish tonight?</p>
+<section class="card2" id="predCard">
+<div class="card-head"><h3 class="display">Prediction</h3><span class="pill">Per tournament</span></div>
+<p class="dim" style="font-size:14px;margin-top:4px" id="predQ">Where will BD TOP 1 finish?</p>
 <div class="pred-grid" id="predGrid"></div>
-<p class="dim" style="font-size:12px;margin-top:12px" id="predFoot">Choose one — your prediction is saved on this device only, and you can change it anytime.</p>
+<div class="btnrow">
+<button class="btn2 btn-green" id="savePred" type="button">Save Prediction</button>
+<button class="btn2 btn-line" id="sharePred" type="button">Share / Send</button>
+</div>
+<p class="dim" style="font-size:12px;margin-top:12px" id="predFoot">Select an option, then save it. A new tournament starts a fresh prediction automatically. Saved on this device only.</p>
 </section>
 
 <div class="flr-foot">BD TOP 1 · Remember the name</div>
@@ -167,36 +173,32 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 <button id="top" aria-label="Back to top">↑</button>
 <script src="assets.js"></script><script src="data.js"></script><script src="common.js"></script>
 <script>
-var D=window.BT1_DATA||{},live=D.live;
-if(live){document.getElementById('fixTitle').textContent=live.title;
-document.getElementById('fixSub').innerHTML='<span class="dot" style="background:var(--red2)"></span>LIVE now'+(live.channel?' · '+live.channel:'')+' · <a href="'+live.link+'" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">Watch Live ▶</a>';
-document.getElementById('badgeText').textContent='Live';
-document.getElementById('scoreLabel').textContent='Match live — score updates will appear here';}
+var D=window.BT1_DATA||{},live=D.live,daily=D.daily||[],sched=D.scheduled||[];
+function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var fixtureTitle='EEE Mega Clash — Grand Final Day 1';
+if(live){fixtureTitle=live.title;
+document.getElementById('fixTitle').textContent=live.title;
+document.getElementById('fixSub').innerHTML='<span class="dot" style="background:var(--red2)"></span>LIVE now'+(live.channel?' · '+esc(live.channel):'')+' · <a href="'+esc(live.link)+'" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">Watch Live ▶</a>';}
 var target=new Date('2026-12-26T21:00:00+06:00').getTime();
 function tick(){var s=Math.floor((target-Date.now())/1000),el=document.getElementById('countdown');
+if(live){el.textContent='LIVE NOW';el.style.fontSize='30px';return;}
 if(s<=0){el.textContent='Match time is here';el.style.fontSize='26px';return;}
 var h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');
 el.textContent=h+':'+m+':'+x;}
 tick();setInterval(tick,1000);
-/* demo scoreboard — preview script */
-var steps=[[0,0,48,'Match started — BD TOP 1 has dropped, looting under way.'],[4,2,41,'First fight! Sajidx takes 2 eliminations.'],[9,4,35,'Sniper shot from Sharin — 2 more eliminations. The zone is closing.'],[14,6,28,'Perfect rotation from Mehedi — the team is safe inside the zone.'],[21,9,20,'BD TOP 1 cleans up the third-party fight — 3 eliminations!'],[27,11,14,'Top 14 alive. Tension is rising in the fan room…'],[34,13,8,'Final zone! Only 8 alive, BD TOP 1 at full strength.'],[41,15,4,'Last fight — 2 teams remain. Mehedi makes the call: PUSH!'],[48,17,0,'BOOYAH! BD TOP 1 are champions — Remember the name!']];
-var timer=null,idx=-1,finished=false;
-var demoBtn=document.getElementById('demoBtn'),resetBtn=document.getElementById('resetBtn');
-function setStats(p,e,a,b){document.getElementById('pts').textContent=p;document.getElementById('elims').textContent=e;document.getElementById('alive').textContent=a;document.getElementById('booyah').textContent=b;}
-function addFeed(t){var f=document.getElementById('feed');var d=document.createElement('div');d.textContent=t;
-if(idx===0)f.innerHTML='';f.prepend(d);while(f.children.length>3)f.lastChild.remove();}
-function advance(){idx++;var s=steps[idx];setStats(s[0],s[1],s[2],idx===steps.length-1?1:0);addFeed(s[3]);
-if(idx===steps.length-1){finished=true;clearInterval(timer);timer=null;
-document.getElementById('badgeText').textContent='Booyah!';demoBtn.textContent='Play Again';}}
-demoBtn.onclick=function(){
-if(finished){idx=-1;finished=false;document.getElementById('feed').innerHTML='';setStats(0,0,'—',0);}
-if(timer){clearInterval(timer);timer=null;demoBtn.textContent='Play Again';document.getElementById('badgeText').textContent='Live Demo';return;}
-document.getElementById('badgeText').textContent='Live Demo Running';
-demoBtn.textContent='Pause';resetBtn.style.display='';
-advance();if(!finished)timer=setInterval(advance,1900);};
-resetBtn.onclick=function(){clearInterval(timer);timer=null;idx=-1;finished=false;setStats(0,0,'—',0);
-document.getElementById('feed').innerHTML='<div style="color:var(--dim);font-weight:400">Live match updates will appear here — eliminations, zone, final fight, every moment as it happens.</div>';
-document.getElementById('badgeText').textContent='Live Demo';demoBtn.textContent='▶ Start Live Preview';resetBtn.style.display='none';};
+/* Match Centre — driven by data.js, changes per tournament */
+var latest=daily[0]||{};
+document.getElementById('mcLive').innerHTML='<div class="eyebrow">'+(live?'● Live Now':'Match Status')+'</div>'+
+(live?'<h4>'+esc(live.title)+'</h4><p>'+esc(live.channel||'')+'</p><p style="margin-top:8px"><a href="'+esc(live.link)+'" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">Watch Live ▶</a></p>'
+:'<div class="mc-big display">No Live Match</div><p style="margin-top:6px">Next up: '+esc(fixtureTitle)+' — tonight 9:00 PM. The LIVE button appears here automatically when the match starts.</p>');
+document.getElementById('mcLatest').innerHTML='<div class="eyebrow">Latest Result</div><h4>'+esc(latest.title||'—')+'</h4>'+
+'<div class="mc-big display">'+esc(latest.result||latest.placement||'')+'</div><p style="margin-top:6px">'+esc(latest.date||'')+(latest.channel?' · '+esc(latest.channel):'')+'</p>'+
+((latest.stream||latest.resultLink)?'<p style="margin-top:8px"><a href="'+esc(latest.stream||latest.resultLink)+'" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">Watch / Result ▶</a></p>':'');
+var nextStage=sched.filter(function(x){return /FFBPL/i.test((x.title||'')+(x.status||''));})[0]||sched[0]||{};
+document.getElementById('mcNext').innerHTML='<div class="eyebrow">Next Known Stage</div><h4>'+esc(nextStage.title||'To be announced')+'</h4>'+
+'<p><b style="color:var(--gold2)">'+esc(nextStage.status||nextStage.cadence||'')+'</b></p><p style="margin-top:6px">'+esc(nextStage.next||'Confirmed fixtures appear here as soon as they are announced — never guessed.')+'</p>';
+document.getElementById('formRow').innerHTML=daily.slice(0,5).map(function(m){
+return '<span class="form-chip" title="'+esc(m.title)+'"><b>'+esc(m.placement||(m.result||'').split('•')[0].trim())+'</b> · '+esc((m.title||'').split('—')[0].trim())+'</span>';}).join('');
 /* name shared */
 var saved=localStorage.getItem('fan-room-name')||'';
 document.getElementById('fanName').value=saved;document.getElementById('chatName').value=saved;
@@ -222,15 +224,33 @@ document.getElementById('hypeNum').textContent=hype;
 var p=document.createElement('span');p.className='plus1';p.textContent='+1';
 p.style.left=(e.offsetX+10)+'px';p.style.top='0';this.appendChild(p);
 setTimeout(function(){p.remove();},850);};
-/* prediction local */
+/* prediction — per tournament, save + share, device-only */
+var tourney=(live&&live.title)||fixtureTitle;
+var tKey='flr_pred_'+tourney.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+document.getElementById('predQ').textContent='Where will BD TOP 1 finish in '+tourney+'?';
 var opts=[['#1 BOOYAH','Champions'],['TOP 3','Podium finish'],['TOP 6','Safe points'],['TOP 12','Tough match']];
-var grid=document.getElementById('predGrid');
-function renderPred(){var v=localStorage.getItem('fan-room-vote');grid.innerHTML='';
+var grid=document.getElementById('predGrid'),selected=null;
+var savedPred=null;try{savedPred=JSON.parse(localStorage.getItem(tKey)||'null');}catch(e){}
+if(savedPred&&typeof savedPred.pick==='number')selected=savedPred.pick;
+function renderPred(){grid.innerHTML='';
 opts.forEach(function(o,i){var b=document.createElement('button');b.type='button';
-b.className='pred'+(v===String(i)?' mine':'');
-b.innerHTML='<span class="fill" style="width:'+(v===String(i)?'100%':'0')+'"></span><b class="display">'+o[0]+(v===String(i)?' <span class="green">✓</span>':'')+'</b><small>'+o[1]+'</small>';
-b.onclick=function(){localStorage.setItem('fan-room-vote',String(i));renderPred();};
+b.className='pred'+(selected===i?' mine':'');b.setAttribute('aria-pressed',selected===i?'true':'false');
+b.innerHTML='<span class="fill" style="width:'+(selected===i?'100%':'0')+'"></span><b class="display">'+o[0]+(selected===i?' <span class="green">✓</span>':'')+'</b><small>'+o[1]+'</small>';
+b.onclick=function(){selected=i;renderPred();
+document.getElementById('predFoot').textContent='Selected: '+o[0]+' — tap Save Prediction to lock it in for this tournament.';};
 grid.appendChild(b);});
-if(v!==null)document.getElementById('predFoot').textContent='Your prediction is saved: '+opts[+v][0]+'. You can change your vote anytime.';}
+if(savedPred&&selected===savedPred.pick)
+document.getElementById('predFoot').textContent='Saved for '+tourney+': '+opts[selected][0]+'. You can change and save again anytime. Saved on this device only.';}
 renderPred();
+document.getElementById('savePred').onclick=function(){
+if(selected===null){document.getElementById('predFoot').textContent='Please select an option first, then save.';return;}
+savedPred={tournament:tourney,pick:selected,label:opts[selected][0],savedAt:new Date().toISOString()};
+localStorage.setItem(tKey,JSON.stringify(savedPred));renderPred();};
+document.getElementById('sharePred').onclick=function(){
+if(selected===null){document.getElementById('predFoot').textContent='Select your prediction first, then share it.';return;}
+var text='My BD TOP 1 prediction for '+tourney+': '+opts[selected][0]+' — Remember the name! '+location.href;
+if(navigator.share){navigator.share({title:'BD TOP 1 Prediction',text:text,url:location.href}).catch(function(){});}
+else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){
+document.getElementById('predFoot').textContent='Prediction copied — paste it anywhere to send it.';});}
+else{document.getElementById('predFoot').textContent=text;}};
 </script></body></html>
