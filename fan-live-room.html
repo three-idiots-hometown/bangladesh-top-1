@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fan Live Room — Bangladesh Top 1</title><meta name="description" content="BD TOP1 Fan Live Room — voice room, score, chat ar prediction, shob ek screen-e.">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fan Live Room — Bangladesh Top 1</title><meta name="description" content="BD TOP1 Fan Live Room — voice room, live score, shared chat and prediction — all on one screen.">
 <meta name="theme-color" content="#07110c"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="common.css"><style>
 :root{--bg:#07110c;--surface:#0c1d13;--surface2:#10261a;--text2:#f2f7f0;--dim:#9db8a6;--border:#1e3d2a;--accent:#00e065;--on-accent:#04150a;--red2:#f42a41;--gold2:#f5c542}
@@ -70,6 +70,18 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 .pred .fill{position:absolute;inset:0 auto 0 0;width:0;background:rgba(0,224,101,.2);transition:width .5s}
 .flr-foot{margin-top:24px;text-align:center;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--dim)}
 @media(max-width:560px){.arena{padding-top:84px}.joinrow{flex-direction:column}.btnrow .btn2{min-width:140px}}
+
+.card2{box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);background:linear-gradient(160deg,var(--surface2),var(--surface) 55%)}
+.flr h1{text-shadow:0 0 34px rgba(0,224,101,.35)}
+.btn2,.hype-btn,.linkbtn{box-shadow:0 10px 24px rgba(0,0,0,.35);letter-spacing:.04em}
+.btn-green{background:linear-gradient(135deg,#00f074,#00b84f)}
+.btn-red,.hype-btn{background:linear-gradient(135deg,#ff465e,#d81f38)}
+.btn2:hover,.hype-btn:hover,.linkbtn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.pred:hover,.player2:hover{border-color:rgba(0,224,101,.55);transform:translateY(-2px)}
+.pred,.player2{transition:.2s}
+.voice-card{box-shadow:0 0 0 1px rgba(0,224,101,.25),0 22px 48px rgba(0,224,101,.12)}
+.stat2{border:1px solid rgba(255,255,255,.06)}
+.count{text-shadow:0 0 22px rgba(245,197,66,.45)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><nav class="nav" aria-label="Main"><a class="brand" href="index.html"><img data-asset="logo" alt="Bangladesh Top 1 logo"><span>BD TOP 1<small>FREE FIRE ESPORTS</small></span></a>
@@ -77,19 +89,19 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 <div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="social-update.html">Social Update</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a><a href="fan-live-room.html" class="active" aria-current="page">Fan Live Room</a></div></nav></header>
 <main class="arena"><div class="flr">
 <h1 class="display">Fan <span class="green">Live</span> Room</h1>
-<p class="intro">Match live thakle shob fan ek <b>voice room</b>-e boshe kotha bolte bolte khela dekhbe, ekshathe chat korbe, score dekhbe ar prediction khelbe — shob ek screen-e. Score demo dekhte <b>Live Preview Chalao</b> chap dao, ar bondhuder sathe kotha bolte niche <b>Join Voice Room</b> chap dao.</p>
+<p class="intro">When the match goes live, every fan sits in one <b>voice room</b> — talking, chatting, following the score and making predictions, all on one screen. Tap <b>Start Live Preview</b> to see the score demo, or <b>Join Voice Room</b> below to talk with fellow fans.</p>
 
 <section class="card2 fixture" aria-label="Tonight's match">
-<div><div class="eyebrow green">Ajke raat 9:00 PM</div>
+<div><div class="eyebrow green">Tonight · 9:00 PM</div>
 <h2 class="display" id="fixTitle">EEE Mega Clash — Grand Final Day 1</h2>
-<div class="dim" style="font-size:14px" id="fixSub">BD TOP 1 khelbe · Owner: Raad Vai YT</div></div>
-<div style="text-align:right"><div class="eyebrow dim">Match shuru hote baki</div>
+<div class="dim" style="font-size:14px" id="fixSub">BD TOP 1 in action · Owner: Raad Vai YT</div></div>
+<div style="text-align:right"><div class="eyebrow dim">Match starts in</div>
 <div class="count display" id="countdown">--:--:--</div></div>
 </section>
 
 <section class="card2" aria-label="Live scoreboard preview" id="scoreCard">
 <div class="score-head"><span class="badge"><span class="dot"></span><span id="badgeText">Live Demo</span></span>
-<span class="eyebrow dim" style="font-size:11px" id="scoreLabel">Demo score — ashol match na</span></div>
+<span class="eyebrow dim" style="font-size:11px" id="scoreLabel">Demo score — not the real match</span></div>
 <div class="team-row"><div class="team display">BD TOP <span class="green">1</span></div>
 <div class="remember display">Remember<br>the name</div></div>
 <div class="stats4">
@@ -97,8 +109,8 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 <div class="stat2"><b class="display" id="elims">0</b><span>Elims</span></div>
 <div class="stat2"><b class="display" id="alive">—</b><span>Alive</span></div>
 <div class="stat2"><b class="display" id="booyah">0</b><span>Booyah</span></div></div>
-<div class="feed" id="feed" aria-live="polite"><div style="color:var(--dim);font-weight:400">Ekhane match-er live update asbe — elim, zone, final fight, shob moment by moment.</div></div>
-<div class="btnrow"><button class="btn2 btn-green" id="demoBtn" type="button">▶ Live Preview Chalao</button>
+<div class="feed" id="feed" aria-live="polite"><div style="color:var(--dim);font-weight:400">Live match updates will appear here — eliminations, zone, final fight, every moment as it happens.</div></div>
+<div class="btnrow"><button class="btn2 btn-green" id="demoBtn" type="button">▶ Start Live Preview</button>
 <button class="btn2 btn-line" id="resetBtn" type="button" style="display:none;flex:0 1 140px">Reset</button></div>
 </section>
 
@@ -108,45 +120,45 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 <div class="player2"><b class="display">Sajidx</b><span>Player</span></div>
 </div>
 
-<section class="card2 voice-card" aria-label="Voice room ar room chat">
+<section class="card2 voice-card" aria-label="Voice room and room chat">
 <div class="card-head"><h3 class="display">Voice <span class="green">Room</span></h3>
-<span class="pill"><i></i>Asol voice — demo na</span></div>
-<p class="dim" style="font-size:14px;margin-top:4px">Shob fan ek room-e boshe mic-e kotha bolte bolte khela dekho. Camera off thakbe, shudhu voice. Ke kotha bolche, room-er bhitorei dekha jabe.</p>
-<ol class="steps"><li>Tomar naam dao</li><li>Join Voice Room chap dao</li><li>Mic permission chaile <span class="green">Allow</span> koro</li><li>Room khulle bhitore Join button ashle oitay chap dao — bas, kotha shuru</li></ol>
-<div class="joinrow"><input class="input2" id="fanName" type="text" maxlength="30" placeholder="Tomar naam" aria-label="Voice room-er jonno tomar naam" autocomplete="name">
+<span class="pill"><i></i>Real voice — not a demo</span></div>
+<p class="dim" style="font-size:14px;margin-top:4px">Sit together in one room and watch the match while talking on mic. Camera stays off — voice only. You can see who is speaking inside the room.</p>
+<ol class="steps"><li>Enter your name</li><li>Tap Join Voice Room</li><li>Tap <span class="green">Allow</span> when asked for microphone permission</li><li>When the room opens, tap the Join button inside — that is it, start talking</li></ol>
+<div class="joinrow"><input class="input2" id="fanName" type="text" maxlength="30" placeholder="Your name" aria-label="Your name for the voice room" autocomplete="name">
 <button class="btn2 btn-red" id="joinBtn" type="button" style="flex:0 1 auto;padding-left:24px;padding-right:24px">🎙️ Join Voice Room</button></div>
-<p class="err" id="nameErr">Age tomar naam dao, tarpor voice room-e dhuko.</p>
+<p class="err" id="nameErr">Please enter your name first, then join the voice room.</p>
 <iframe id="voiceFrame" title="BD Top 1 Fan Voice Room" allow="camera; microphone; display-capture; fullscreen; autoplay" allowfullscreen></iframe>
 <div class="btnrow" id="joinedBtns" style="display:none">
-<button class="btn2 btn-red" id="leaveBtn" type="button">Voice Room Chharo</button>
-<button class="btn2 btn-line" id="reloadBtn" type="button">Room Reload Koro</button></div>
-<p class="dim" style="font-size:12px;margin-top:8px">Mic kaj na korle browser-er mic permission check koro, na hole niche backup link diye notun tab-e room kholo.</p>
+<button class="btn2 btn-red" id="leaveBtn" type="button">Leave Voice Room</button>
+<button class="btn2 btn-line" id="reloadBtn" type="button">Reload Room</button></div>
+<p class="dim" style="font-size:12px;margin-top:8px">If the microphone does not work, check your browser microphone permission — or open the room in a new tab using the backup link below.</p>
 <div class="btnrow">
-<a class="linkbtn" href="https://p2p.mirotalk.com/join?room=BDTop1FanLiveRoom&audio=1&video=0&screen=0&notify=0" target="_blank" rel="noopener">Ei Room Notun Tab-e Kholo</a>
-<a class="linkbtn" href="https://meet.ffmuc.net/BDTop1FanLiveRoom-RememberTheName" target="_blank" rel="noopener">Backup Voice Room (Notun Tab)</a></div>
-<p class="disclaimer">Sotti kotha: eta free public voice server (MiroTalk) — account ba card lage na, time limit bola nai. Room public, link janle je keu dhukte parbe, moderation limited. Choto group-e shobcheye bhalo chole — audio-te beshi jon o cholbe, tobe onek jon hole sound slow hote pare.</p>
+<a class="linkbtn" href="https://p2p.mirotalk.com/join?room=BDTop1FanLiveRoom&audio=1&video=0&screen=0&notify=0" target="_blank" rel="noopener">Open This Room in a New Tab</a>
+<a class="linkbtn" href="https://meet.ffmuc.net/BDTop1FanLiveRoom-RememberTheName" target="_blank" rel="noopener">Backup Voice Room (New Tab)</a></div>
+<p class="disclaimer">Please note: this runs on a free public voice server (MiroTalk) — no account or card required, and no stated time limit. The room is public, so anyone with the link can join, and moderation is limited. It works best in smaller groups; audio can handle more people, but sound may slow down with very large numbers.</p>
 
 <div class="divider"></div>
 <h3 class="display" style="font-size:32px;font-weight:800;line-height:1">Room Chat</h3>
-<p class="dim" style="font-size:14px;margin-top:4px">Voice-e kotha bolar pasapashi ekhane likheo adda dao — shobai ek room-ei ache. Chat-ta voice room-er bhitorei — ekjon message dile room-er shobai dekhte parbe.</p>
-<div class="chatbox"><div class="chatmsg">Join Voice Room chap diye room-e dhuko, tarpor bhitore <b style="color:var(--accent)">chat button</b>-e chap dilei shobar sathe chatting korte parba — ke ki likhche shobai dekhte parbe.</div></div>
-<div class="joinrow"><input class="input2" id="chatName" type="text" maxlength="30" placeholder="Tomar naam" aria-label="Tomar naam">
-<button class="btn2 btn-green" id="chatJoinBtn" type="button" style="flex:0 1 auto;padding-left:24px;padding-right:24px">Chat-e Dhuko</button></div>
-<p class="err" id="chatErr">Age tomar naam dao.</p>
+<p class="dim" style="font-size:14px;margin-top:4px">Chat in text while you talk — everyone is in the same room. The chat lives inside the voice room, so every message is visible to everyone in the room.</p>
+<div class="chatbox"><div class="chatmsg">Tap Join Voice Room to enter, then tap the <b style="color:var(--accent)">chat button</b> inside to chat with everyone — all messages are visible to the whole room.</div></div>
+<div class="joinrow"><input class="input2" id="chatName" type="text" maxlength="30" placeholder="Your name" aria-label="Your name">
+<button class="btn2 btn-green" id="chatJoinBtn" type="button" style="flex:0 1 auto;padding-left:24px;padding-right:24px">Join Chat</button></div>
+<p class="err" id="chatErr">Please enter your name first.</p>
 </section>
 
 <section class="card2 hype-card">
-<div class="dim" style="font-size:14px;font-weight:600">Match-er age team-ke hype dao</div>
-<button class="hype-btn" id="hypeBtn" type="button" aria-label="Hype dao BD Top 1 ke">Hype Dao</button>
+<div class="dim" style="font-size:14px;font-weight:600">Send hype to the team before the match</div>
+<button class="hype-btn" id="hypeBtn" type="button" aria-label="Send hype to BD Top 1">Send Hype</button>
 <div class="hype-count display"><span id="hypeNum">0</span> <span>hype</span></div>
-<p class="dim" style="font-size:12px">Tomar hype ei phone-ei jombe</p>
+<p class="dim" style="font-size:12px">Your hype is saved on this device only</p>
 </section>
 
 <section class="card2">
 <h3 class="display" style="font-size:32px;font-weight:800;line-height:1">Prediction</h3>
-<p class="dim" style="font-size:14px;margin-top:4px">Ajke raate BD TOP 1 koto number-e finish korbe?</p>
+<p class="dim" style="font-size:14px;margin-top:4px">Where will BD TOP 1 finish tonight?</p>
 <div class="pred-grid" id="predGrid"></div>
-<p class="dim" style="font-size:12px;margin-top:12px" id="predFoot">Ekta choose koro — tomar prediction ei phone-e save thakbe, chaile change korte paro.</p>
+<p class="dim" style="font-size:12px;margin-top:12px" id="predFoot">Choose one — your prediction is saved on this device only, and you can change it anytime.</p>
 </section>
 
 <div class="flr-foot">BD TOP 1 · Remember the name</div>
@@ -157,17 +169,17 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 <script>
 var D=window.BT1_DATA||{},live=D.live;
 if(live){document.getElementById('fixTitle').textContent=live.title;
-document.getElementById('fixSub').innerHTML='<span class="dot" style="background:var(--red2)"></span>LIVE cholche'+(live.channel?' · '+live.channel:'')+' · <a href="'+live.link+'" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">Watch Live ▶</a>';
+document.getElementById('fixSub').innerHTML='<span class="dot" style="background:var(--red2)"></span>LIVE now'+(live.channel?' · '+live.channel:'')+' · <a href="'+live.link+'" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">Watch Live ▶</a>';
 document.getElementById('badgeText').textContent='Live';
-document.getElementById('scoreLabel').textContent='Match live — score update ekhane asbe';}
+document.getElementById('scoreLabel').textContent='Match live — score updates will appear here';}
 var target=new Date('2026-12-26T21:00:00+06:00').getTime();
 function tick(){var s=Math.floor((target-Date.now())/1000),el=document.getElementById('countdown');
-if(s<=0){el.textContent='Match time hoye geche';el.style.fontSize='26px';return;}
+if(s<=0){el.textContent='Match time is here';el.style.fontSize='26px';return;}
 var h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');
 el.textContent=h+':'+m+':'+x;}
 tick();setInterval(tick,1000);
 /* demo scoreboard — preview script */
-var steps=[[0,0,48,'Match start — BD TOP 1 drop nilo, loot cholche.'],[4,2,41,'First fight! Sajidx 2 ta elim nilo.'],[9,4,35,'Sharin er sniper shot — aro 2 elim. Zone shrink hocche.'],[14,6,28,'Mehedi er rotation perfect — team zone-er bhitore safe.'],[21,9,20,'Third-party fight-e BD TOP 1 clean up korlo, 3 elim!'],[27,11,14,'Top 14 alive. Fan room-e tension barche…'],[34,13,8,'Final zone! Matro 8 jon alive, BD TOP 1 full squad.'],[41,15,4,'Last fight — 2 team baki. Mehedi call dilo: PUSH!'],[48,17,0,'BOOYAH! BD TOP 1 champion — Remember the name!']];
+var steps=[[0,0,48,'Match started — BD TOP 1 has dropped, looting under way.'],[4,2,41,'First fight! Sajidx takes 2 eliminations.'],[9,4,35,'Sniper shot from Sharin — 2 more eliminations. The zone is closing.'],[14,6,28,'Perfect rotation from Mehedi — the team is safe inside the zone.'],[21,9,20,'BD TOP 1 cleans up the third-party fight — 3 eliminations!'],[27,11,14,'Top 14 alive. Tension is rising in the fan room…'],[34,13,8,'Final zone! Only 8 alive, BD TOP 1 at full strength.'],[41,15,4,'Last fight — 2 teams remain. Mehedi makes the call: PUSH!'],[48,17,0,'BOOYAH! BD TOP 1 are champions — Remember the name!']];
 var timer=null,idx=-1,finished=false;
 var demoBtn=document.getElementById('demoBtn'),resetBtn=document.getElementById('resetBtn');
 function setStats(p,e,a,b){document.getElementById('pts').textContent=p;document.getElementById('elims').textContent=e;document.getElementById('alive').textContent=a;document.getElementById('booyah').textContent=b;}
@@ -175,16 +187,16 @@ function addFeed(t){var f=document.getElementById('feed');var d=document.createE
 if(idx===0)f.innerHTML='';f.prepend(d);while(f.children.length>3)f.lastChild.remove();}
 function advance(){idx++;var s=steps[idx];setStats(s[0],s[1],s[2],idx===steps.length-1?1:0);addFeed(s[3]);
 if(idx===steps.length-1){finished=true;clearInterval(timer);timer=null;
-document.getElementById('badgeText').textContent='Booyah!';demoBtn.textContent='Abar Chalao';}}
+document.getElementById('badgeText').textContent='Booyah!';demoBtn.textContent='Play Again';}}
 demoBtn.onclick=function(){
 if(finished){idx=-1;finished=false;document.getElementById('feed').innerHTML='';setStats(0,0,'—',0);}
-if(timer){clearInterval(timer);timer=null;demoBtn.textContent='Abar Chalao';document.getElementById('badgeText').textContent='Live Demo';return;}
-document.getElementById('badgeText').textContent='Live Demo Cholche';
-demoBtn.textContent='Pause Koro';resetBtn.style.display='';
+if(timer){clearInterval(timer);timer=null;demoBtn.textContent='Play Again';document.getElementById('badgeText').textContent='Live Demo';return;}
+document.getElementById('badgeText').textContent='Live Demo Running';
+demoBtn.textContent='Pause';resetBtn.style.display='';
 advance();if(!finished)timer=setInterval(advance,1900);};
 resetBtn.onclick=function(){clearInterval(timer);timer=null;idx=-1;finished=false;setStats(0,0,'—',0);
-document.getElementById('feed').innerHTML='<div style="color:var(--dim);font-weight:400">Ekhane match-er live update asbe — elim, zone, final fight, shob moment by moment.</div>';
-document.getElementById('badgeText').textContent='Live Demo';demoBtn.textContent='▶ Live Preview Chalao';resetBtn.style.display='none';};
+document.getElementById('feed').innerHTML='<div style="color:var(--dim);font-weight:400">Live match updates will appear here — eliminations, zone, final fight, every moment as it happens.</div>';
+document.getElementById('badgeText').textContent='Live Demo';demoBtn.textContent='▶ Start Live Preview';resetBtn.style.display='none';};
 /* name shared */
 var saved=localStorage.getItem('fan-room-name')||'';
 document.getElementById('fanName').value=saved;document.getElementById('chatName').value=saved;
@@ -211,7 +223,7 @@ var p=document.createElement('span');p.className='plus1';p.textContent='+1';
 p.style.left=(e.offsetX+10)+'px';p.style.top='0';this.appendChild(p);
 setTimeout(function(){p.remove();},850);};
 /* prediction local */
-var opts=[['#1 BOOYAH','Champion hobe'],['TOP 3','Podium finish'],['TOP 6','Safe points'],['TOP 12','Kothin match']];
+var opts=[['#1 BOOYAH','Champions'],['TOP 3','Podium finish'],['TOP 6','Safe points'],['TOP 12','Tough match']];
 var grid=document.getElementById('predGrid');
 function renderPred(){var v=localStorage.getItem('fan-room-vote');grid.innerHTML='';
 opts.forEach(function(o,i){var b=document.createElement('button');b.type='button';
@@ -219,6 +231,6 @@ b.className='pred'+(v===String(i)?' mine':'');
 b.innerHTML='<span class="fill" style="width:'+(v===String(i)?'100%':'0')+'"></span><b class="display">'+o[0]+(v===String(i)?' <span class="green">✓</span>':'')+'</b><small>'+o[1]+'</small>';
 b.onclick=function(){localStorage.setItem('fan-room-vote',String(i));renderPred();};
 grid.appendChild(b);});
-if(v!==null)document.getElementById('predFoot').textContent='Tomar prediction save hoise: '+opts[+v][0]+'. Chaile vote change korte paro.';}
+if(v!==null)document.getElementById('predFoot').textContent='Your prediction is saved: '+opts[+v][0]+'. You can change your vote anytime.';}
 renderPred();
 </script></body></html>
