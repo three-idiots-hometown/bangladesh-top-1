@@ -123,18 +123,6 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 <p class="dim" style="font-size:12px;margin-top:8px">Tip: keep the stream volume low so you can hear everyone in the voice room clearly.</p>
 </section>
 
-<section class="card2" aria-label="Match Centre" id="matchCentre">
-<div class="card-head"><h3 class="display">Match <span class="green">Centre</span></h3><span class="pill" id="mcPill">Auto-updated</span></div>
-<p class="dim" style="font-size:14px;margin-top:4px">Live status, the latest verified result and the next known stage — updated from the same match data as the rest of this website, so it changes with every tournament.</p>
-<div class="mc-grid">
-<div class="mc-card" id="mcLive"></div>
-<div class="mc-card" id="mcLatest"></div>
-<div class="mc-card" id="mcNext"></div>
-</div>
-<div class="eyebrow dim" style="margin-top:16px">Recent form — last 5 results</div>
-<div class="form-row" id="formRow"></div>
-<div class="btnrow"><a class="linkbtn" href="matches.html">All Match Results</a><a class="linkbtn" href="tournaments.html">Tournaments</a></div>
-</section>
 
 <section class="card2 voice-card" aria-label="Voice room and room chat">
 <div class="card-head"><h3 class="display">Voice <span class="green">Room</span></h3>
@@ -211,19 +199,6 @@ btns.innerHTML='<a class="linkbtn" href="'+esc(live.link)+'" target="_blank" rel
 else{pill.innerHTML='No live stream now';sub.textContent='No match is live right now. When the next match goes live, the stream will appear here automatically — then watch and talk together on this one screen.';
 frame.innerHTML='<div class="watch-empty"><b class="display">No Live Stream</b><span>The Watch Party player appears here automatically at match time.</span></div>';
 btns.innerHTML='<a class="linkbtn" href="matches.html">See Match Schedule & Results</a>';}})();
-/* Match Centre — driven by data.js, changes per tournament */
-var latest=daily[0]||{};
-document.getElementById('mcLive').innerHTML='<div class="eyebrow">'+(live?'● Live Now':'Match Status')+'</div>'+
-(live?'<h4>'+esc(live.title)+'</h4><p>'+esc(live.channel||'')+'</p><p style="margin-top:8px"><a href="'+esc(live.link)+'" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">Watch Live ▶</a></p>'
-:'<div class="mc-big display">No Live Match</div><p style="margin-top:6px">Next up: '+esc(fixtureTitle)+' — tonight 9:00 PM. The LIVE button appears here automatically when the match starts.</p>');
-document.getElementById('mcLatest').innerHTML='<div class="eyebrow">Latest Result</div><h4>'+esc(latest.title||'—')+'</h4>'+
-'<div class="mc-big display">'+esc(latest.result||latest.placement||'')+'</div><p style="margin-top:6px">'+esc(latest.date||'')+(latest.channel?' · '+esc(latest.channel):'')+'</p>'+
-((latest.stream||latest.resultLink)?'<p style="margin-top:8px"><a href="'+esc(latest.stream||latest.resultLink)+'" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">Watch / Result ▶</a></p>':'');
-var nextStage=sched.filter(function(x){return /FFBPL/i.test((x.title||'')+(x.status||''));})[0]||sched[0]||{};
-document.getElementById('mcNext').innerHTML='<div class="eyebrow">Next Known Stage</div><h4>'+esc(nextStage.title||'To be announced')+'</h4>'+
-'<p><b style="color:var(--gold2)">'+esc(nextStage.status||nextStage.cadence||'')+'</b></p><p style="margin-top:6px">'+esc(nextStage.next||'Confirmed fixtures appear here as soon as they are announced — never guessed.')+'</p>';
-document.getElementById('formRow').innerHTML=daily.slice(0,5).map(function(m){
-return '<span class="form-chip" title="'+esc(m.title)+'"><b>'+esc(m.placement||(m.result||'').split('•')[0].trim())+'</b> · '+esc((m.title||'').split('—')[0].trim())+'</span>';}).join('');
 /* name shared */
 var saved=localStorage.getItem('fan-room-name')||'';
 document.getElementById('fanName').value=saved;document.getElementById('chatName').value=saved;
