@@ -103,7 +103,7 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 
 <section class="card2 fixture" aria-label="Tonight's match">
 <div><div class="eyebrow green">Tonight · 9:00 PM</div>
-<h2 class="display" id="fixTitle">Crown of Glory — Tier 1 Final</h2>
+<h2 class="display" id="fixTitle">Crown of Glory — League Stage Day 2</h2>
 <div class="dim" style="font-size:14px" id="fixSub">BD TOP 1 in action · Owner: Raad Vai YT</div></div>
 <div style="text-align:right"><div class="eyebrow dim">Match starts in</div>
 <div class="count display" id="countdown">--:--:--</div></div>
@@ -175,7 +175,7 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 <script>
 var D=window.BT1_DATA||{},live=D.live,daily=D.daily||[],sched=D.scheduled||[];
 function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-var fixtureTitle='Crown of Glory — Tier 1 Final';
+var fixtureTitle='Crown of Glory — League Stage Day 2';
 if(live){fixtureTitle=live.title;
 document.getElementById('fixTitle').textContent=live.title;
 document.getElementById('fixSub').innerHTML='<span class="dot" style="background:var(--red2)"></span>LIVE now'+(live.channel?' · '+esc(live.channel):'')+' · <a href="'+esc(live.link)+'" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">Watch Live ▶</a>';}
