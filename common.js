@@ -442,7 +442,7 @@ function translateNode(root){
 function injectNav(){
  const links=document.getElementById("links");if(!links||links.dataset.v5)return;links.dataset.v5=1;
  const path=location.pathname.split("/").pop()||"index.html";
- [["compare.html",T.compare],["quiz.html",T.quiz],["download-app.html",T.downloadApp]].forEach(([href,label])=>{
+ [["compare.html",T.compare],["quiz.html",T.quiz],["download-app.html",T.downloadApp],["message.html","💚 A Message For Everyone"]].forEach(([href,label])=>{
    const a=document.createElement("a");a.href=href;a.textContent=label;
    if(path===href){a.className="active";a.setAttribute("aria-current","page")}links.appendChild(a)});
  const ctr=document.createElement("span");ctr.className="nav-ctr";
