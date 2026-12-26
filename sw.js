@@ -1,8 +1,8 @@
 /* Bangladesh Top 1 — cache system (Boss approved 2026-12-26)
    Static design/images cached so repeat visits open fast.
    data.js (matches/news/social/live) is NEVER cached — always fresh. */
-const CACHE = "bt1-static-v1";
-const PRECACHE = ["common.css", "common.js", "assets.js"];
+const CACHE = "bt1-static-v2";
+const PRECACHE = ["common.css?v=gfx1", "common.js?v=gfx1", "assets.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(

@@ -26,14 +26,14 @@ if(burger&&links){
  syncHeaderH();
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");
-e.target.querySelectorAll("[data-count]").forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count;let cur=0;const step=Math.max(1,Math.round(end/40));
+e.target.querySelectorAll("[data-count]").forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count;if(document.documentElement.dataset.gfx==="low"){el.textContent=end.toLocaleString();return}let cur=0;const step=Math.max(1,Math.round(end/40));
 const iv=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(iv)}el.textContent=cur.toLocaleString()},28)})}}),{threshold:0,rootMargin:"0px 0px 45% 0px"});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 const earlyReveal=()=>document.querySelectorAll(".reveal:not(.in)").forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*1.45)el.classList.add("in")});
 addEventListener("touchstart",earlyReveal,{passive:true});addEventListener("scroll",earlyReveal,{passive:true});earlyReveal();
 const topBtn=document.getElementById("top");
 if(topBtn){addEventListener("scroll",()=>topBtn.style.display=scrollY>600?"block":"none");
-topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"})}
+topBtn.onclick=()=>scrollTo({top:0,behavior:document.documentElement.dataset.gfx==="low"?"auto":"smooth"})}
 const y=document.getElementById("year");if(y)y.textContent=new Date().getFullYear();
 window.bt1Toast=function(msg){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.className="toast";document.body.appendChild(t)}
 t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)};
@@ -305,7 +305,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-shar
 const data={title:"Bangladesh Top 1",text:b.dataset.share,url:location.href};
 try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.text+" "+data.url);window.bt1Toast&&bt1Toast("✅ Result link copy হয়ে গেছে!")}}catch(_){}});
 function bindTilt(scope){if(matchMedia("(hover:none)").matches)return;
-(scope||document).querySelectorAll(".tilt").forEach(c=>{c.onmousemove=e=>{const r=c.getBoundingClientRect();
+(scope||document).querySelectorAll(".tilt").forEach(c=>{c.onmousemove=e=>{if(document.documentElement.dataset.gfx&&document.documentElement.dataset.gfx!=="high")return;const r=c.getBoundingClientRect();
 const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
 c.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-6px)`};
 c.onmouseleave=()=>c.style.transform=""})}
@@ -432,7 +432,7 @@ const DICT=[
 function translateNode(root){
  if(lang!=="en"||!root)return;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
-   const p=n.parentElement;if(!p||["SCRIPT","STYLE","TEXTAREA"].includes(p.tagName))return NodeFilter.FILTER_REJECT;
+   const p=n.parentElement;if(!p||["SCRIPT","STYLE","TEXTAREA"].includes(p.tagName)||p.closest(".gfx-overlay,.gfx-btn"))return NodeFilter.FILTER_REJECT;
    return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(n=>{let v=n.nodeValue;DICT.forEach(([a,b])=>{if(a!==b&&v.includes(a))v=v.split(a).join(b)});if(v!==n.nodeValue)n.nodeValue=v});
@@ -536,9 +536,117 @@ async function downloadWallpaper(id,label){
  a.href=c.toDataURL("image/jpeg",.92);a.click();
  window.bt1Toast&&bt1Toast(lang==="en"?"📱 Wallpaper downloaded (1080×1920)":"📱 Wallpaper download হয়েছে (1080×1920)");
 }
+/* ===== Graphics mode system (Boss approved preview, live 2026-12-27) =====
+   AUTO detects phone strength; LOW flat/no animation; MEDIUM balanced; HIGH current full look.
+   Saved choice (localStorage bt1_graphics) applies on every page; Done sets it. */
+const gfxAuto=(()=>{
+ const cores=navigator.hardwareConcurrency||0,ram=navigator.deviceMemory||0;
+ const conn=navigator.connection||{},net=conn.effectiveType||"",saver=!!conn.saveData;
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const ua=navigator.userAgent||"";
+ const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const isDesktop=matchMedia("(hover:hover) and (pointer:fine)").matches&&innerWidth>=1024;
+ let score=0;
+ if(cores>=8)score+=2;else if(cores>=6)score+=1;
+ if(ram>=8)score+=2;else if(ram>=4)score+=1;
+ if(net==="4g")score+=1;
+ let mode;
+ if(saver||reduced||net==="slow-2g"||net==="2g"||(ram&&ram<=1))mode="low";
+ else if(isDesktop||isIOS)mode="high";
+ else mode=score>=5?"high":score>=2?"medium":"low";
+ return{mode,cores,ram,net,saver,score};
+})();
+let gfxChoice="auto";
+try{const saved=localStorage.getItem("bt1_graphics");if(["auto","low","medium","high"].includes(saved))gfxChoice=saved}catch(_){}
+let gfxPending=gfxChoice,gfxBtnEl=null,gfxOverlayEl=null;
+const gfxModeOf=c=>c==="auto"?gfxAuto.mode:c;
+const gfxLabel=c=>c==="auto"?"AUTO · "+gfxAuto.mode.toUpperCase():c.toUpperCase();
+const GFX_NOW={
+ low:"🪶 LOW — একদম হালকা, কোনো animation নেই। পুরনো phone-এর জন্য।",
+ medium:"⚖️ MEDIUM — মাঝারি। অল্প particle, হালকা glow, ধীর ticker।",
+ high:"🔥 HIGH — এখনকার আসল website-এর পুরো look। Full glow/animation।"};
+function gfxRender(){
+ if(!gfxOverlayEl)return;
+ gfxOverlayEl.querySelectorAll(".gfx-opt").forEach(b=>{
+  b.setAttribute("aria-checked",String(b.dataset.choice===gfxPending));
+  b.classList.toggle("is-current",b.dataset.choice===gfxChoice)});
+ const now=document.getElementById("gfxNow");
+ if(now)now.innerHTML=gfxPending===gfxChoice
+  ?"এখন চলছে: <b>"+GFX_NOW[gfxModeOf(gfxChoice)]+"</b>"
+  :"সিলেক্ট করা হয়েছে: <b>"+gfxLabel(gfxPending)+"</b> — <b>Done ✓</b> চাপলেই চালু হবে";
+}
+function gfxApply(choice,announce){
+ gfxChoice=choice;gfxPending=choice;
+ const mode=gfxModeOf(choice);
+ document.documentElement.dataset.gfx=mode;
+ document.documentElement.dataset.gfxChoice=choice;
+ const label=document.getElementById("gfxBtnMode");
+ if(label)label.textContent=gfxLabel(choice);
+ if(mode==="low")document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
+ gfxRender();
+ try{dispatchEvent(new CustomEvent("bt1:graphics",{detail:{choice,mode}}))}catch(_){}
+ if(announce&&window.bt1Toast)bt1Toast("✅ Graphics সেট হয়ে গেছে: "+gfxLabel(choice));
+}
+function injectGraphics(){
+ if(document.getElementById("gfxBtn"))return;
+ const btn=document.createElement("button");
+ btn.className="gfx-btn";btn.id="gfxBtn";btn.type="button";
+ btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-expanded","false");
+ btn.setAttribute("aria-controls","gfxPanel");btn.setAttribute("aria-label","Graphics mode বেছে নাও");
+ btn.innerHTML='🎮 Graphics: <b id="gfxBtnMode">'+gfxLabel(gfxChoice)+'</b><span class="gfx-chev" aria-hidden="true">▲</span>';
+ const overlay=document.createElement("div");
+ overlay.className="gfx-overlay";overlay.id="gfxOverlay";
+ overlay.innerHTML=
+ '<div class="gfx-panel" id="gfxPanel" role="dialog" aria-modal="true" aria-labelledby="gfxTitle">'
+ +'<div class="gfx-head"><div><h2 id="gfxTitle">🎮 Graphics Mode</h2>'
+ +'<p>তোমার ফোন অনুযায়ী বেছে নাও — তারপর <b style="color:#00e676">Done ✓</b> চাপলেই সেট হয়ে যাবে।</p></div>'
+ +'<button class="gfx-x" id="gfxClose" type="button" aria-label="বন্ধ করো">✕</button></div>'
+ +'<div class="gfx-opts" role="radiogroup" aria-label="Graphics mode বেছে নাও">'
+ +'<button class="gfx-opt" type="button" role="radio" aria-checked="false" data-choice="auto"><span class="ic" aria-hidden="true">🤖</span><span><b>AUTO</b><span class="cur">এখন চলছে</span><small>ফোনের শক্তি দেখে নিজে বেছে নেবে — এখন '+gfxAuto.mode.toUpperCase()+'</small></span><span class="radio" aria-hidden="true"></span></button>'
+ +'<button class="gfx-opt" type="button" role="radio" aria-checked="false" data-choice="low"><span class="ic" aria-hidden="true">🪶</span><span><b>LOW</b><span class="cur">এখন চলছে</span><small>একদম হালকা — animation, glow, blur কিছুই নেই। পুরনো / low-end ফোনের জন্য।</small></span><span class="radio" aria-hidden="true"></span></button>'
+ +'<button class="gfx-opt" type="button" role="radio" aria-checked="false" data-choice="medium"><span class="ic" aria-hidden="true">⚖️</span><span><b>MEDIUM</b><span class="cur">এখন চলছে</span><small>মাঝারি — অল্প animation, হালকা glow, ধীর ticker।</small></span><span class="radio" aria-hidden="true"></span></button>'
+ +'<button class="gfx-opt" type="button" role="radio" aria-checked="false" data-choice="high"><span class="ic" aria-hidden="true">🔥</span><span><b>HIGH</b><span class="cur">এখন চলছে</span><small>পুরো look — full animation, glow আর particle। শক্তিশালী ফোন / PC-র জন্য।</small></span><span class="radio" aria-hidden="true"></span></button>'
+ +'</div>'
+ +'<div class="gfx-detect" aria-live="polite">📱 তোমার ফোনে যা দেখা গেল: <b>'+(gfxAuto.cores?gfxAuto.cores+" cores":"core জানা যায়নি")+'</b> • RAM <b>'+(gfxAuto.ram?gfxAuto.ram+"GB":"browser জানায়নি")+'</b> • Internet <b>'+(gfxAuto.net?gfxAuto.net.toUpperCase():"জানা যায়নি")+'</b> • Data Saver <b>'+(gfxAuto.saver?"ON":"OFF")+'</b><br>🤖 তাই AUTO বেছে নিল: <b class="pick">'+gfxAuto.mode.toUpperCase()+'</b></div>'
+ +'<p class="gfx-now" id="gfxNow" aria-live="polite"></p>'
+ +'<p class="gfx-tip">আপনার ফোনে যেই মোডে বা যেই গ্রাফিকে সবচেয়ে ভালো ওয়েবসাইট explore করা যাচ্ছে আপনি চেষ্টা করেন সেটা দিয়েই ওয়েবসাইট explore করার। তাহলে আপনি better experience পাবেন।</p>'
+ +'<div class="gfx-actions"><button id="gfxCancel" type="button">বাতিল</button><button id="gfxDone" type="button">Done ✓</button></div>'
+ +'</div>';
+ document.body.append(btn,overlay);
+ gfxBtnEl=btn;gfxOverlayEl=overlay;
+ const open=()=>{gfxPending=gfxChoice;gfxRender();
+  overlay.classList.add("open");document.body.classList.add("gfx-locked");
+  btn.setAttribute("aria-expanded","true");
+  const sel=overlay.querySelector('.gfx-opt[data-choice="'+gfxPending+'"]');if(sel)sel.focus()};
+ const close=(refocus=true)=>{overlay.classList.remove("open");document.body.classList.remove("gfx-locked");
+  btn.setAttribute("aria-expanded","false");if(refocus)btn.focus()};
+ btn.addEventListener("click",open);
+ overlay.querySelector("#gfxClose").addEventListener("click",close);
+ overlay.querySelector("#gfxCancel").addEventListener("click",close);
+ overlay.addEventListener("click",e=>{if(e.target===overlay)close()});
+ document.addEventListener("keydown",e=>{
+  if(!overlay.classList.contains("open"))return;
+  if(e.key==="Escape"){close();return}
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+   e.preventDefault();
+   const opts=[...overlay.querySelectorAll(".gfx-opt")];
+   let i=opts.findIndex(o=>o.dataset.choice===gfxPending);
+   i=(i+(e.key==="ArrowDown"?1:-1)+opts.length)%opts.length;
+   gfxPending=opts[i].dataset.choice;gfxRender();opts[i].focus();
+  }});
+ overlay.querySelectorAll(".gfx-opt").forEach(b=>b.addEventListener("click",()=>{
+  gfxPending=b.dataset.choice;gfxRender()}));
+ overlay.querySelector("#gfxDone").addEventListener("click",()=>{
+  try{localStorage.setItem("bt1_graphics",gfxPending)}catch(_){}
+  gfxApply(gfxPending,true);close(false)});
+ gfxApply(gfxChoice,false);
+}
+injectGraphics();
+
 window.BT1=window.BT1||{};
 Object.assign(window.BT1,{lang,theme,T,bio:p=>(lang==="en"&&BIO_EN[p.id])?BIO_EN[p.id]:p.bio,
- liveEntry,downloadWallpaper,reminderState,saveReminder,notify,translateNode});
+ liveEntry,downloadWallpaper,reminderState,saveReminder,notify,translateNode,
+ graphics:{get choice(){return gfxChoice},get mode(){return gfxModeOf(gfxChoice)},auto:gfxAuto,set:c=>{try{localStorage.setItem("bt1_graphics",c)}catch(_){}gfxApply(c,false)}}});
 
 /* always-visible app download bar (left side; TOP 1 AGENT stays right, no overlap) */
 function injectAppBar(){

@@ -498,3 +498,93 @@ html[data-theme="light"] .app-bar-txt b{color:#fff}
  html.menu-locked,body.menu-locked{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.menu-scroll-hint .hint-arrow{animation:none}}
+
+/* ===== Graphics mode system (Boss approved preview, live 2026-12-27) =====
+   Floating button bottom-left, above the Download App bar. Panel: AUTO/LOW/MEDIUM/HIGH + Done.
+   HIGH = current full look (no overrides). MEDIUM = balanced. LOW = flat, no animation, lighter. */
+.gfx-btn{position:fixed;left:12px;bottom:94px;z-index:109;display:inline-flex;align-items:center;gap:7px;background:rgba(6,24,14,.95);color:#eafff1;border:1.5px solid var(--gold);border-radius:999px;padding:9px 15px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 12px 30px #000b;backdrop-filter:blur(10px);white-space:nowrap;transition:transform .15s}
+.gfx-btn b{color:#ffc107;letter-spacing:.3px}
+.gfx-btn .gfx-chev{color:#00e676;font-size:11px}
+.gfx-btn:active{transform:scale(.96)}
+body:not(.has-app-bar) .gfx-btn{bottom:14px}
+body.menu-locked .gfx-btn{display:none}
+#daPanel.open~.gfx-btn{display:none}
+body.has-app-bar .toast{bottom:140px}
+.gfx-overlay{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.66);backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center}
+.gfx-overlay.open{display:flex}
+.gfx-panel{background:linear-gradient(170deg,#0d2f1b,#04120b);color:#eafff1;border:2px solid var(--gold);border-bottom:0;border-radius:26px 26px 0 0;width:min(560px,100vw);max-height:calc(100svh - 12px);overflow-y:auto;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -24px 70px #000d;animation:gfxUp .32s cubic-bezier(.2,1.2,.3,1)}
+@keyframes gfxUp{from{transform:translateY(70px);opacity:0}}
+@media(min-width:641px){.gfx-overlay{align-items:center;padding:20px}.gfx-panel{border-bottom:2px solid var(--gold);border-radius:26px;max-height:calc(100svh - 40px)}}
+.gfx-head{display:flex;align-items:flex-start;gap:12px}
+.gfx-head h2{font-size:clamp(21px,5.5vw,27px);margin:0}
+.gfx-head p{color:#9fd8b4;font-size:14.5px;margin-top:3px}
+.gfx-x{margin-left:auto;flex:none;background:var(--red);color:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:17px;cursor:pointer}
+.gfx-opts{display:grid;gap:8px;margin:13px 0 4px}
+.gfx-opt{display:flex;align-items:center;gap:13px;text-align:left;width:100%;background:#05150c;border:2px solid #14532d;color:#eafff1;border-radius:16px;padding:10px 13px;font:inherit;cursor:pointer;transition:.2s}
+.gfx-opt .ic{font-size:23px;flex:none;width:38px;text-align:center}
+.gfx-opt>span:nth-child(2){flex:1;min-width:0}
+.gfx-opt b{font-family:Orbitron,sans-serif;letter-spacing:1px;font-size:16px}
+.gfx-opt small{color:#9fd8b4;font-size:13.5px;line-height:1.45;display:block;margin-top:2px}
+.gfx-opt .cur{display:none;background:#ffc107;color:#221a00;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:900;margin-left:8px;vertical-align:2px}
+.gfx-opt.is-current .cur{display:inline-block}
+.gfx-opt .radio{margin-left:auto;flex:none;width:25px;height:25px;border-radius:50%;border:2.5px solid #14532d;display:grid;place-items:center;color:#02130a;font-size:14px;font-weight:900}
+.gfx-opt[aria-checked="true"]{border-color:#00e676;background:#00c85322;box-shadow:0 10px 28px #00c85333}
+.gfx-opt[aria-checked="true"] .radio{background:#00e676;border-color:#00e676}
+.gfx-opt[aria-checked="true"] .radio::after{content:"\2713"}
+.gfx-detect{margin-top:9px;background:#00c85314;border:1px solid #14532d;border-radius:14px;padding:9px 12px;font-size:13.5px;line-height:1.55;color:#9fd8b4}
+.gfx-detect b{color:#00e676}.gfx-detect .pick{color:#ffc107}
+.gfx-now{margin-top:8px;font-weight:700;font-size:14.5px}.gfx-now b{color:#ffc107}
+.gfx-tip{margin-top:7px;color:#9fd8b4;font-size:14px;line-height:1.55}
+.gfx-actions{display:flex;gap:10px;margin-top:12px;position:sticky;bottom:0;background:#04120b;border-top:1px solid #14532d;padding:12px 0 2px}
+.gfx-actions button{font:inherit;font-weight:900;border-radius:999px;padding:13px 18px;cursor:pointer;font-size:16px}
+#gfxCancel{flex:0 0 32%;background:transparent;border:2px solid #14532d;color:#9fd8b4}
+#gfxDone{flex:1;background:linear-gradient(135deg,#00e676,#00c853);border:2px solid #00e676;color:#02130a;box-shadow:0 12px 30px #00c85355}
+body.gfx-locked{overflow:hidden}
+html[data-theme="light"] .gfx-panel{background:linear-gradient(170deg,#ffffff,#eefaf1);color:#0a2416}
+html[data-theme="light"] .gfx-head p,html[data-theme="light"] .gfx-opt small,html[data-theme="light"] .gfx-tip{color:#38624a}
+html[data-theme="light"] .gfx-opt{background:#ffffff;border-color:#b9e2c6;color:#0a2416}
+html[data-theme="light"] .gfx-detect{background:#007a3312;border-color:#b9e2c6;color:#38624a}
+html[data-theme="light"] .gfx-detect b{color:#007a33}
+html[data-theme="light"] .gfx-now b{color:#9a6b00}
+html[data-theme="light"] .gfx-actions{background:#eefaf1;border-top-color:#b9e2c6}
+html[data-theme="light"] #gfxCancel{border-color:#b9e2c6;color:#38624a}
+@media(max-width:640px){
+ .gfx-btn{left:8px;bottom:74px;padding:8px 12px;font-size:13px}
+ body:not(.has-app-bar) .gfx-btn{bottom:10px}
+ body.has-app-bar .toast{bottom:126px}
+}
+/* ===== MEDIUM: balanced — less blur/glow, slower ticker, fewer particles (JS) ===== */
+html[data-gfx="medium"] header{backdrop-filter:blur(6px)}
+html[data-gfx="medium"] .hero,html[data-gfx="medium"] .page-hero{background:linear-gradient(160deg,#04120b,#071c11 60%,#0a2416)}
+html[data-theme="light"][data-gfx="medium"] .hero,html[data-theme="light"][data-gfx="medium"] .page-hero{background:linear-gradient(160deg,#f2fbf4,#e2f5e8 60%,#ffffff)}
+html[data-gfx="medium"] .kicker,html[data-gfx="medium"] .hero h1 .g{animation:none}
+html[data-gfx="medium"] .hero-logo,html[data-gfx="medium"] .p-photo{animation-duration:7s}
+html[data-gfx="medium"] .hero-logo img{box-shadow:0 14px 34px #000a}
+html[data-gfx="medium"] .ticker div{animation-duration:55s}
+html[data-gfx="medium"] .hero-frame{box-shadow:0 12px 30px #000a}
+html[data-gfx="medium"] .card,html[data-gfx="medium"] .player,html[data-gfx="medium"] .cta-card,html[data-gfx="medium"] .stat,html[data-gfx="medium"] .match,html[data-gfx="medium"] .sched-card{box-shadow:0 8px 20px #0007}
+html[data-gfx="medium"] .app-bar-main::after,html[data-gfx="medium"] .app-bar-ico{animation:none}
+html[data-gfx="medium"] #daBtn{animation:none}
+html[data-gfx="medium"] .reveal{transform:none}
+/* ===== LOW: flat and light — no animation, no glow/blur/shadow, static ticker, no particles ===== */
+html[data-gfx="low"]{scroll-behavior:auto}
+html[data-gfx="low"] *,html[data-gfx="low"] *::before,html[data-gfx="low"] *::after{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important}
+html[data-gfx="low"] header{background:var(--bg)}
+html[data-gfx="low"] .hero,html[data-gfx="low"] .page-hero{background:var(--bg)}
+html[data-gfx="low"] .hero::before{display:none}
+html[data-gfx="low"] #particles{display:none}
+html[data-gfx="low"] .hero h1 .g{background:none;color:var(--green2);-webkit-text-fill-color:var(--green2)}
+html[data-gfx="low"] .kicker{transform:none}
+html[data-gfx="low"] .hero-logo::after{transform:translateX(-50%)}
+html[data-gfx="low"] .ticker div{animation:none;flex-wrap:wrap;white-space:normal;width:auto;gap:8px 24px;padding:0 14px}
+html[data-gfx="low"] .ticker div span:nth-child(n+9){display:none}
+html[data-gfx="low"] .owner-teaser,html[data-gfx="low"] .player,html[data-gfx="low"] .match,html[data-gfx="low"] .cta-card,html[data-gfx="low"] .card,html[data-gfx="low"] .cmp-card,html[data-gfx="low"] .quiz-card{background:var(--card);border-radius:12px}
+html[data-gfx="low"] .reveal{opacity:1!important;transform:none!important}
+html[data-gfx="low"] .app-bar-main{background:#063d22}
+html[data-gfx="low"] #daBtn{background:#00c853}
+html[data-gfx="low"] .live-banner{background:#b3001b}
+html[data-gfx="low"] .gfx-btn{background:#062015}
+html[data-gfx="low"] .gfx-panel{background:#071c11}
+html[data-theme="light"][data-gfx="low"] .gfx-panel{background:#ffffff}
+html[data-gfx="low"] #gfxDone{background:#00c853}
+@media(prefers-reduced-motion:reduce){.gfx-panel{animation:none}.gfx-btn{transition:none}}

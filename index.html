@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2300632a'/%3E%3Ccircle cx='50' cy='42' r='24' fill='%23f42a41'/%3E%3Ctext x='50' y='90' font-size='26' font-weight='900' fill='white' text-anchor='middle' font-family='Arial'%3ETOP1%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="common.css?v=gfx1">
 </head>
 <body>
 <header><nav class="nav" aria-label="Main">
@@ -121,7 +121,7 @@
 <div class="toast" id="toast"></div>
 <script src="assets.js"></script>
 <script src="data.js"></script>
-<script src="common.js"></script>
+<script src="common.js?v=gfx1"></script>
 <script>
 const A=window.BT1_ASSETS,D=window.BT1_DATA;
 document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
@@ -132,14 +132,16 @@ document.getElementById("rosterPreview").innerHTML=D.players.filter(p=>p.type===
 BT1.bindTilt();
 const tickItems=["👑 Owner: Raad Vai YT — 2.08M+ Subscribers","🏆 Glory Award 2026 — Raad Vai YT 3 Trophies","🏆 Endgame Series S-02 CHAMPION","🔥 FFBPL S5 Round 2 — 1st, 86 Points","🎯 Vanguard S02 Grand Final — #4, 105 Points","📺 প্রতিদিন Unofficial Tournament — সন্ধ্যা ৭টা–রাত ১০টা","🇧🇩 FFWS BD 2025 Grand Final — 5th Place","💚 Remember the name"];
 document.getElementById("ticker").innerHTML=[...tickItems,...tickItems].map(t=>`<span>${t}</span>`).join("");
-(function(){const c=document.getElementById("particles"),x=c.getContext("2d");let W,H,ps=[];
-function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
-size();addEventListener("resize",size);
+(function(){const c=document.getElementById("particles");if(!c)return;const x=c.getContext("2d");let W,H,ps=[],raf=null;
 const cols=["#00e676","#ffc107","#f42a41","#ffffff"];
-for(let i=0;i<70;i++)ps.push({x:Math.random(),y:Math.random(),r:Math.random()*2.4+.6,s:Math.random()*.0009+.0003,c:cols[i%4],o:Math.random()*.6+.25});
+function count(){const m=document.documentElement.dataset.gfx;return m==="low"?0:m==="medium"?24:70}
+function start(){if(raf)cancelAnimationFrame(raf);raf=null;W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;ps=[];
+const n=count();if(!n){x.clearRect(0,0,W,H);return}
+for(let i=0;i<n;i++)ps.push({x:Math.random(),y:Math.random(),r:Math.random()*2.4+.6,s:Math.random()*.0009+.0003,c:cols[i%4],o:Math.random()*.6+.25});
 (function loop(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.y-=p.s;if(p.y<0){p.y=1;p.x=Math.random()}
 x.globalAlpha=p.o;x.fillStyle=p.c;x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,7);x.fill()});
-x.globalAlpha=1;requestAnimationFrame(loop)})()})();
+x.globalAlpha=1;raf=requestAnimationFrame(loop)})()}
+start();addEventListener("resize",start);addEventListener("bt1:graphics",start)})();
 
 </script>
 <script src="boss-analytics.js" defer></script>
