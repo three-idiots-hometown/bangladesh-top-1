@@ -588,3 +588,26 @@ html[data-gfx="low"] .gfx-panel{background:#071c11}
 html[data-theme="light"][data-gfx="low"] .gfx-panel{background:#ffffff}
 html[data-gfx="low"] #gfxDone{background:#00c853}
 @media(prefers-reduced-motion:reduce){.gfx-panel{animation:none}.gfx-btn{transition:none}}
+
+/* ===== Light theme completion (Boss 2026-12-27): every page ===== */
+html[data-theme="light"] body{background:var(--bg);color:var(--text)}
+html[data-theme="light"] .dl-hero,html[data-theme="light"] .dl-final{background:radial-gradient(900px 520px at 15% 0%,#00c85326,transparent 60%),radial-gradient(800px 520px at 90% 20%,#ffc10726,transparent 60%),linear-gradient(160deg,#f2fbf4,#e2f5e8 55%,#ffffff);color:var(--text)}
+html[data-theme="light"] .dl-lead,html[data-theme="light"] .dl-meta,html[data-theme="light"] .dl-slogan{color:var(--muted)}
+html[data-theme="light"] .dl-badge,html[data-theme="light"] .dl-chip{background:#ffffff;color:#00602a;border-color:var(--line)}
+html[data-theme="light"] .dl-feat,html[data-theme="light"] .dl-step{background:#ffffff;color:var(--text);border-color:var(--line);box-shadow:0 14px 36px #0a241614}
+html[data-theme="light"] .dl-feat p,html[data-theme="light"] .dl-step p{color:var(--muted)}
+html[data-theme="light"]{--surface:#ffffff;--surface2:#eefaf1;--text2:#0a2416;--dim:#38624a;--border:#b9e2c6;--accent:#007a33;--on-accent:#ffffff}
+html[data-theme="light"] .arena{background:radial-gradient(ellipse 90% 55% at 50% -10%,#00c85326,transparent),linear-gradient(180deg,#f2fbf4,#ffffff);color:var(--text)}
+html[data-theme="light"] .card2,html[data-theme="light"] .voice-card,html[data-theme="light"] .watch-card,html[data-theme="light"] .hype-card,html[data-theme="light"] .pred,html[data-theme="light"] .fixture,html[data-theme="light"] .chatbox{background:#ffffff;color:var(--text);border-color:var(--line);box-shadow:0 14px 36px #0a241614}
+html[data-theme="light"] .dim,html[data-theme="light"] .intro,html[data-theme="light"] .disclaimer,html[data-theme="light"] .flr-foot{color:var(--muted)}
+html[data-theme="light"] .chatmsg{background:#eefaf1;color:var(--text)}
+html[data-theme="light"] .input2,html[data-theme="light"] .fanbox input,html[data-theme="light"] .fanbox textarea{background:#ffffff;color:var(--text);border-color:var(--line)}
+html[data-theme="light"] .msgwrap .player,html[data-theme="light"] .fanbox{background:#ffffff;color:var(--text);border-color:var(--line);box-shadow:0 14px 36px #0a241614}
+html[data-theme="light"] .msgwrap .sub{color:var(--muted)}
+html[data-theme="light"] .app-bar-main{background:linear-gradient(120deg,#ffffff,#eefaf1 55%,#e2f5e8);color:var(--text);box-shadow:0 18px 44px #0a24162e}
+html[data-theme="light"] .gfx-btn{background:#ffffff;color:var(--text);border-color:var(--line)}
+html[data-theme="light"] .gfx-panel{background:#ffffff;color:var(--text)}
+html[data-theme="light"] .news-card,html[data-theme="light"] .notif-card{background:#ffffff;color:var(--text)}
+html[data-theme="light"] .arena b,html[data-theme="light"] .intro b{color:#00602a}
+html[data-theme="light"] .dl-meta span{background:#ffffff!important;color:#00602a!important;border-color:var(--line)!important}
+html[data-theme="light"] .app-bar-main *{color:var(--text)}

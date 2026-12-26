@@ -27,9 +27,9 @@ input[type=date]{background:#07130d;color:#fff;border:1px solid #1f6b3d;border-r
 .note{color:#9fd8b4;font-size:14px;line-height:1.6}
 #status{color:#ffd54f;min-height:22px;margin:6px 0}
 ul{margin:0;padding-left:18px;line-height:1.9;font-size:16px}
-</style>
+html[data-theme="light"] body{background:#f2fbf4;color:#0a2416}html[data-theme="light"] .sub{color:#38624a}</style>
 </head>
-<body>
+<body><script>document.documentElement.dataset.theme=localStorage.getItem("bt1_theme")==="light"?"light":"dark"</script>
 <h1>📊 Boss Analytics</h1>
 <p class="sub">দুই website-এর visitor হিসাব — auto count হয়, কারো হাত নাই। Counting শুরু: 20 Dec 2026 থেকে।</p>
 <div class="tabs">
