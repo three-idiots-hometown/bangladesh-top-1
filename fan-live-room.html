@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fan Live Room — Bangladesh Top 1</title><meta name="description" content="BD TOP1 Fan Live Room — voice room, live score, shared chat and prediction — all on one screen.">
+<title>Fan Live Room — Bangladesh Top 1</title><meta name="description" content="BD TOP1 Fan Live Room — watch party, voice room, shared chat and prediction — all on one screen.">
 <meta name="theme-color" content="#07110c"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="common.css?v=gfx1"><style>
 :root{--bg:#07110c;--surface:#0c1d13;--surface2:#10261a;--text2:#f2f7f0;--dim:#9db8a6;--border:#1e3d2a;--accent:#00e065;--on-accent:#04150a;--red2:#f42a41;--gold2:#f5c542}
@@ -92,6 +92,11 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 .pred{border-radius:12px;padding:16px;min-height:92px}
 .pred.mine{box-shadow:0 0 0 2px var(--accent),0 14px 30px rgba(0,224,101,.18)}
 @media(max-width:640px){.mc-grid{grid-template-columns:1fr}.mc-card{min-height:0}}
+.watch-card{border:2px solid rgba(244,42,65,.55);box-shadow:0 0 0 1px rgba(244,42,65,.2),0 22px 48px rgba(244,42,65,.12)}
+.watch-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:12px}
+.watch-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watch-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:20px;color:var(--dim)}
+.watch-empty b{color:#fff;font-size:26px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><nav class="nav" aria-label="Main"><a class="brand" href="index.html"><img data-asset="logo" alt="Bangladesh Top 1 logo"><span>BD TOP 1<small>FREE FIRE ESPORTS</small></span></a>
@@ -99,7 +104,7 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 <div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="social-update.html">Social Update</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a><a href="fan-live-room.html" class="active" aria-current="page">Fan Live Room</a></div></nav></header>
 <main class="arena"><div class="flr">
 <h1 class="display">Fan <span class="green">Live</span> Room</h1>
-<p class="intro">When the match goes live, every fan sits in one <b>voice room</b> — talking, chatting, following the score and making predictions, all on one screen. Follow the match in the <b>Match Centre</b>, then tap <b>Join Voice Room</b> below to talk with fellow fans.</p>
+<p class="intro">When the match goes live, every fan sits in one <b>voice room</b> — watching the live stream together, talking, chatting and making predictions, all on one screen. Watch in the <b>Watch Party</b> below, then tap <b>Join Voice Room</b> to talk with fellow fans while you watch.</p>
 
 <section class="card2 fixture" aria-label="Tonight's match">
 <div><div class="eyebrow green">Tonight · 9:00 PM</div>
@@ -107,6 +112,15 @@ body{background:var(--bg);font-family:Barlow,system-ui,sans-serif}
 <div class="dim" style="font-size:14px" id="fixSub">BD TOP 1 in action · Owner: Raad Vai YT</div></div>
 <div style="text-align:right"><div class="eyebrow dim">Match starts in</div>
 <div class="count display" id="countdown">--:--:--</div></div>
+</section>
+
+
+<section class="card2 watch-card" aria-label="Watch Party" id="watchParty">
+<div class="card-head"><h3 class="display">Watch <span class="green">Party</span></h3><span class="pill" id="watchPill"><i></i>Live stream</span></div>
+<p class="dim" style="font-size:14px;margin-top:4px" id="watchSub">Watch the match right here, then join the voice room below to talk and chat with fellow fans — all on one screen.</p>
+<div class="watch-frame" id="watchFrame"></div>
+<div class="btnrow" id="watchBtns"></div>
+<p class="dim" style="font-size:12px;margin-top:8px">Tip: keep the stream volume low so you can hear everyone in the voice room clearly.</p>
 </section>
 
 <section class="card2" aria-label="Match Centre" id="matchCentre">
@@ -186,6 +200,17 @@ if(s<=0){el.textContent='Match time is here';el.style.fontSize='26px';return;}
 var h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');
 el.textContent=h+':'+m+':'+x;}
 tick();setInterval(tick,1000);
+
+/* Watch Party — embedded stream from data.js live */
+function ytId(u){var m=String(u||'').match(/(?:youtube\.com\/(?:watch\?[^#]*v=|live\/|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:null;}
+(function(){var frame=document.getElementById('watchFrame'),btns=document.getElementById('watchBtns'),pill=document.getElementById('watchPill'),sub=document.getElementById('watchSub');
+var id=live?ytId(live.link):null;
+if(live&&id){sub.innerHTML='<span class="dot" style="background:var(--red2)"></span><b style="color:#fff">'+esc(live.title)+'</b>'+(live.channel?' · '+esc(live.channel):'')+' — watch here, talk in the voice room below.';
+frame.innerHTML='<iframe title="BD TOP 1 live match stream" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+btns.innerHTML='<a class="linkbtn" href="'+esc(live.link)+'" target="_blank" rel="noopener">Open Stream on YouTube ▶</a><a class="linkbtn" href="#joinBtn">Join Voice Room Below 🎙️</a>';}
+else{pill.innerHTML='No live stream now';sub.textContent='No match is live right now. When the next match goes live, the stream will appear here automatically — then watch and talk together on this one screen.';
+frame.innerHTML='<div class="watch-empty"><b class="display">No Live Stream</b><span>The Watch Party player appears here automatically at match time.</span></div>';
+btns.innerHTML='<a class="linkbtn" href="matches.html">See Match Schedule & Results</a>';}})();
 /* Match Centre — driven by data.js, changes per tournament */
 var latest=daily[0]||{};
 document.getElementById('mcLive').innerHTML='<div class="eyebrow">'+(live?'● Live Now':'Match Status')+'</div>'+
