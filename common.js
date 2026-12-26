@@ -563,3 +563,6 @@ function init(){injectNav();injectLive();injectAppBar();translateNode(document.b
  reminderTick();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+/* Cache system registration (Boss approved 2026-12-26) — static only, data.js never cached */
+if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});}
