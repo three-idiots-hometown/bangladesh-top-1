@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fan Quiz — Bangladesh Top 1</title>
+<meta name="description" content="BD TOP1 Fan Quiz — 10 verified questions about Bangladesh Top 1, leaderboard and share your score.">
+<meta property="og:title" content="Fan Quiz — Bangladesh Top 1">
+<meta property="og:description" content="BD TOP1 Fan Quiz — 10 verified questions about Bangladesh Top 1, leaderboard and share your score.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04120b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2300632a'/%3E%3Ccircle cx='50' cy='42' r='24' fill='%23f42a41'/%3E%3Ctext x='50' y='90' font-size='26' font-weight='900' fill='white' text-anchor='middle' font-family='Arial'%3ETOP1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<header><nav class="nav" aria-label="Main">
+<a class="brand" href="index.html"><img data-asset="logo" alt="Bangladesh Top 1 logo"><span>BD TOP 1<small>FREE FIRE ESPORTS</small></span></a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="social-update.html">Social Update</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a><a href="fan-live-room.html">Fan Live Room</a></div></nav></header>
+<main>
+<section class="page-hero"><div class="wrap reveal in">
+<div class="sec-kicker">🧠 FAN QUIZ</div><h1>BD TOP1 Fan Quiz</h1><p class="lead" id="quizLead">১০টা প্রশ্ন, সব verified তথ্য থেকে। দেখি তুমি কত বড় BD TOP1 fan!</p>
+</div></section>
+<section><div class="wrap reveal">
+<div class="quiz-card" id="quizCard"></div>
+<div class="lb"><div class="sec-kicker">🏆 LEADERBOARD</div><h2 style="font-size:clamp(24px,5vw,36px)">Top Fans</h2><div id="lbList"></div>
+<p class="fine-note" id="lbNote">Leaderboard তোমার নিজের device-এ save থাকে (localStorage) — server leaderboard নয়।</p></div>
+</div></section>
+</main>
+<footer>
+<img data-asset="logo" alt="Bangladesh Top 1 logo">
+<div style="font-family:Orbitron;font-weight:900;font-size:20px">BANGLADESH TOP 1</div>
+<p>Remember the name • Owner: Raad Vai YT • Free Fire Esports • Bangladesh 🇧🇩</p>
+<p style="margin:2px 0 0;font-size:12px;opacity:.75">Website launched 5 December 2026</p>
+<nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="social-update.html">Social Update</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></nav>
+<div class="social" id="footerSocial" aria-label="Official social channels"></div>
+<p style="margin-top:14px">© <span id="year"></span> Bangladesh Top 1. Results verified from Liquipedia, official team site &amp; tournament records.</p>
+</footer>
+<button id="top" aria-label="Back to top">↑</button>
+<div class="toast" id="toast"></div>
+<script src="assets.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+const A=window.BT1_ASSETS,D=window.BT1_DATA;
+document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
+const en=BT1.lang==="en";
+if(en){document.getElementById("quizLead").textContent="10 questions, all from verified facts. Let's see how big a BD TOP1 fan you are!";
+document.getElementById("lbNote").textContent="The leaderboard is saved on your own device (localStorage) — it is not a server leaderboard.";}
+const Q=[
+{bn:"Bangladesh Top 1-এর owner কে?",en:"Who is the owner of Bangladesh Top 1?",o:["Raad Vai YT","Mehedi","Pranto Dada","Alif Gaming"],a:0},
+{bn:"Team-এর slogan কোনটা?",en:"What is the team slogan?",o:["Remember the name","Play Hard, Go Home","Top or Nothing","Win Every Day"],a:0},
+{bn:"Current squad-এর sniper ও leader কে?",en:"Who is the current squad's sniper and leader?",o:["Shovo7","Mehedi","Sajidx","Sharin"],a:1},
+{bn:"Current roster-এ সবচেয়ে পুরনো player কে (Oct 2024 থেকে)?",en:"Who is the longest-serving current player (since Oct 2024)?",o:["Mahfuz","Sharin","Shovo7","Sajidx"],a:2},
+{bn:"Bomber Sajidx কবে BD TOP1-এ যোগ দিয়েছেন?",en:"When did bomber Sajidx join BD TOP1?",o:["3 December 2026","20 July 2025","12 February 2023","19 November 2026"],a:3},
+{bn:"Sharin কোন team থেকে BD TOP1-এ এসেছেন?",en:"Sharin joined BD TOP1 from which team?",o:["The Goat","Red Cliff","WorthyWay","Crossroads Crushers"],a:0},
+{bn:"FFBPL Season 5 Round 1-এ BD TOP1 কত points নিয়ে 1st হয়েছিল?",en:"How many points did BD TOP1 score to finish 1st in FFBPL S5 Round 1?",o:["86 points","89 points","58 points","105 points"],a:1},
+{bn:"Vanguard Championship S02 Grand Final-এ BD TOP1-এর result কি ছিল?",en:"What was BD TOP1's Vanguard Championship S02 Grand Final result?",o:["Champion","#11","#4 — 105 points","#3 — 58 points"],a:2},
+{bn:"Free Fire Glory Award 2026-এ Raad Vai YT কয়টা trophy জিতেছেন?",en:"How many trophies did Raad Vai YT win at the Free Fire Glory Award 2026?",o:["1 trophy","2 trophies","3 trophies","5 trophies"],a:2},
+{bn:"FFWS Bangladesh 2025 Grand Final-এ BD TOP1 কততম হয়েছিল?",en:"What place did BD TOP1 finish at the FFWS Bangladesh 2025 Grand Final?",o:["5th","1st","11th","3rd"],a:0}];
+let idx=0,score=0,answered=false;
+const card=document.getElementById("quizCard");
+function renderQ(){
+ answered=false;const q=Q[idx];
+ card.innerHTML=`<div class="sec-kicker">${en?"QUESTION":"প্রশ্ন"} ${idx+1} / ${Q.length} • ${en?"Score":"Score"}: ${score}</div>
+ <div class="quiz-prog"><i style="width:${idx/Q.length*100}%"></i></div>
+ <div class="quiz-q">${en?q.en:q.bn}</div>
+ <div class="quiz-opts">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${"ABCD"[i]}. ${o}</button>`).join("")}</div>
+ <p id="quizFb" style="margin-top:18px;font-weight:800" aria-live="polite"></p>`;
+ card.querySelectorAll(".quiz-opts button").forEach(b=>b.onclick=()=>{
+   if(answered)return;answered=true;const i=+b.dataset.i,ok=i===q.a;if(ok)score++;
+   card.querySelectorAll(".quiz-opts button").forEach(x=>{x.disabled=true;
+     if(+x.dataset.i===q.a)x.classList.add("correct");else if(x===b)x.classList.add("wrong")});
+   document.getElementById("quizFb").textContent=ok?(en?"✅ Correct! Remember the name!":"✅ ঠিক উত্তর! Remember the name!"):(en?"❌ Wrong — correct answer highlighted.":"❌ ভুল — ঠিক উত্তরটা highlight করা আছে।");
+   setTimeout(()=>{idx++;idx<Q.length?renderQ():renderResult()},1400);
+ });
+}
+function scores(){try{return JSON.parse(localStorage.getItem("bt1_quiz_scores")||"[]")}catch(_){return[]}}
+function renderLb(){
+ const s=scores().sort((a,b)=>b.score-a.score).slice(0,10);
+ document.getElementById("lbList").innerHTML=s.length?s.map((x,i)=>`<div class="lb-row"><span class="rank">#${i+1}</span><span class="nm">${x.name.replace(/</g,"&lt;")}</span><span class="sc">${x.score}/${Q.length}</span></div>`).join("")
+ :`<p style="color:var(--muted)">${en?"No scores yet — play the quiz and be the first Top Fan!":"এখনো কোনো score নেই — quiz খেলে প্রথম Top Fan হও!"}</p>`;
+}
+function renderResult(){
+ const msg=score===10?(en?"👑 Perfect! You are a true TOP 1 fan!":"👑 Perfect! তুমি সত্যিকারের TOP 1 fan!")
+ :score>=7?(en?"🔥 Great! Remember the name!":"🔥 দারুণ! Remember the name!")
+ :score>=4?(en?"💚 Good try — keep supporting BD TOP1!":"💚 ভালো চেষ্টা — BD TOP1-কে support করে যাও!")
+ :(en?"💪 Keep watching matches, you will learn fast!":"💪 Match দেখতে থাকো, শিখে যাবা!");
+ card.innerHTML=`<div class="sec-kicker">${en?"RESULT":"ফলাফল"}</div>
+ <div class="quiz-prog"><i style="width:100%"></i></div>
+ <div class="quiz-q">${en?"Your score":"তোমার score"}: ${score} / ${Q.length}</div><p style="font-size:19px">${msg}</p>
+ <div class="name-row"><input id="quizName" maxlength="40" placeholder="${en?"Your name for leaderboard":"Leaderboard-এর জন্য তোমার নাম"}" aria-label="Your name">
+ <button class="btn primary" id="saveScore" type="button">${en?"Save Score":"Score Save করো"} 🏆</button></div>
+ <div class="hero-btns"><button class="btn ghost" id="shareScore" type="button">${en?"Share Score":"Score Share করো"} ↗</button>
+ <button class="btn ghost" id="again" type="button">${en?"Play Again":"আবার খেলো"} ↻</button>
+ <a class="btn ghost" href="fanzone.html">Fan Zone →</a></div>`;
+ document.getElementById("saveScore").onclick=()=>{
+   const name=document.getElementById("quizName").value.trim()||"BD TOP1 Fan";
+   const s=scores();s.push({name,score,at:Date.now()});
+   localStorage.setItem("bt1_quiz_scores",JSON.stringify(s.slice(-50)));renderLb();
+   bt1Toast(en?"🏆 Score saved to leaderboard!":"🏆 Score leaderboard-এ save হয়েছে!");};
+ document.getElementById("shareScore").onclick=async()=>{
+   const text=(en?`I scored ${score}/${Q.length} on the BD TOP1 Fan Quiz! Remember the name 🇧🇩`:`BD TOP1 Fan Quiz-এ আমার score ${score}/${Q.length}! Remember the name 🇧🇩`);
+   try{if(navigator.share)await navigator.share({title:"BD TOP1 Fan Quiz",text,url:location.href});
+   else{await navigator.clipboard.writeText(text+" "+location.href);bt1Toast("✅ Score copy হয়ে গেছে!")}}catch(_){}};
+ document.getElementById("again").onclick=()=>{idx=0;score=0;renderQ()};
+}
+renderQ();renderLb();
+</script>
+<script src="boss-analytics.js" defer></script>
+</body>
+</html>

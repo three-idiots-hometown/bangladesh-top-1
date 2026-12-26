@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Update — সর্বশেষ আপডেট | Bangladesh Top 1</title>
+<meta name="description" content="Raad Vai YT ও Bangladesh Top 1 player-দের সর্বশেষ YouTube, Facebook ও TikTok upload — Social Update।">
+<meta name="theme-color" content="#04120b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2300632a'/%3E%3Ccircle cx='50' cy='42' r='24' fill='%23f42a41'/%3E%3Ctext x='50' y='90' font-size='26' font-weight='900' fill='white' text-anchor='middle' font-family='Arial'%3ETOP1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="common.css">
+<style>
+/* Thumbnail top, text below (Boss 2026-12-21) */
+.notif{display:flex;flex-direction:column;gap:14px;max-width:880px;margin:0 auto}
+.notif-card{display:flex;flex-direction:column;gap:14px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);min-width:0}
+.notif-card .thumb{display:block;width:100%;flex:none;border-radius:14px;overflow:hidden}
+.notif-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}
+.notif-card>div{min-width:0;flex:1}
+.notif-meta{display:flex;gap:5px;flex-wrap:wrap;font-size:12px;opacity:.9;margin-bottom:4px;align-items:center}
+.badge{background:#f42a41;color:#fff;font-weight:700;border-radius:999px;padding:2px 9px;font-size:12px}
+.badge.yt{background:#ff0000}.badge.fb{background:#1877f2}.badge.tt{background:#111}
+.notif-who{font-weight:700;font-size:14px;line-height:1.35}
+.notif-card h2{font-size:17px;margin:3px 0 8px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notif-card .btn.small{padding:7px 16px;font-size:13px}
+.creators{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.creator{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.creator h3{margin:0 0 4px}.creator p{margin:0 0 12px;opacity:.85;font-size:14px}
+.creator .row{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){.notif{gap:12px}.notif-card{gap:12px;padding:10px;border-radius:16px}.notif-card h2{font-size:14.5px}.notif-who{font-size:12.5px}.notif-meta{font-size:11px}.badge{font-size:11px;padding:1px 8px}.notif-card .btn.small{padding:6px 13px;font-size:12px}}
+
+</style>
+</head><body>
+<header><nav class="nav" aria-label="Main">
+<a class="brand" href="index.html"><img data-asset="logo" alt="Bangladesh Top 1 logo"><span>BD TOP 1<small>FREE FIRE ESPORTS</small></span></a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="social-update.html" class="active" aria-current="page">Social Update</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a><a href="fan-live-room.html">Fan Live Room</a></div></nav></header>
+<main>
+<section class="page-hero"><div class="wrap reveal in"><h1>🔔 Social Update</h1><p class="lead">সর্বশেষ আপডেট — Raad Vai YT আর আমাদের player-রা YouTube, Facebook, TikTok-এ যখনই নতুন video/live দিবে, সেটা এখানে notification-এর মতো সবার উপরে চলে আসবে। কে, কবে, কী upload দিল — সব এক জায়গায়।</p></div></section>
+<section><div class="wrap reveal">
+<div class="tabs" role="tablist" aria-label="Platform">
+<button class="tab on" data-p="all">🔔 সব আপডেট</button>
+<button class="tab" data-p="YouTube">▶️ YouTube</button>
+<button class="tab" data-p="Facebook">📘 Facebook</button>
+<button class="tab" data-p="TikTok">🎵 TikTok</button>
+</div>
+<div class="notif" id="feed" style="margin-top:20px"></div>
+<p class="fine-note">📌 প্রতিদিন বিকাল ৩টা, সন্ধ্যা ৬টা আর রাত ৯টার auto-check-এ সবার YouTube/Facebook/TikTok দেখে নতুন upload পেলেই এখানে add হয়। শেষ ৩০ দিনের সব post দেখানো হয় (rolling 30-day feed) — Facebook শুধু official Bangladesh Top 1 page, player-রা YouTube/TikTok।</p>
+</div></section>
+<section><div class="wrap reveal">
+<h2 style="font-family:Orbitron">👥 সবার Official Account</h2>
+<p class="lead">Raad Vai আর প্রতিটা player-এর verified YouTube / Facebook / TikTok — tap করলেই সরাসরি তাদের page/channel-এ যাবা।</p>
+<div class="creators" id="creators"></div>
+</div></section></main>
+<footer><img data-asset="logo" alt="Bangladesh Top 1 logo"><div style="font-family:Orbitron;font-weight:900;font-size:20px">BANGLADESH TOP 1</div>
+<p>Remember the name • Owner: Raad Vai YT • Free Fire Esports • Bangladesh 🇧🇩</p>
+<p style="margin:2px 0 0;font-size:12px;opacity:.75">Website launched 5 December 2026</p>
+<nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="social-update.html">Social Update</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></nav>
+<div class="social" id="footerSocial" aria-label="Official social channels"></div>
+<p style="margin-top:14px">© <span id="year"></span> Bangladesh Top 1.</p></footer>
+<button id="top" aria-label="Back to top">↑</button><div class="toast" id="toast"></div>
+<script src="assets.js"></script><script src="data.js"></script><script src="common.js"></script>
+<script>
+const A=window.BT1_ASSETS,D=window.BT1_DATA;
+document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
+const esc=s=>String(s||"").replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cls=p=>p==="YouTube"?"yt":p==="Facebook"?"fb":"tt";
+const ico=p=>p==="YouTube"?"▶️":p==="Facebook"?"📘":"🎵";
+let pf="all";
+function render(){
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.p===pf));
+ const cutoff=new Date(Date.now()-30*864e5).toISOString().slice(0,10);const list=(D.uploads||[]).filter(u=>(!u.iso||u.iso>=cutoff)&&(pf==="all"||u.platform===pf));
+ document.getElementById("feed").innerHTML=list.length?list.map(u=>`<article class="notif-card">${u.thumb?`<a class="thumb" href="${esc(u.link)}" target="_blank" rel="noopener"><img src="${esc(u.thumb)}" alt="" loading="lazy"></a>`:""}<div><div class="notif-meta"><span class="badge ${cls(u.platform)}">${ico(u.platform)} ${esc(u.platform)}</span><span class="badge">${esc(u.kind)}</span><span>📅 ${esc(u.date)}</span></div><div class="notif-who">🔔 ${esc(u.who)} নতুন ${esc(u.kind)} দিয়েছে</div><h2>${esc(u.title)}</h2><a class="btn ghost small" href="${esc(u.link)}" target="_blank" rel="noopener">এখনই দেখো ↗</a></div></article>`).join(""):`<p>এই platform-এ এখনো কোনো আপডেট নাই — নতুন upload হলেই auto-check-এ এখানে আসবে। নিচে সবার official account দেওয়া আছে।</p>`;
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{pf=b.dataset.p;render()});
+render();
+const people=[D.owner].concat((D.players||[]).filter(p=>p.type==="current"||p.id==="pranto"));
+document.getElementById("creators").innerHTML=people.map(p=>`<div class="creator"><h3>${esc(p.name)}</h3><p>${esc(p.role)}</p><div class="row">${(p.social||[]).map(s=>`<a class="btn ghost small" href="${esc(s[1])}" target="_blank" rel="noopener">${ico(s[0])} ${esc(s[0])} ↗</a>`).join("")}</div></div>`).join("");
+</script><script src="boss-analytics.js" defer></script>
+</body></html>
