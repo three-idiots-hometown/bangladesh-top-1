@@ -611,3 +611,8 @@ html[data-theme="light"] .news-card,html[data-theme="light"] .notif-card{backgro
 html[data-theme="light"] .arena b,html[data-theme="light"] .intro b{color:#00602a}
 html[data-theme="light"] .dl-meta span{background:#ffffff!important;color:#00602a!important;border-color:var(--line)!important}
 html[data-theme="light"] .app-bar-main *{color:var(--text)}
+/* Light contrast fix (Boss 2026-12-27): bottom Download App bar white-on-white */
+html[data-theme="light"] .app-bar-main .app-bar-txt b{color:#0a2416!important}
+html[data-theme="light"] .app-bar-main .app-bar-txt small{color:#38624a!important}
+html[data-theme="light"] .dl-hero h1 .shine{background:linear-gradient(100deg,#007a33,#9a6b00 50%,#007a33);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .dl-meta b{color:#7a5600}
